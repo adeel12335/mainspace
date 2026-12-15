@@ -1,0 +1,48 @@
+export type Crumb = { label: string; href: string | null };
+
+export type RailLink = { label: string; href: string };
+
+export type Section = {
+  h2?: string;
+  /** May contain inline links written as [text](/href) and `code` spans. */
+  paragraphs?: string[];
+  list?: string[];
+  steps?: string[];
+  policyLinks?: RailLink[];
+  /** True on guides: renders the author and last-updated line. */
+  byline?: boolean;
+  /**
+   * Never rendered. Records what the client still has to supply before launch,
+   * so nothing unfinished can reach a visitor.
+   */
+  notes?: string[];
+};
+
+export type Cta = {
+  heading: string;
+  note: string;
+  href: string;
+  label: string;
+};
+
+export type DocPage = {
+  url: string;
+  title: string;
+  description: string;
+  trail: Crumb[];
+  eyebrow: string;
+  h1: string;
+  lead: string;
+  sections: Section[];
+  cta: Cta;
+  rail: { heading: string; items: RailLink[] } | null;
+};
+
+export type Faq = { q: string; a: string };
+
+export type IndexRow = {
+  no?: string;
+  title: string;
+  summary: string;
+  href: string;
+};

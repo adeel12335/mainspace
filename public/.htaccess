@@ -1,0 +1,71 @@
+# Mainspace Advisory — Apache / LiteSpeed config for shared hosting.
+#
+# This file is copied into out/ by the build, so uploading out/ to public_html
+# is all that is needed. Routing itself needs no rewrites: next.config.mjs sets
+# trailingSlash, so every page is a real folder with an index.html in it.
+
+# ---------------------------------------------------------------- redirects --
+RewriteEngine On
+
+# HTTPS everywhere, as the content spec's technical checklist asks.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# One hostname, so the canonical tags and the served URL agree.
+# This keeps the bare domain and sends www to it. To do the opposite,
+# comment these two lines out and uncomment the pair below.
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# RewriteCond %{HTTP_HOST} !^www\. [NC]
+# RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ------------------------------------------------------------------- errors --
+ErrorDocument 404 /404.html
+
+# -------------------------------------------------------------- compression --
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ------------------------------------------------------------------- caching --
+<IfModule mod_headers.c>
+  # Next writes a content hash into every file under /_next/static, so these
+  # can be cached forever: a change ships under a new name.
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Fonts are subset and will not change without a redeploy.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images and icons: long, but not immutable, in case a photo is swapped.
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # Pages themselves must always be revalidated, or a deploy goes unnoticed.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ----------------------------------------------------------------- mime types --
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# Directory listings stay off.
+Options -Indexes
