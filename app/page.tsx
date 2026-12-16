@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { HeroForm } from "@/components/HeroForm";
-import { HeroMotif } from "@/components/HeroMotif";
+import { DraftOdds } from "@/components/DraftOdds";
 import { Particles } from "@/components/Particles";
 import { Kinetic } from "@/components/Kinetic";
 import { pageMeta } from "@/lib/site";
@@ -12,12 +12,6 @@ export const metadata = pageMeta(
   "Wikipedia consulting and page help | Mainspace Advisory",
   "A Wikipedia consultancy that tells you honestly if you qualify, writes neutral drafts for review and requests corrections. Paid editing always disclosed.",
 );
-
-const STATS = [
-  { n: 68, label: "per cent of drafts in one review sample were declined" },
-  { n: 15, label: "per cent of business drafts were approved" },
-  { n: 6, label: "per cent of tech company drafts were approved" },
-];
 
 const MARQUEE = [
   "Notability",
@@ -183,6 +177,7 @@ export default function HomePage() {
                 text="Most paid Wikipedia pages don't last"
                 style={{ marginTop: 16 }}
               />
+              <DraftOdds />
             </div>
             <div className="risk-copy reveal" data-d="1">
               <p>
@@ -205,22 +200,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="stats">
-            {STATS.map((s, i) => (
-              <div className="stat reveal" key={s.n} data-d={i || undefined}>
-                <b className="gauge-num" data-n={s.n}>
-                  0
-                </b>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
           <p className="stat-source reveal">
             Source: Wikify, a sample of 1,009 Articles for Creation submissions from late 2025.
+            Notability was the reason given on more than half of the declines.
           </p>
-          <div className="motif-wrap" aria-hidden="true">
-            <HeroMotif />
-          </div>
         </div>
       </section>
 

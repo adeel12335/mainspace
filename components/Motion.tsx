@@ -71,9 +71,9 @@ export function Motion() {
     };
 
     const markIn = (el: Element) => el.classList.add("is-in");
-    document.querySelectorAll(".reveal, .rt, .motif").forEach((el) => when(el, markIn));
+    document.querySelectorAll(".reveal, .rt").forEach((el) => when(el, markIn));
 
-    document.querySelectorAll<HTMLElement>(".weight-bar b").forEach((el) =>
+    document.querySelectorAll<HTMLElement>(".weight-bar b, .odds-bar b").forEach((el) =>
       when(el, (node) => {
         (node as HTMLElement).style.width = `${(node as HTMLElement).dataset.w ?? 0}%`;
       }),

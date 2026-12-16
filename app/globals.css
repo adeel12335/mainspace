@@ -869,15 +869,6 @@ select{appearance:none;padding-right:38px;
 }
 
 /* ---------- line-art motif ---------- */
-.motif{
-  display:block;width:min(100%,360px);
-  margin-top:clamp(26px,3.5vw,48px);
-  opacity:0;transition:opacity .6s var(--ease)
-}
-.motif.is-in{opacity:.9}
-.motif .draw{stroke-dasharray:var(--len,900);stroke-dashoffset:var(--len,900)}
-.motif.is-in .draw{animation:draw 2.2s var(--ease-out) forwards}
-.motif.is-in .pulse{animation:nodePulse 3.6s ease-in-out infinite}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes nodePulse{0%,100%{opacity:.3}50%{opacity:1}}
 
@@ -1020,22 +1011,6 @@ select{appearance:none;padding-right:38px;
 .hero-art .motif{margin-top:0;width:min(100%,460px)}
 
 /* ---------- statistics band ---------- */
-.stats{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(18px,2.4vw,34px);
-  margin:clamp(30px,3.6vw,46px) 0 clamp(22px,2.6vw,32px);
-}
-.stat{padding-top:18px;border-top:2px solid var(--brass)}
-.stat b{
-  display:block;
-  font-family:var(--display);font-weight:400;
-  font-size:clamp(2.9rem,5.4vw,4.6rem);line-height:.95;letter-spacing:-.02em;
-  color:var(--brass-bright);
-}
-.stat span{
-  display:block;margin-top:10px;
-  font-size:.9rem;line-height:1.5;color:#b5c7db;max-width:26ch;
-}
 .stat-source{font-size:.78rem;color:#8296ad}
 .stat-source a{text-decoration:underline;text-underline-offset:3px}
 .risk-copy{display:grid;gap:14px;max-width:62ch}
@@ -1275,7 +1250,6 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
   gap:clamp(24px,5vw,78px);align-items:start;
 }
 .risk-head h2{max-width:14ch}
-.stats{margin-top:clamp(40px,5.2vw,66px)}
 @media(max-width:960px){
   .risk-head{grid-template-columns:1fr;gap:22px}
   .risk-head h2{max-width:20ch}
@@ -1751,12 +1725,6 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 .site-header nav .btn.nav-cta{box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 14px rgba(11,80,229,.3)}
 
 /* ---------- motif back in the statistics band ---------- */
-.motif-wrap{
-  display:flex;justify-content:flex-end;
-  margin-top:clamp(-40px,-3vw,0px);pointer-events:none;
-}
-.motif-wrap .motif{width:min(100%,400px);margin-top:0}
-@media(max-width:960px){.motif-wrap{display:none}}
 
 @media(prefers-reduced-motion:reduce){
   .btn::after{display:none}
@@ -1846,3 +1814,48 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 .footer-credit{font-size:.78rem;color:#7d93aa;margin-top:6px}
 .footer-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .footer-credit a:hover{color:var(--brass)}
+
+/* ==========================================================================
+   LAYER 10 — the odds a draft faces (meter list)
+   One hue, thin marks. The figures are text, so the bars stay decoration and
+   are hidden from assistive tech. Group headings, not colour, say which rows
+   are decline rates and which are approval rates.
+   Fill #b0862f validated against the #07182a surface: lightness band, chroma
+   floor, CVD separation and contrast all pass.
+   ========================================================================== */
+.odds{display:grid;gap:clamp(24px,2.8vw,34px);margin-top:clamp(28px,3.4vw,44px)}
+.odds-group{display:grid;gap:clamp(14px,1.6vw,20px)}
+.odds-heading{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  margin:0;padding-bottom:10px;
+  border-bottom:1px solid var(--line-dark);
+  font-family:var(--sans);font-size:.7rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--on-dark);
+}
+.odds-heading span{
+  font-weight:400;letter-spacing:.03em;text-transform:none;
+  font-size:.78rem;color:#7d93aa;
+}
+.odd{display:grid;gap:10px}
+.odd-line{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;margin:0}
+.odd-line .gauge-num{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2.3rem,3.8vw,3.3rem);line-height:.9;letter-spacing:-.02em;
+  color:var(--brass-bright);
+}
+.odd-pc{
+  font-family:var(--display);font-size:clamp(1.25rem,1.9vw,1.6rem);
+  line-height:1;color:var(--brass-bright);
+}
+.odd-of{margin-left:12px;font-size:.92rem;line-height:1.45;color:#a8bbd0}
+.odds-bar{
+  display:block;height:8px;border-radius:999px;
+  background:rgba(255,255,255,.075);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.odds-bar b{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:#b0862f;
+  transition:width 1.15s var(--ease-out);
+}
+@media(prefers-reduced-motion:reduce){.odds-bar b{transition:none}}
