@@ -131,7 +131,7 @@ export const DOC_PAGES: DocPage[] = [
   },
   {
     url: "/services/wikipedia-page-corrections",
-    title: "Fix or update a Wikipedia page | Mainspace Advisory",
+    title: "Wikipedia editing service | Mainspace Advisory",
     description: "Wrong or outdated information on your Wikipedia page? Our Wikipedia editing service posts disclosed, sourced edit requests and follows them through.",
     trail: [
       {
@@ -144,8 +144,8 @@ export const DOC_PAGES: DocPage[] = [
       }
     ],
     eyebrow: "Service",
-    h1: "Fix or update your Wikipedia page",
-    lead: "An existing article can be years out of date, or just wrong. Editing it yourself usually backfires. Wikipedia asks people with a conflict of interest, including anyone paid to represent you, to request changes on the article's talk page so an independent editor can review them. That's what we do.",
+    h1: "Fix or update your page with our Wikipedia editing service",
+    lead: "Our Wikipedia editing service exists because an existing article can be years out of date, or just wrong. Editing it yourself usually backfires. Wikipedia asks people with a conflict of interest, including anyone paid to represent you, to request changes on the article's talk page so an independent editor can review them. That's what we do.",
     sections: [
       {
         h2: "What we do",
@@ -338,8 +338,8 @@ export const DOC_PAGES: DocPage[] = [
   },
   {
     url: "/who-we-help/executives-and-founders",
-    title: "Wikipedia for executives and founders | Mainspace Advisory",
-    description: "Honest advice on whether you qualify for a Wikipedia biography, and help correcting an existing one through Wikipedia's own process.",
+    title: "Wikipedia page for a person | Mainspace Advisory",
+    description: "Whether a Wikipedia page for a person is realistic, for executives and founders, and help correcting an existing biography the right way.",
     trail: [
       {
         label: "Who we help",
@@ -351,8 +351,8 @@ export const DOC_PAGES: DocPage[] = [
       }
     ],
     eyebrow: "Who we help",
-    h1: "Wikipedia pages for executives and founders",
-    lead: "A senior title doesn't make someone notable on Wikipedia. Coverage does. Profiles in national newspapers, books that discuss your work, and long features in serious trade publications all count. Quotes in articles about your company, conference bios and podcast interviews usually don't.",
+    h1: "Wikipedia page for a person: executives and founders",
+    lead: "A Wikipedia page for a person rests on coverage, not on rank. A senior title doesn't make someone notable on Wikipedia. Profiles in national newspapers, books that discuss your work, and long features in serious trade publications all count. Quotes in articles about your company, conference bios and podcast interviews usually don't.",
     sections: [
       {
         h2: "Biographies are held to stricter rules",
@@ -530,8 +530,8 @@ export const DOC_PAGES: DocPage[] = [
   },
   {
     url: "/how-we-work",
-    title: "How our Wikipedia process works | Mainspace Advisory",
-    description: "Our process from notability check to published article, who decides at each step, and why we disclose our paid role on Wikipedia every time.",
+    title: "The Wikipedia page creation process | Mainspace Advisory",
+    description: "The Wikipedia page creation process from notability check to published article, who decides at each step, and why we disclose our paid role.",
     trail: [
       {
         label: "How we work",
@@ -539,8 +539,8 @@ export const DOC_PAGES: DocPage[] = [
       }
     ],
     eyebrow: "Process",
-    h1: "How our Wikipedia process works",
-    lead: "Wikipedia work is slow and public. Here is what happens, in order, and who makes the decision at each step.",
+    h1: "Our Wikipedia page creation process",
+    lead: "The Wikipedia page creation process is slow and public. Here is what happens, in order, and who makes the decision at each step.",
     sections: [
       {
         steps: [
@@ -583,6 +583,10 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Wikipedia consulting pricing",
           href: "/pricing"
+        },
+        {
+          label: "Questions clients ask",
+          href: "/faq"
         }
       ]
     }
@@ -638,6 +642,10 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "How to spot a Wikipedia scam",
           href: "/guides/wikipedia-scams"
+        },
+        {
+          label: "All guides",
+          href: "/guides"
         }
       ]
     }
@@ -683,12 +691,24 @@ export const DOC_PAGES: DocPage[] = [
       href: "/editing-standards",
       label: "Editing standards"
     },
-    rail: null
+    rail: {
+      heading: "Read next",
+      items: [
+        {
+          label: "Our editing standards",
+          href: "/editing-standards"
+        },
+        {
+          label: "Questions clients ask",
+          href: "/faq"
+        }
+      ]
+    }
   },
   {
     url: "/editing-standards",
-    title: "Our Wikipedia editing standards | Mainspace Advisory",
-    description: "The rules Mainspace Advisory follows on Wikipedia: disclosure, conflict of interest, sourcing, and what we will and won't do for clients.",
+    title: "Ethical Wikipedia editing standards | Mainspace Advisory",
+    description: "The rules we follow for ethical Wikipedia editing: disclosure, conflict of interest, sourcing, and what we will and won't do for clients.",
     trail: [
       {
         label: "Our editing standards",
@@ -696,8 +716,8 @@ export const DOC_PAGES: DocPage[] = [
       }
     ],
     eyebrow: "Standards",
-    h1: "Our Wikipedia editing standards",
-    lead: "These are the rules we follow on every project. They're based on Wikipedia's own policies, and they're part of every client agreement.",
+    h1: "Our ethical Wikipedia editing standards",
+    lead: "Ethical Wikipedia editing comes down to a short list of rules. These are the ones we follow on every project. They're based on Wikipedia's own policies, and they're part of every client agreement.",
     sections: [
       {
         h2: "Disclosure",
@@ -786,6 +806,10 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "About Mainspace Advisory",
           href: "/about"
+        },
+        {
+          label: "Questions clients ask",
+          href: "/faq"
         }
       ]
     }
@@ -864,8 +888,8 @@ export const DOC_PAGES: DocPage[] = [
   },
   {
     url: "/guides/how-to-correct-a-wikipedia-article",
-    title: "How to correct your Wikipedia article the right way",
-    description: "Why you shouldn't edit your own Wikipedia article, and how to write a talk-page edit request that editors act on.",
+    title: "How to correct a Wikipedia article the right way",
+    description: "How to correct a Wikipedia article without editing it yourself, and how to write a talk-page edit request that editors act on.",
     trail: [
       {
         label: "Guides",
@@ -877,8 +901,8 @@ export const DOC_PAGES: DocPage[] = [
       }
     ],
     eyebrow: "Guide",
-    h1: "How to ask for a correction to your Wikipedia article",
-    lead: "If your article is wrong, the quickest-looking fix is to edit it yourself. Please don't. Wikipedia's conflict of interest guideline asks people with a link to the subject to suggest changes, not make them. Direct edits by the subject or their staff are often reverted, and the account can end up blocked. Sometimes the episode gets mentioned in the article.",
+    h1: "How to correct a Wikipedia article: ask, don't edit it",
+    lead: "If you want to know how to correct a Wikipedia article, the quickest-looking fix is to edit it yourself. Please don't. Wikipedia's conflict of interest guideline asks people with a link to the subject to suggest changes, not make them. Direct edits by the subject or their staff are often reverted, and the account can end up blocked. Sometimes the episode gets mentioned in the article.",
     sections: [
       {
         byline: true

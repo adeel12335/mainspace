@@ -2,7 +2,12 @@ import Link from "next/link";
 
 import { SubHero } from "@/components/ArticlePage";
 
-export const metadata = { title: "Page not found | Mainspace Advisory" };
+export const metadata = {
+  title: "Page not found | Mainspace Advisory",
+  // Without its own description this page inherits the layout default, which is
+  // the 25-word boilerplate and runs past the 160-character limit.
+  description: "That page isn't here. The link may be old, or the address may have a typo.",
+};
 
 export default function NotFound() {
   return (

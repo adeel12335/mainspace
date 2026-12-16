@@ -24,8 +24,15 @@ export const viewport: Viewport = {
 
 const organisationLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   name: SITE_NAME,
+  areaServed: "Worldwide",
+  knowsAbout: [
+    "Wikipedia notability",
+    "Wikipedia paid-contribution disclosure",
+    "Articles for Creation",
+    "Wikipedia conflict of interest guideline",
+  ],
   url: `${SITE}/`,
   logo: `${SITE}/assets/logo.svg`,
   email: EMAIL,

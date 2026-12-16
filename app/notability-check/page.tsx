@@ -8,8 +8,8 @@ const TRAIL = [{ label: "Start a notability check", href: null }];
 
 export const metadata = pageMeta(
   URL,
-  "Start a notability check | Mainspace Advisory",
-  "Tell us about the person or organisation, send the best coverage you know of, and we'll tell you whether a Wikipedia article is realistic.",
+  "Start a Wikipedia notability check | Mainspace Advisory",
+  "Start a Wikipedia notability check: tell us about the person or organisation, send the coverage you know of, and we'll say if an article is realistic.",
 );
 
 const DOESNT_COUNT = [
@@ -28,8 +28,8 @@ export default function NotabilityCheckPage() {
       <SubHero
         trail={TRAIL}
         eyebrow="Notability check"
-        h1="Start a notability check"
-        lead="The more good sources you send, the more useful our answer will be. Please don't worry if you're unsure what counts; sorting that out is our job."
+        h1="Start a Wikipedia notability check"
+        lead="A Wikipedia notability check tells you whether the published record supports an article. The more good sources you send, the more useful our answer will be. Please don't worry if you're unsure what counts; sorting that out is our job."
       />
 
       <div className="section">
