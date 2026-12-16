@@ -296,7 +296,7 @@ export const DOC_PAGES: DocPage[] = [
     ],
     eyebrow: "Who we help",
     h1: "Wikipedia pages for companies",
-    lead: "Wikipedia is harder on companies than on almost any other subject. Its guideline for organisations excludes most of what companies usually point to: press releases, funding announcements, product launches, awards from industry bodies, and articles based on interviews with the founders. In one late-2025 sample of drafts sent for review, 15% of business drafts were approved, and 6% of tech company drafts.",
+    lead: "Wikipedia is harder on companies than on almost any other subject. Its guideline for organisations excludes most of what companies usually point to: press releases, funding announcements, product launches, awards from industry bodies, and articles based on interviews with the founders. In Lumino's late-2025 audit of 1,009 drafts sent for review, 15% of business drafts were approved, and 6% of tech company drafts.",
     sections: [
       {
         paragraphs: [
@@ -980,7 +980,7 @@ export const DOC_PAGES: DocPage[] = [
     ],
     eyebrow: "Guide",
     h1: "How to create a Wikipedia page for your company",
-    lead: "Most guides on this topic start with \"create an account\". There's a step before that, which is finding out whether your company can have a page at all. Most company drafts are declined. In one sample of 1,009 drafts sent for review in late 2025, 15% of business drafts were approved.",
+    lead: "Most guides on this topic start with \"create an account\". There's a step before that, which is finding out whether your company can have a page at all. Most company drafts are declined. In Lumino's audit of 1,009 drafts sent for review in late 2025, 15% of business drafts were approved.",
     sections: [
       {
         byline: true
@@ -1144,7 +1144,7 @@ export const DOC_PAGES: DocPage[] = [
     ],
     eyebrow: "Guide",
     h1: "Why was my Wikipedia page declined or deleted?",
-    lead: "If your draft was declined or your page was deleted, you have plenty of company. In one sample of 1,009 drafts sent for review in late 2025, 68% were declined, and notability was the reason given on more than half of them. These are the usual reasons, with what you can do about each.",
+    lead: "If your draft was declined or your page was deleted, you have plenty of company. In Lumino's audit of 1,009 drafts sent for review in late 2025, 68% were declined, and notability was the reason given on 57% of them. These are the usual reasons, with what you can do about each.",
     sections: [
       {
         byline: true

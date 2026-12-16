@@ -4,7 +4,6 @@ import Link from "next/link";
 import { CtaCard, LinksCard, SubHero } from "@/components/ArticlePage";
 import { JsonLd } from "@/components/JsonLd";
 import { Kinetic } from "@/components/Kinetic";
-import { Particles } from "@/components/Particles";
 import { breadcrumbLd, pageMeta } from "@/lib/site";
 
 const URL = "/pricing";
@@ -99,27 +98,24 @@ export default function PricingPage() {
 
       {/* the honest headline answer, given the weight it deserves */}
       <section className="price-lead" aria-labelledby="price-lead-title">
-        <Particles />
         <div className="wrap price-lead-inner">
-          <figure className="price-media reveal">
+          <figure className="editorial-photo price-media">
             <Image
-              className="wipe"
               src="/assets/price-coverage.webp"
-              alt="A stack of folded newspapers, one open at a business section"
-              width={1600}
-              height={1067}
-              priority={false}
+              alt="Folded newspapers with a business section visible"
+              fill
+              sizes="(max-width: 900px) 90vw, (max-width: 1370px) 42vw, 560px"
             />
           </figure>
           <div className="reveal" data-d="1">
-            <p className="eyebrow eyebrow--light">The short answer</p>
+            <p className="eyebrow">The short answer</p>
             <Kinetic
               as="h2"
               id="price-lead-title"
               text="The price depends on what has already been published about you"
               style={{ marginTop: 16 }}
             />
-            <p className="lead lead--light" style={{ marginTop: 18 }}>
+            <p className="lead" style={{ marginTop: 18 }}>
               Not on how big your company is, and not on how quickly you need it. The research
               behind a well-sourced subject takes days. The research behind a thin one takes weeks
               and often ends in us saying no. That is why the assessment comes first and the number
@@ -146,9 +142,6 @@ export default function PricingPage() {
             <article className="driver reveal" key={d.no} data-d={i || undefined}>
               <span className="driver-ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24">{d.icon}</svg>
-              </span>
-              <span className="driver-no" aria-hidden="true">
-                {d.no}
               </span>
               <h3>{d.title}</h3>
               <p>{d.text}</p>

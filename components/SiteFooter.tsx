@@ -5,10 +5,6 @@ import { BOILERPLATE, FOOTER_COLUMNS } from "@/lib/site";
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <span className="footer-mark" aria-hidden="true">
-        Mainspace
-      </span>
-
       <div className="wrap footer-top">
         <div>
           <Link href="/" className="footer-logo" aria-label="Mainspace Advisory home">

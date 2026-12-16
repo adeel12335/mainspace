@@ -49,13 +49,13 @@ export function HeroForm() {
   const bad = (f: string) => (invalid.includes(f) ? "field-group is-invalid" : "field-group");
 
   return (
-    <div className="hero-form glass">
+    <div className="hero-form form-card" id="start-check" tabIndex={-1}>
       <div className="hero-form-head">
-        <h2>Check if you qualify</h2>
-        <p>Three questions. We reply with a written verdict on your sources.</p>
+        <h2 id="hero-form-title">Check if you qualify</h2>
+        <p>Start here. You can add sources in the next step.</p>
       </div>
 
-      <form ref={formRef} onSubmit={onSubmit} noValidate>
+      <form ref={formRef} aria-labelledby="hero-form-title" onSubmit={onSubmit} noValidate>
         <div className="field-group">
           <label htmlFor="hf-name">Your name</label>
           <input id="hf-name" name="name" autoComplete="name" maxLength={140} />
@@ -71,9 +71,12 @@ export function HeroForm() {
             type="email"
             autoComplete="email"
             maxLength={254}
+            required
+            aria-invalid={invalid.includes("email")}
+            aria-describedby={invalid.includes("email") ? "hf-email-error" : undefined}
             onInput={() => clear("email")}
           />
-          <p className="field-error">Please add your email so we can reply.</p>
+          <p className="field-error" id="hf-email-error">Please add your email so we can reply.</p>
         </div>
 
         <div className={bad("subject")} data-field="subject">
@@ -84,16 +87,19 @@ export function HeroForm() {
             id="hf-subject"
             name="subject"
             maxLength={180}
+            required
+            aria-invalid={invalid.includes("subject")}
+            aria-describedby={invalid.includes("subject") ? "hf-subject-error" : undefined}
             onInput={() => clear("subject")}
           />
-          <p className="field-error">Please tell us who or what the article would be about.</p>
+          <p className="field-error" id="hf-subject-error">Please tell us who or what the article would be about.</p>
         </div>
 
         <button className="btn btn--block" type="submit">
           Start the check <i aria-hidden="true" />
         </button>
         <p className="hero-form-foot">
-          Next you can add the coverage you already have. Nothing is sent until you review it.
+Nothing is sent until you review your details.
         </p>
       </form>
     </div>

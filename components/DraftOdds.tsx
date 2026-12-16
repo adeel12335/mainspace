@@ -34,36 +34,26 @@ const GROUPS: { heading: string; note: string; rows: Row[] }[] = [
 ];
 
 export function DraftOdds() {
-  let delay = 0;
-
   return (
     <div className="odds">
-      {GROUPS.map((g) => (
-        <section className="odds-group" key={g.heading}>
+      {GROUPS.map((group) => (
+        <section className="odds-group" key={group.heading}>
           <h3 className="odds-heading">
-            {g.heading}
-            <span>{g.note}</span>
+            {group.heading}
+            <span>{group.note}</span>
           </h3>
-
-          {g.rows.map((r) => {
-            const d = delay++;
-            return (
-              <div className="odd reveal" key={r.of} data-d={d || undefined}>
-                <p className="odd-line">
-                  {/* Motion.tsx counts .gauge-num up from 0 to data-n */}
-                  <b className="gauge-num" data-n={r.n}>
-                    0
-                  </b>
-                  <span className="odd-pc">%</span>
-                  <span className="odd-of">{r.of}</span>
-                </p>
-                {/* the figure above already states the value, so the bar is decoration */}
-                <span className="odds-bar" aria-hidden="true">
-                  <b data-w={r.n} />
-                </span>
-              </div>
-            );
-          })}
+          {group.rows.map((row) => (
+            <div className="odd" key={row.of}>
+              <p className="odd-line">
+                <b className="odd-number">{row.n}</b>
+                <span className="odd-pc">%</span>
+                <span className="odd-of">{row.of}</span>
+              </p>
+              <span className="odds-bar" aria-hidden="true">
+                <b style={{ width: `${row.n}%` }} />
+              </span>
+            </div>
+          ))}
         </section>
       ))}
     </div>

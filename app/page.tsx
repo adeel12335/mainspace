@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { HeroForm } from "@/components/HeroForm";
 import { DraftOdds } from "@/components/DraftOdds";
-import { Particles } from "@/components/Particles";
 import { Kinetic } from "@/components/Kinetic";
 import { pageMeta } from "@/lib/site";
 
@@ -13,45 +12,48 @@ export const metadata = pageMeta(
   "A Wikipedia consultancy that tells you honestly if you qualify, writes neutral drafts for review and requests corrections. Paid editing always disclosed.",
 );
 
-const MARQUEE = [
-  "Notability",
-  "Reliable sources",
-  "Independent coverage",
-  "Neutral tone",
-  "Disclosed paid editing",
-  "Articles for Creation",
-];
-
 const PHOTO_SERVICES = [
   {
-    no: "01",
     title: "Notability assessment",
     text: "Before anything is written, we read what's been published about you and tell you in writing whether an article is likely to be accepted.",
     href: "/services/notability-assessment",
     img: "/assets/source-assessment.webp",
     alt: "Two people at a table turning the pages of printed documents",
-    w: 840,
-    h: 561,
+    position: "50% 56%",
   },
   {
-    no: "02",
     title: "New articles",
     text: "If the sources are there, we write a neutral draft with every claim cited and submit it for review by a volunteer editor.",
     href: "/services/wikipedia-page-creation",
     img: "/assets/research-drafting.webp",
     alt: "A woman standing at a desk, working at a laptop",
-    w: 840,
-    h: 560,
+    position: "50% 43%",
   },
   {
-    no: "03",
     title: "Corrections and updates",
     text: "A wrong job title or an unsourced claim: we ask Wikipedia's editors to fix it on the article's talk page, with sources, and follow up.",
     href: "/services/wikipedia-page-corrections",
     img: "/assets/article-review.webp",
     alt: "A person holding an annotated printed document and a pen",
-    w: 560,
-    h: 840,
+    position: "50% 58%",
+  },
+  {
+    title: "Monitoring",
+    text: "We watch your article and tell you when something changes and what can be done about it.",
+    href: "/services/wikipedia-monitoring",
+    // Photo by Solé Gomez, Pexels image 35580877.
+    img: "/assets/article-monitoring.webp",
+    alt: "A laptop open to a Wikipedia article beside notes on a desk",
+    position: "50% 50%",
+  },
+  {
+    title: "Training",
+    text: "We show communications teams how Wikipedia works and how to ask for changes without making things worse.",
+    href: "/services/wikipedia-training",
+    // Photo by Mikhail Nilov, Pexels image 9301305.
+    img: "/assets/team-training.webp",
+    alt: "Two colleagues reviewing a laptop together at a table",
+    position: "50% 46%",
   },
 ];
 
@@ -74,10 +76,8 @@ const AUDIENCES = [
     href: "/who-we-help/companies",
     icon: (
       <>
-        <path d="M3 25h22" />
-        <path d="M6 25V6h10v19" />
-        <path d="M16 12h6v13" />
-        <path d="M9 10h4M9 14h4M9 18h4" />
+        <path d="M3 21h18M5 21V7l8-3v17m0-12h6v12" />
+        <path className="icon-accent" d="M8.5 9h1m-1 3.5h1m-1 3.5h1m6.5-3.5h1m-1 3.5h1" />
       </>
     ),
   },
@@ -86,8 +86,9 @@ const AUDIENCES = [
     href: "/who-we-help/executives-and-founders",
     icon: (
       <>
-        <circle cx="14" cy="9" r="5" />
-        <path d="M4 25c0-5.5 4.5-9 10-9s10 3.5 10 9" />
+        <circle cx="12" cy="7" r="3.25" />
+        <path d="M5 20v-1a5.5 5.5 0 0 1 5.5-5.5h3A5.5 5.5 0 0 1 19 19v1H5Z" />
+        <path className="icon-accent" d="m10 14 2 2 2-2m-2 2v4" />
       </>
     ),
   },
@@ -96,9 +97,9 @@ const AUDIENCES = [
     href: "/who-we-help/academics",
     icon: (
       <>
-        <path d="M14 5 2 11l12 6 12-6z" />
-        <path d="M7 14v6c0 2 3.5 3.5 7 3.5s7-1.5 7-3.5v-6" />
-        <path d="M26 11v7" />
+        <path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Z" />
+        <path d="M6.5 11v5c1.4 2.7 9.6 2.7 11 0v-5" />
+        <path className="icon-accent" d="M21.5 9v7" />
       </>
     ),
   },
@@ -107,16 +108,20 @@ const AUDIENCES = [
     href: "/who-we-help/authors-and-artists",
     icon: (
       <>
-        <path d="M4 24h5L24 9l-5-5L4 19z" />
-        <path d="m17 6 5 5" />
-        <path d="M4 24h20" />
+        <path d="m4 16 9-9 4 4-9 9-4 1v-5Zm9-9 2-2a2.8 2.8 0 0 1 4 4l-2 2" />
+        <path className="icon-accent" d="M12 20h8" />
       </>
     ),
   },
   {
     label: "Nonprofits and foundations",
     href: "/who-we-help/nonprofits",
-    icon: <path d="M14 24S4 18 4 11.5A5.5 5.5 0 0 1 14 8a5.5 5.5 0 0 1 10 3.5C24 18 14 24 14 24Z" />,
+    icon: (
+      <>
+        <path d="M12 15 5.4 8.7a3.5 3.5 0 0 1 5-4.9L12 5.4l1.6-1.6a3.5 3.5 0 0 1 5 4.9L12 15Z" />
+        <path className="icon-accent" d="M5 15v2.5L9 21m10-6v2.5L15 21" />
+      </>
+    ),
   },
 ];
 
@@ -124,11 +129,10 @@ export default function HomePage() {
   return (
     <>
       {/* ------------------------------ hero ------------------------------ */}
-      <section className="hero hero--split" aria-labelledby="headline">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/advisory-boardroom.webp" className="hero-bg" alt="" fetchPriority="high" />
-        <span className="grain" aria-hidden="true" />
-        <Particles />
+      <section className="hero" aria-labelledby="headline">
+        <div className="hero-media" aria-hidden="true">
+          <Image src="/assets/advisory-boardroom.webp" fill alt="" priority sizes="(max-width: 719px) 100vw, 82vw" />
+        </div>
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow eyebrow--light">Wikipedia consultancy</p>
@@ -139,9 +143,9 @@ export default function HomePage() {
               process, with our paid role disclosed from the first edit.
             </p>
             <div className="actions">
-              <Link className="btn" href="/notability-check">
+              <a className="btn hero-jump" href="#start-check">
                 Check if I qualify <i aria-hidden="true" />
-              </Link>
+              </a>
               <Link className="btn btn--light" href="/services/wikipedia-page-corrections">
                 Fix an existing article
               </Link>
@@ -166,168 +170,122 @@ export default function HomePage() {
       </section>
 
       {/* -------------------------- the problem --------------------------- */}
-      <section className="deliverable section" aria-labelledby="risk-title">
+      <section className="home-risk section" aria-labelledby="risk-title">
         <div className="wrap">
           <div className="risk-head">
             <div className="reveal">
-              <p className="eyebrow eyebrow--light">The problem</p>
+              <p className="eyebrow">The problem</p>
               <Kinetic
                 as="h2"
                 id="risk-title"
                 text="Most paid Wikipedia pages don't last"
                 style={{ marginTop: 16 }}
               />
+              <div className="risk-copy">
+                <p>
+                  Wikipedia is written by volunteers, and they&apos;re very good at spotting a page
+                  someone paid for. Articles that read like an ad get deleted, sometimes within hours.
+                  Editors who hide that they were paid get blocked, and their work is often removed
+                  with them.
+                </p>
+                <p>
+                  Most drafts fail even before that. In one sample of 1,009 drafts submitted for review
+                  in late 2025, about two in three were declined. For business drafts, only 15% were
+                  approved. The usual reason was that the subject didn&apos;t yet meet Wikipedia&apos;s
+                  notability test.
+                </p>
+                <p>
+                  So when a firm sells you a &quot;guaranteed&quot; page, it&apos;s selling something no
+                  one can deliver. What a good consultant can do is tell you early whether you qualify,
+                  then make the strongest honest case to Wikipedia&apos;s editors.
+                </p>
+              </div>
+            </div>
+            <aside className="risk-data" aria-label="Draft review statistics">
               <DraftOdds />
-            </div>
-            <div className="risk-copy reveal" data-d="1">
-              <p>
-                Wikipedia is written by volunteers, and they&apos;re very good at spotting a page
-                someone paid for. Articles that read like an ad get deleted, sometimes within hours.
-                Editors who hide that they were paid get blocked, and their work is often removed
-                with them.
+              <p className="stat-source">
+                Source:{" "}
+                <a
+                  href="https://www.luminodigital.com/wikipedia-afc-approval-rates-report"
+                  rel="noopener nofollow"
+                  target="_blank"
+                >
+                  Lumino&apos;s Articles for Creation audit
+                </a>
+                , 1,009 submissions sampled in September and October 2025. Notability was the reason
+                given on 57% of the declines. Lumino is a Wikipedia consultancy, like us.
               </p>
-              <p>
-                Most drafts fail even before that. In one sample of 1,009 drafts submitted for review
-                in late 2025, about two in three were declined. For business drafts, only 15% were
-                approved. The usual reason was that the subject didn&apos;t yet meet Wikipedia&apos;s
-                notability test.
-              </p>
-              <p>
-                So when a firm sells you a &quot;guaranteed&quot; page, it&apos;s selling something no
-                one can deliver. What a good consultant can do is tell you early whether you qualify,
-                then make the strongest honest case to Wikipedia&apos;s editors.
-              </p>
-            </div>
+            </aside>
           </div>
-
-          <p className="stat-source reveal">
-            Source: Wikify, a sample of 1,009 Articles for Creation submissions from late 2025.
-            Notability was the reason given on more than half of the declines.
-          </p>
         </div>
       </section>
 
-      {/* ---------------------------- marquee ----------------------------- */}
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[...MARQUEE, ...MARQUEE].map((word, i) => (
-            <span key={i} style={{ display: "contents" }}>
-              <span>{word}</span>
-              <em />
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* --------------------------- what we do --------------------------- */}
-      <section className="wrap section" id="services" aria-labelledby="services-title">
-        <div className="sec-head sec-head--solo reveal">
-          <div>
-            <p className="eyebrow">Services</p>
-            <Kinetic as="h2" id="services-title" text="What we do" style={{ marginTop: 16 }} />
+      <section className="home-services section" id="services" aria-labelledby="services-title">
+        <div className="wrap">
+          <div className="sec-head sec-head--solo reveal">
+            <div>
+              <p className="eyebrow">Services</p>
+              <Kinetic as="h2" id="services-title" text="What we do" style={{ marginTop: 16 }} />
+            </div>
+            <Link className="alink" href="/services">
+              See all services <i aria-hidden="true" />
+            </Link>
           </div>
-          <Link className="alink" href="/services">
-            See all services <i aria-hidden="true" />
-          </Link>
-        </div>
 
-        <div className="cards">
-          {PHOTO_SERVICES.map((s, i) => (
-            <article className="card reveal" key={s.no} data-d={i || undefined}>
-              <div className="card-media">
-                <Image src={s.img} alt={s.alt} width={s.w} height={s.h} />
-                <span className="card-no" aria-hidden="true">
-                  {s.no}
-                </span>
-              </div>
-              <div className="card-body">
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <Link className="alink" href={s.href}>
-                  Read more <i aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="cards cards--pair">
-          <article className="card card--row reveal">
-            <div className="card-panel" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <path d="M3 24S11 11 24 11s21 13 21 13-8 13-21 13S3 24 3 24Z" />
-                <circle cx="24" cy="24" r="6" />
-              </svg>
-              <span className="card-no">04</span>
-            </div>
-            <div className="card-body">
-              <h3>Monitoring</h3>
-              <p>
-                We watch your article and tell you when something changes and what can be done about
-                it.
-              </p>
-              <Link className="alink" href="/services/wikipedia-monitoring">
-                Read more <i aria-hidden="true" />
-              </Link>
-            </div>
-          </article>
-
-          <article className="card card--row reveal" data-d="1">
-            <div className="card-panel" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <path d="M24 13 5 6v28l19 7 19-7V6z" />
-                <path d="M24 13v28" />
-              </svg>
-              <span className="card-no">05</span>
-            </div>
-            <div className="card-body">
-              <h3>Training</h3>
-              <p>
-                We show communications teams how Wikipedia works and how to ask for changes without
-                making things worse.
-              </p>
-              <Link className="alink" href="/services/wikipedia-training">
-                Read more <i aria-hidden="true" />
-              </Link>
-            </div>
-          </article>
+          <div className="cards">
+            {PHOTO_SERVICES.map((s) => (
+              <article className="card" key={s.href}>
+                <div className="card-media">
+                  <Image
+                    src={s.img}
+                    alt={s.alt}
+                    fill
+                    sizes="(max-width: 680px) 90vw, (max-width: 1370px) 29vw, 400px"
+                    style={{ objectPosition: s.position }}
+                  />
+                </div>
+                <div className="card-body">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <Link className="alink" href={s.href} aria-label={`Read more about ${s.title.toLowerCase()}`}>
+                    Read more <i aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* --------------------------- promises ----------------------------- */}
-      <section className="band-soft section" aria-labelledby="promises-title">
+      <section className="home-standards section" aria-labelledby="promises-title">
         <div className="wrap">
-          <p className="eyebrow reveal">Our promises</p>
+          <p className="eyebrow eyebrow--light">Editing standards</p>
           <Kinetic
             as="h2"
             id="promises-title"
             text="Three things we promise"
             style={{ marginTop: 16, marginBottom: "clamp(28px,3.4vw,44px)" }}
           />
-          <div className="promises">
-            {PROMISES.map((text, i) => (
-              <div className="promise reveal" key={i} data-d={i || undefined}>
-                <p>{text}</p>
-              </div>
+          <ul className="promises">
+            {PROMISES.map((text) => (
+              <li className="promise" key={text}>{text}</li>
             ))}
+          </ul>
+          <div className="wont">
+            <h3>What we won&apos;t do</h3>
+            <ul>
+              {WONT.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* ------------------------ what we won't do ------------------------ */}
-      <section className="wrap section" aria-labelledby="wont-title">
-        <div className="wont reveal">
-          <h2 id="wont-title">What we won&apos;t do</h2>
-          <ul>
-            {WONT.map((text, i) => (
-              <li key={i}>{text}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* --------------------------- who we help -------------------------- */}
-      <section className="band-soft section" id="who-we-help" aria-labelledby="audience-title">
+      <section className="home-audience band-soft section" id="who-we-help" aria-labelledby="audience-title">
         <div className="wrap">
           <p className="eyebrow reveal">Who we help</p>
           <Kinetic as="h2" id="audience-title" text="Who we work with" style={{ marginTop: 16 }} />
@@ -335,7 +293,7 @@ export default function HomePage() {
             {AUDIENCES.map((a) => (
               <Link href={a.href} key={a.href}>
                 <span className="aud-ico" aria-hidden="true">
-                  <svg viewBox="0 0 28 28">{a.icon}</svg>
+                  <svg viewBox="0 0 24 24" focusable="false">{a.icon}</svg>
                 </span>
                 {a.label}
               </Link>
@@ -345,15 +303,14 @@ export default function HomePage() {
       </section>
 
       {/* -------------------------- why it matters ------------------------ */}
-      <section className="section" aria-labelledby="why-title">
+      <section className="home-approach section" aria-labelledby="why-title">
         <div className="wrap approach-inner">
-          <figure className="approach-media reveal">
+          <figure className="editorial-photo approach-photo">
             <Image
-              className="wipe"
-              src="/assets/review-workspace.webp"
-              alt="Two colleagues reading printed articles and checking sources at a desk"
-              width={734}
-              height={1100}
+              src="/assets/reading-room.webp"
+              alt="A reading room with rows of desks surrounded by library shelves"
+              fill
+              sizes="(max-width: 719px) 90vw, (max-width: 1370px) 44vw, 580px"
             />
           </figure>
           <div className="approach-copy reveal" data-d="1">
@@ -385,7 +342,7 @@ export default function HomePage() {
       */}
 
       {/* ------------------------------ cta ------------------------------- */}
-      <section className="cta" aria-labelledby="cta-title">
+      <section className="home-cta cta" aria-labelledby="cta-title">
         <div className="wrap cta-inner">
           <div>
             <Kinetic as="h2" id="cta-title" text="Not sure if you qualify?" />

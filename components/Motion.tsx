@@ -73,7 +73,7 @@ export function Motion() {
     const markIn = (el: Element) => el.classList.add("is-in");
     document.querySelectorAll(".reveal, .rt").forEach((el) => when(el, markIn));
 
-    document.querySelectorAll<HTMLElement>(".weight-bar b, .odds-bar b").forEach((el) =>
+    document.querySelectorAll<HTMLElement>(".weight-bar b").forEach((el) =>
       when(el, (node) => {
         (node as HTMLElement).style.width = `${(node as HTMLElement).dataset.w ?? 0}%`;
       }),
@@ -116,40 +116,8 @@ export function Motion() {
       });
     }
 
-    /* ---------------- hero parallax ---------------- */
-    const heroBg = document.querySelector<HTMLElement>(".hero-bg");
-    const hero = document.querySelector<HTMLElement>(".hero");
-    if (heroBg && hero && !reduced) {
-      heroBg.style.willChange = "transform";
-      let heroQueued = false;
-      const move = () => {
-        heroQueued = false;
-        if (window.scrollY > hero.offsetHeight) return;
-        const shift = Math.min(window.scrollY * 0.14, 70);
-        heroBg.style.transform = `translate3d(0,${shift}px,0) scale(1.14)`;
-      };
-      const onScroll = () => {
-        if (heroQueued) return;
-        heroQueued = true;
-        requestAnimationFrame(move);
-      };
-      move();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      cleanups.push(() => window.removeEventListener("scroll", onScroll));
-    }
-
     /* ---------------- pointer flourishes ---------------- */
     if (fine && !reduced) {
-      document.querySelectorAll<HTMLElement>(".card").forEach((card) => {
-        const onMove = (e: MouseEvent) => {
-          const box = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - box.left}px`);
-          card.style.setProperty("--my", `${e.clientY - box.top}px`);
-        };
-        card.addEventListener("mousemove", onMove);
-        cleanups.push(() => card.removeEventListener("mousemove", onMove));
-      });
-
       document.querySelectorAll<HTMLElement>(".btn").forEach((btn) => {
         const onMove = (e: MouseEvent) => {
           const box = btn.getBoundingClientRect();
