@@ -34,6 +34,8 @@ const GROUPS: { heading: string; note: string; rows: Row[] }[] = [
 ];
 
 export function DraftOdds() {
+  let delay = 0;
+
   return (
     <div className="odds">
       {GROUPS.map((group) => (
@@ -43,14 +45,20 @@ export function DraftOdds() {
             <span>{group.note}</span>
           </h3>
           {group.rows.map((row) => (
-            <div className="odd" key={row.of}>
+            <div className="odd reveal" key={row.of} data-d={delay++ || undefined}>
               <p className="odd-line">
-                <b className="odd-number">{row.n}</b>
+                {/* Rendered at its real value, so it reads correctly with no JS.
+                    Motion.tsx overwrites it from 0 on the first frame instead. */}
+                <b className="odd-number" data-n={row.n}>
+                  {row.n}
+                </b>
                 <span className="odd-pc">%</span>
                 <span className="odd-of">{row.of}</span>
               </p>
+              {/* Likewise: --w is the resting width. The bar only starts at zero
+                  once Motion.tsx has put js-motion on the document. */}
               <span className="odds-bar" aria-hidden="true">
-                <b style={{ width: `${row.n}%` }} />
+                <b style={{ ["--w" as string]: `${row.n}%` }} data-w={row.n} />
               </span>
             </div>
           ))}

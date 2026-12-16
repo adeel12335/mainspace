@@ -1658,8 +1658,11 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
    One hue, thin marks. The figures are text, so the bars stay decoration and
    are hidden from assistive tech. Group headings, not colour, say which rows
    are decline rates and which are approval rates.
-   Fill #b0862f validated against the #07182a surface: lightness band, chroma
-   floor, CVD separation and contrast all pass.
+   Fill is one hue, so the check that matters is contrast against the #07182a
+   surface, and it passes. The validator's lightness band is a categorical
+   rule, for keeping several slots apart; with a single fill there is nothing
+   to keep it apart from. Add a second series here and that stops being true:
+   re-run the validator before you do.
    ========================================================================== */
 .odds{display:grid;gap:clamp(24px,2.8vw,34px)}
 .odds-group{display:grid;gap:clamp(14px,1.6vw,20px)}
@@ -1693,4 +1696,12 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 }
 .odds-bar b{
   display:block;height:100%;border-radius:999px;background:var(--brass-bright);
+  width:var(--w,0);
+}
+/* Only grow from zero when Motion.tsx is the one driving it. */
+.js-motion .odd:not(.is-in) .odds-bar b{width:0}
+.js-motion .odds-bar b{transition:width 1.15s var(--ease-out)}
+@media(prefers-reduced-motion:reduce){
+  .js-motion .odd:not(.is-in) .odds-bar b{width:var(--w,0)}
+  .js-motion .odds-bar b{transition:none}
 }
