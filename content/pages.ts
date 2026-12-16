@@ -1104,6 +1104,10 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: {
+      iso: "2026-12-16",
+      label: "16 December 2026"
+    },
     url: "/guides/wikipedia-page-cost",
     title: "How much does a Wikipedia page cost? | Mainspace Advisory",
     description: "What Wikipedia page creation really costs, from offers of a few hundred dollars to five-figure agency projects, and what the price should include.",
@@ -1127,23 +1131,23 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "What firms charge",
         paragraphs: [
-          "Few firms publish prices, but some figures are public. One US consultancy lists page creation at $3,500 for an individual and $5,000 for a company. A Wikipedia agency listed on Clutch has a $1,000 minimum, and most of its reviewed projects fall between $10,000 and $49,999. At the low end, Trustpilot reviewers describe firms quoting $200 to $800 at the start.",
+          "Few firms publish prices, but some figures are public. [The Discoverability Co.](https://discoverability.co/services/wikipedia/) lists page creation at $3,500 for an individual and $4,800 for a company, flat per project, with the fee refunded if its notability research says you do not qualify. [Wikiconsult](https://wikiconsult.com/en/wikipedia-page-creation-services) publishes a full list: a notability audit at $700, page creation from $2,000 and edits to an existing page from $1,600. [Wikiagency on Clutch](https://clutch.co/profile/wikiagency) shows a $1,000 minimum, an hourly rate of $25 to $49, and a most common project size of $10,000 to $49,999. At the low end, [Trustpilot reviewers](https://www.trustpilot.com/review/thewikieditors.com) describe firms quoting $200 to $800 at the start. Every figure here was checked on 16 December 2026.",
           "Our own prices are on the [pricing page](/pricing)."
         ],
         notes: [
-          "BEFORE LAUNCH: the figures above were read on 14 and 15 December 2026 from the Discoverability Company's published price, the Wikiagency profile on Clutch and Trustpilot reviews of The Wiki Editors. Link those sources and check them again, because prices change."
+          "Prices move, so re-check these before relying on them. The company figure above was $5,000 when this guide was first written and is $4,800 now."
         ]
       },
       {
         h2: "Why a very low price is a warning",
         paragraphs: [
-          "Done properly, the work takes hours of research before a word is written, and often weeks of follow-up with reviewers. A few hundred dollars can't cover that. In the same Trustpilot reviews, clients say the low first quote was followed by requests for $1,200 to $2,000 more, and several say their page was never published or was deleted soon after. Very cheap offers are also the ones most likely to skip disclosure, which breaks the Wikimedia Terms of Use and puts the page at risk."
+          "Done properly, the work takes hours of research before a word is written, and often weeks of follow-up with reviewers. A few hundred dollars can't cover that. In the same Trustpilot reviews, one client says $800 was followed by a demand for $1,200 more, and another says a $200 quote became $2,000 once the sources were questioned, and several say their page was never published or was deleted soon after. Very cheap offers are also the ones most likely to skip disclosure, which breaks the Wikimedia Terms of Use and puts the page at risk."
         ]
       },
       {
         h2: "Questions to ask before you pay",
         paragraphs: [
-          "Does the fee include a notability check, and what happens if the answer is no? Who writes the draft, and which Wikipedia account will they use? Is that account's paid work disclosed on Wikipedia? How many rounds of revision after a decline are covered? What happens to your money if the draft is never accepted? A firm that follows the rules can answer all five in writing."
+          "Does the fee include a notability check, and what happens if the answer is no? Who writes the draft, and which Wikipedia account will they use? Is that account's paid work disclosed on Wikipedia? How many rounds of revision after a decline are covered? What happens to your money if the draft is never accepted? A firm that follows the rules can answer all five in writing. The Discoverability Co., for one, publishes a refund if its research says you do not qualify."
         ]
       },
       {

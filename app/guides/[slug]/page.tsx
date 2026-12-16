@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <JsonLd data={breadcrumbLd(page.trail, page.url)} />
-      {IS_GUIDE && <JsonLd data={articleLd(page.url, page.h1, page.description)} />}
+      {IS_GUIDE && <JsonLd data={articleLd(page.url, page.h1, page.description, page.updated?.iso)} />}
       <ArticlePage page={page} />
     </>
   );

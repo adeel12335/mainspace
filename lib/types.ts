@@ -27,6 +27,11 @@ export type Cta = {
 
 export type DocPage = {
   url: string;
+  /**
+   * Overrides the shared guide date, so re-checking one guide does not claim
+   * the others were revised too. ISO date plus the form shown on the page.
+   */
+  updated?: { iso: string; label: string };
   title: string;
   description: string;
   trail: Crumb[];

@@ -75,12 +75,12 @@ export function CtaCard({ cta }: { cta: Cta }) {
   );
 }
 
-function SectionBlock({ section }: { section: Section }) {
+function SectionBlock({ section, updated }: { section: Section; updated?: string }) {
   return (
     <section>
       {section.byline && (
         <p className="byline">
-          By {GUIDE_AUTHOR}. Last updated {GUIDE_UPDATED}.
+          By {GUIDE_AUTHOR}. Last updated {updated ?? GUIDE_UPDATED}.
         </p>
       )}
       {section.h2 && <h2>{section.h2}</h2>}
@@ -140,7 +140,7 @@ export function ArticlePage({ page }: { page: DocPage }) {
         <div className="wrap doc-layout">
           <div className="article-flow">
             {page.sections.map((section, i) => (
-              <SectionBlock key={i} section={section} />
+              <SectionBlock key={i} section={section} updated={page.updated?.label} />
             ))}
           </div>
 

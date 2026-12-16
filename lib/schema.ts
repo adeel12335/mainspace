@@ -5,7 +5,7 @@ import { SITE, SITE_NAME } from "@/lib/site";
 export const GUIDE_AUTHOR = SITE_NAME;
 export const GUIDE_UPDATED_ISO = "2026-12-15";
 
-export function articleLd(url: string, headline: string, description: string) {
+export function articleLd(url: string, headline: string, description: string, updatedIso?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -18,7 +18,7 @@ export function articleLd(url: string, headline: string, description: string) {
       name: SITE_NAME,
       logo: { "@type": "ImageObject", url: `${SITE}/assets/logo.svg` },
     },
-    dateModified: GUIDE_UPDATED_ISO,
+    dateModified: updatedIso ?? GUIDE_UPDATED_ISO,
   };
 }
 
