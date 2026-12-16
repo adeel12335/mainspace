@@ -145,16 +145,40 @@ export function pageMeta(path: string, title: string, description: string) {
       url,
       title,
       description,
-      // BEFORE LAUNCH: a dedicated 1200x630 share image. This photo is a stand-in.
-      images: [{ url: `${SITE}/assets/advisory-boardroom.webp` }],
+      // 1200x630, the size every platform crops to. Built from the brand's own
+      // logo and faces; the source steps are in tools/og-share.py.
+      images: [
+        {
+          url: `${SITE}/assets/og-share.png`,
+          width: 1200,
+          height: 630,
+          alt: "Mainspace Advisory: Wikipedia consulting that follows Wikipedia's rules",
+        },
+      ],
     },
-    twitter: { card: "summary_large_image" as const, title, description },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: [`${SITE}/assets/og-share.png`],
+    },
   };
 }
 
 export function breadcrumbLd(trail: { label: string; href: string | null }[], url: string) {
+  // next.config sets trailingSlash, so a crumb has to end in a slash to point
+  // at the same URL the page declares as canonical. A fragment keeps its shape:
+  // "/#who-we-help" is a place on the home page, not a page of its own.
+  const canonical = (href: string) => {
+    if (href.includes("#")) {
+      const [path, hash] = href.split("#");
+      return `${SITE}${path.endsWith("/") ? path : `${path}/`}#${hash}`;
+    }
+    return `${SITE}${href.endsWith("/") ? href : `${href}/`}`;
+  };
+
   const items = [{ name: "Home", item: `${SITE}/` }];
-  trail.forEach((c) => items.push({ name: c.label, item: SITE + (c.href ?? url) }));
+  trail.forEach((c) => items.push({ name: c.label, item: canonical(c.href ?? url) }));
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

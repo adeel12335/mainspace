@@ -403,7 +403,7 @@ export const DOC_PAGES: DocPage[] = [
     ],
     eyebrow: "Who we help",
     h1: "Wikipedia pages for academics and researchers",
-    lead: "Academics are judged under their own notability guideline, which looks at things like significant impact on the field, major awards, named chairs, election to learned societies and editorship of major journals. That means some researchers qualify without much press coverage, and some well-known ones don't.",
+    lead: "Academics are judged under their own notability guideline, and it works differently from the usual test. It sets out eight criteria, among them significant impact on the field, a highly prestigious award, election to a selective scholarly society, a distinguished professorship and chief editorship of a major journal. Meeting any single one of them is enough. That is why some researchers qualify with almost no press coverage, while some well-known ones still don't.",
     sections: [
       {
         h2: "What we do",
@@ -411,7 +411,7 @@ export const DOC_PAGES: DocPage[] = [
           "We read your record against that guideline and tell you where you stand. If you qualify, we write a draft that describes your work accurately and cites published sources, not your CV or university profile alone. If you already have an article, we can request corrections to titles, affiliations and descriptions of your research."
         ],
         notes: [
-          "BEFORE LAUNCH: the spec asks you to check Wikipedia's academic notability criteria (WP:NPROF) against this wording."
+          "Checked against WP:NPROF, 16 Dec 2026. The guideline says verbatim: \"Academics meeting any one of the following conditions, as substantiated through reliable sources, are notable.\" It lists eight, and is explicitly an alternative to the general notability guideline, which is what lets a researcher qualify without press coverage. The five named in the lead are criteria 1, 2, 3, 5 and 8. Once one is met, Wikipedia does accept institutional sources for routine detail, which is why the sentence below says CV and university profile are not enough on their own rather than that they are unusable."
         ]
       }
     ],
