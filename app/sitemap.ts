@@ -11,6 +11,7 @@ const STATIC_PATHS = [
   "/faq",
   "/contact",
   "/notability-check",
+  "/portfolio",
 ];
 
 export const dynamic = "force-static";

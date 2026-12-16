@@ -69,6 +69,7 @@ export const NAV: NavItem[] = [
     href: "/about",
     children: [
       { label: "About Mainspace", href: "/about" },
+      { label: "Articles we have worked on", href: "/portfolio" },
       { label: "How we work", href: "/how-we-work" },
       { label: "Our editing standards", href: "/editing-standards" },
       { label: "Questions clients ask", href: "/faq" },
@@ -102,6 +103,7 @@ export const FOOTER_COLUMNS = [
     heading: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "Articles we have worked on", href: "/portfolio" },
       { label: "Our editing standards", href: "/editing-standards" },
       { label: "How we work", href: "/how-we-work" },
       { label: "Pricing", href: "/pricing" },

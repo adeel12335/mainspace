@@ -702,7 +702,11 @@ export const DOC_PAGES: DocPage[] = [
           label: "Questions clients ask",
           href: "/faq"
         }
-      ]
+,
+        {
+          label: "Articles our editors have worked on",
+          href: "/portfolio"
+        }      ]
     }
   },
   {
