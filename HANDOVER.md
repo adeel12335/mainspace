@@ -92,22 +92,19 @@ no console errors and no horizontal overflow.
 
 ## Still needed from the client
 
-Search the repo for `BEFORE LAUNCH` to find each one in place.
+**[LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md) is the list.** It gathers every
+blank in one place, grouped, with a default where there is a sensible one, so it
+can be answered in a single pass. The same points are marked in the code:
+`grep -rn "BEFORE LAUNCH" app components content lib`.
 
-- **Required by Wikipedia's paid-contribution disclosure policy:** a link to the
-  Wikipedia user page of every person who edits for Mainspace Advisory, in the
-  footer (`components/SiteFooter.tsx`) and on `/about`, with each user page
-  linking back to this site.
-- Prices and turnaround times, which is most of what `/pricing` is waiting on,
-  plus the per-service figures in `content/pages.ts`.
-- The founder paragraph on `/about`.
-- Reply time on the notability check form and in the FAQ.
-- A 1200x630 share image; `pageMeta()` currently points at a photo.
-- Privacy policy and terms of service. The content spec deliberately does not
-  draft them. Once they exist, restore the Legal column in `lib/site.ts`.
-- A proof section on the home page, if there are client quotes or numbers worth
-  standing behind. The spec says a thin or invented one does more harm than
-  none, so it is left out.
+In short: prices and turnaround across `/pricing` and the service pages; the
+founder paragraph and "Where we work" on `/about`; reply time; contact details;
+and a privacy policy and terms of service, which need a lawyer rather than us.
+
+One of them is an obligation rather than a preference. Wikipedia's
+paid-contribution policy requires a link to the user page of every person who
+edits for the firm, on every site where paid editing is advertised, with each
+user page linking back. Nothing else on the list carries that weight.
 
 Forms currently compose an email and hand it to the visitor's mail app. The
 spec's thank-you page and automatic reply both need a backend, so neither was

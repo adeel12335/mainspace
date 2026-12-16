@@ -335,10 +335,13 @@ export default function HomePage() {
       </section>
 
       {/*
-        BEFORE LAUNCH: a proof section. The content spec asks for one or two client
-        quotes, with permission, or numbers you can stand behind. It also says: if
-        you have none at launch, leave this section out, because a thin or invented
-        proof section does more harm than no section. So it is omitted.
+        No proof section here, and that is the decision rather than an omission.
+        The content spec asks for a client quote or a number you can stand behind,
+        and says to leave the section out entirely rather than run a thin or
+        invented one. There is nothing to put in it yet, so it stays out.
+
+        When there is: one or two quotes, named, with permission in writing.
+        See LAUNCH-CHECKLIST.md.
       */}
 
       {/* ------------------------------ cta ------------------------------- */}
