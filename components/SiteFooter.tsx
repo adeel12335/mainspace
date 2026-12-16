@@ -53,6 +53,18 @@ export function SiteFooter() {
       */}
       <div className="wrap footer-legal">
         <p className="footer-copy">&copy; {new Date().getFullYear()} Mainspace Advisory.</p>
+        {/* Neither licence demands credit, but naming the source is the decent thing. */}
+        <p className="footer-credit">
+          Photography from{" "}
+          <a href="https://www.pexels.com/" rel="noopener nofollow" target="_blank">
+            Pexels
+          </a>{" "}
+          and{" "}
+          <a href="https://unsplash.com/" rel="noopener nofollow" target="_blank">
+            Unsplash
+          </a>
+          , used under their free licences.
+        </p>
       </div>
     </footer>
   );

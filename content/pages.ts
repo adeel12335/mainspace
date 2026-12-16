@@ -592,65 +592,6 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
-    url: "/pricing",
-    title: "Wikipedia consulting pricing | Mainspace Advisory",
-    description: "What Wikipedia consulting costs with Mainspace Advisory, what each fee covers, and what happens if a draft is declined.",
-    trail: [
-      {
-        label: "Pricing",
-        href: null
-      }
-    ],
-    eyebrow: "Pricing",
-    h1: "Wikipedia consulting pricing",
-    lead: "We price each project after the notability assessment, once we know what the work involves.",
-    sections: [
-      {
-        notes: [
-          "BEFORE LAUNCH: the spec sets out a starting-price list here and every figure is yours to supply. Restore this section once you have them: Notability assessment: free or a price New article, including up to N resubmissions: from X Corrections and updates: from X per article Monitoring: X per month Training: X per session The spec also notes that whatever you charge, you should show what is included, since surprise charges are the main complaint in reviews of cheaper firms."
-        ]
-      },
-      {
-        h2: "What you're paying for",
-        paragraphs: [
-          "You're paying for research and writing, and for the time we spend working with Wikipedia's editors. You're not paying for a published article, because no one can sell you that. If someone offers to, read our guide on [spotting Wikipedia scams](/guides/wikipedia-scams)."
-        ]
-      },
-      {
-        h2: "What a Wikipedia page costs elsewhere",
-        paragraphs: [
-          "Few firms publish prices. Our guide to [what a Wikipedia page costs](/guides/wikipedia-page-cost) sets out the public figures, from offers of a few hundred dollars to five-figure agency projects, and the questions worth asking before you pay anyone."
-        ],
-        notes: [
-          "BEFORE LAUNCH: add an \"If a draft is declined\" section with your revision and refund policy, and a \"Payment terms\" section with deposit, milestones, currencies and refunds."
-        ]
-      }
-    ],
-    cta: {
-      heading: "Get a price for your project",
-      note: "We confirm the price in writing after the notability assessment.",
-      href: "/notability-check",
-      label: "Check if I qualify"
-    },
-    rail: {
-      heading: "Read next",
-      items: [
-        {
-          label: "How much does a Wikipedia page cost?",
-          href: "/guides/wikipedia-page-cost"
-        },
-        {
-          label: "How to spot a Wikipedia scam",
-          href: "/guides/wikipedia-scams"
-        },
-        {
-          label: "All guides",
-          href: "/guides"
-        }
-      ]
-    }
-  },
-  {
     url: "/about",
     title: "About Mainspace Advisory",
     description: "Who we are, why we started a Wikipedia consultancy that discloses its paid editing, and the rules we work by.",
