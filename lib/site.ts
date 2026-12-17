@@ -20,6 +20,10 @@ export const PHONE_HREF = "tel:+17124140542";
 export const TAWK_PROPERTY_ID = "6b242007f1142243cdef632a";
 export const TAWK_WIDGET_ID = "1ka2hq7ff";
 
+/** Google Analytics 4 web stream. The privacy policy names Google Analytics,
+ *  so update it too if this is ever removed. */
+export const GA_MEASUREMENT_ID = "G-CV31LYDZDR";
+
 /** Used as the 50-word boilerplate in the footer and as the Organization description. */
 export const BOILERPLATE =
   "Mainspace Advisory is a Wikipedia consultancy. We assess notability, write neutral drafts for Wikipedia's review process and request corrections, with our paid role always disclosed.";
