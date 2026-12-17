@@ -24,9 +24,13 @@ export const TAWK_WIDGET_ID = "1ka2hq7ff";
  *  so update it too if this is ever removed. */
 export const GA_MEASUREMENT_ID = "G-CV31LYDZDR";
 
+/** Public reCAPTCHA site key. The matching secret is RECAPTCHA_SECRET on the
+ *  server and is never shipped to the browser. */
+export const RECAPTCHA_SITE_KEY = "6LeBR0ouAAAAALXn5fiFcmKf6A0lJKoC4tf9CLvj";
+
 /** Used as the 50-word boilerplate in the footer and as the Organization description. */
 export const BOILERPLATE =
-  "Mainspace Advisory is a Wikipedia consultancy. We assess notability, write neutral drafts for Wikipedia's review process and request corrections, with our paid role always disclosed.";
+  "Mainspace Advisory is a Wikipedia consultancy. We assess notability, write neutral drafts for Wikipedia's review process and request corrections, always within Wikipedia's rules.";
 
 export type NavLink = {
   label: string;
@@ -117,11 +121,11 @@ export const NAV: NavItem[] = [
       { label: "Articles we have worked on", href: "/portfolio", icon: "doc", desc: "Our work, on the public record" },
       { label: "How we work", href: "/how-we-work", icon: "steps", desc: "The process, in order" },
       { label: "Our editing standards", href: "/editing-standards", icon: "shield", desc: "The rules we keep to" },
-      { label: "Questions clients ask", href: "/faq", icon: "question", desc: "Straight answers about paid editing" },
+      { label: "Questions clients ask", href: "/faq", icon: "question", desc: "Straight answers before you start" },
     ],
     feature: {
-      title: "Every request is public",
-      text: "Everything we do on Wikipedia happens in public, under our disclosed accounts.",
+      title: "Done by the rules",
+      text: "We work the way Wikipedia's own policies ask, which is what makes an article last.",
       href: "/editing-standards",
       label: "Read our standards",
     },

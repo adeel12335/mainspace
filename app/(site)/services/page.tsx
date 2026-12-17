@@ -17,7 +17,7 @@ const TRAIL = [{ label: "Services", href: null }];
 export const metadata = pageMeta(
   URL,
   "Wikipedia consulting services | Mainspace Advisory",
-  "Wikipedia consulting services: notability assessments, new page drafts, correction requests, monitoring and training, all with disclosed paid editing.",
+  "Wikipedia consulting services: notability assessments, new page drafts, correction requests, monitoring and training, all within Wikipedia's rules.",
 );
 
 /* Photography and the longer line for each service. The title and summary
@@ -85,7 +85,7 @@ export default function ServicesPage() {
         trail={TRAIL}
         eyebrow="Services"
         h1="Wikipedia consulting services"
-        lead="Everything we do on Wikipedia happens in public, under our disclosed accounts. You can read every request we make for you, and every reply from Wikipedia's editors."
+        lead="From the free assessment to the finished article, we handle the research, the writing and the work with Wikipedia's editors."
         image={{
           src: "/assets/advisory-hero.webp",
           alt: "Colleagues around a meeting table going through documents",
@@ -211,7 +211,7 @@ export default function ServicesPage() {
             <p className="tag">Before you choose</p>
             <Kinetic as="h2" id="sfaq-title" text="Questions clients ask" accent={["ask"]} />
             <p className="lead">
-              Straight answers about paid editing, notability, review times and what we can and
+              Straight answers about notability, review times, cost and what we can and
               can&apos;t promise.
             </p>
             <div className="faq-card">

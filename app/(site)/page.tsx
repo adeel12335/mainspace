@@ -14,7 +14,7 @@ import { PHONE, PHONE_HREF, SITE, pageMeta } from "@/lib/site";
 export const metadata = pageMeta(
   "/",
   "Wikipedia consulting and page help | Mainspace Advisory",
-  "A Wikipedia consultancy that tells you honestly if you qualify, writes neutral drafts for review and requests corrections. Paid editing always disclosed.",
+  "A Wikipedia consultancy that tells you honestly if you qualify, writes neutral drafts for review and requests corrections, all within Wikipedia's rules.",
 );
 
 /* Line icons, drawn on a 24px grid, stroke only. */
@@ -77,8 +77,8 @@ const PROMISES = [
     icon: ICONS.verdict,
   },
   {
-    title: "Everything in public",
-    text: "Every request we make on Wikipedia is disclosed and public, so you can read it.",
+    title: "Done by the rules",
+    text: "We work the way Wikipedia's own policies ask, which is what makes an article last.",
     icon: ICONS.public,
   },
   {
@@ -266,7 +266,7 @@ export default function HomePage() {
             <p className="lead">
               We&apos;ll tell you honestly whether you qualify for a Wikipedia article. If you do, we
               write a neutral, well-sourced draft and take it through Wikipedia&apos;s own review
-              process, with our paid role disclosed from the first edit.
+              process, openly and by Wikipedia's rules.
             </p>
             <div className="actions">
               <a className="btn hero-jump" href="#start-check">
@@ -278,7 +278,7 @@ export default function HomePage() {
             </div>
             <ul className="hero-checks">
               <li>Verdict before any writing</li>
-              <li>Paid role always disclosed</li>
+              <li>Done by Wikipedia&apos;s rules</li>
               <li>Every request public</li>
             </ul>
           </div>
@@ -369,8 +369,8 @@ export default function HomePage() {
               <Kinetic as="h2" id="services-title" text="What we do" accent={["do"]} />
             </div>
             <p className="lead">
-              Everything we do on Wikipedia happens in public, under our disclosed accounts. You can
-              read every request we make for you, and every reply from Wikipedia&apos;s editors.
+              From the free assessment to the finished article, we handle the research, the writing and
+              the work with Wikipedia&apos;s editors.
             </p>
           </div>
 
@@ -542,7 +542,7 @@ export default function HomePage() {
             <p className="tag">FAQ</p>
             <Kinetic as="h2" id="faq-title" text="Questions clients ask" accent={["ask"]} />
             <p className="lead">
-              Straight answers about paid editing, notability, review times and what we can and
+              Straight answers about notability, review times, cost and what we can and
               can&apos;t promise.
             </p>
             <div className="faq-card">

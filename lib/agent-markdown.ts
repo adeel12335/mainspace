@@ -8,7 +8,7 @@ Contact: ${EMAIL}
 Phone: ${PHONE}
 Site: ${SITE}/
 
-We tell you honestly whether you qualify for a Wikipedia article. If you do, we write a neutral, well-sourced draft and take it through Wikipedia's own review process, with our paid role disclosed from the first edit. We will not guarantee what volunteer editors decide.
+We tell you honestly whether you qualify for a Wikipedia article. If you do, we write a neutral, well-sourced draft and take it through Wikipedia's own review process, openly and by Wikipedia's rules. We will not guarantee what volunteer editors decide.
 
 ## Direct answers
 
@@ -50,7 +50,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/services": {
     title: "Services",
     summary:
-      "Notability assessment, new articles, corrections and updates, monitoring, and training. Paid editing is always disclosed, and we do not guarantee a volunteer editor's decision.",
+      "Notability assessment, new articles, corrections and updates, monitoring, and training, all within Wikipedia's rules.",
   },
   "/services/notability-assessment": {
     title: "Notability assessment",
@@ -111,7 +111,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/privacy": {
     title: "Privacy policy",
     summary:
-      "Contact and notability forms are stored in the site database and emailed to info@mainspaceadvisory.com. The public site uses Google Analytics, which sets cookies, to count visits; the tawk.to live chat sets its own cookies and stores chat messages. Ask info@ to delete an enquiry or a chat.",
+      "Contact and notability forms are stored in the site database and emailed to info@mainspaceadvisory.com. The forms use Google reCAPTCHA, which may set a cookie. The public site uses Google Analytics, which sets cookies, to count visits; the tawk.to live chat sets its own cookies and stores chat messages. Ask info@ to delete an enquiry or a chat.",
   },
   "/notability-check": {
     title: "Notability check",
