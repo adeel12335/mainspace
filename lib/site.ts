@@ -9,7 +9,7 @@ export const SITE = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://mainspaceadvisory.com"
 ).replace(/\/$/, "");
 export const SITE_NAME = "Mainspace Advisory";
-export const EMAIL = "contact@mainspaceadvisory.com";
+export const EMAIL = "info@mainspaceadvisory.com";
 /** Shown as written; PHONE_HREF is the same number in the form tel: links need. */
 export const PHONE = "+1 (712) 414-0542";
 export const PHONE_HREF = "tel:+17124140542";

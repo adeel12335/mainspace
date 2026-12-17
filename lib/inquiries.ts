@@ -187,3 +187,25 @@ export async function saveInquiry(body: unknown): Promise<SaveResult> {
   }
   return { ok: true };
 }
+
+export type InquiryRow = {
+  id: number;
+  kind: string;
+  name: string | null;
+  email: string;
+  organisation: string | null;
+  topic: string | null;
+  subject: string | null;
+  message: string | null;
+  created_at: Date | string;
+};
+
+export async function listInquiries(limit = 100): Promise<InquiryRow[]> {
+  const size = Math.min(Math.max(limit, 1), 200);
+  await ensureSchema();
+  const [rows] = await getPool().query(
+    `SELECT id, kind, name, email, organisation, topic, subject, message, created_at
+     FROM inquiries ORDER BY id DESC LIMIT ${size}`,
+  );
+  return rows as InquiryRow[];
+}

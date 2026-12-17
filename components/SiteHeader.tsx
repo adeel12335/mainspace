@@ -79,9 +79,14 @@ export function SiteHeader() {
           type="button"
           aria-expanded={open}
           aria-controls="navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "Close" : "Menu"} <span aria-hidden="true" />
+          <span className="menu-icon" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
 
         <nav id="navigation" className={open ? "open" : undefined} aria-label="Main navigation">
@@ -115,7 +120,10 @@ export function SiteHeader() {
                         aria-label={`${expanded ? "Hide" : "Show"} ${item.label} links`}
                         onClick={() => setGroup(expanded ? null : item.label)}
                       >
-                        <i className="caret" aria-hidden="true" />
+                        <span className="acc-icon" aria-hidden="true">
+                          <span />
+                          <span />
+                        </span>
                       </button>
                     )}
                   </div>

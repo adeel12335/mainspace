@@ -767,7 +767,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "If we get it wrong",
         paragraphs: [
-          "If a Wikipedia editor raises a concern about our work, we respond on the talk page, openly. If you think we've broken one of these standards, tell us at [contact@mainspaceadvisory.com](mailto:contact@mainspaceadvisory.com)."
+          "If a Wikipedia editor raises a concern about our work, we respond on the talk page, openly. If you think we've broken one of these standards, tell us at [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com)."
         ]
       },
       {
