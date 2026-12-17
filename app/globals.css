@@ -1357,7 +1357,10 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 }
 .nav-list > li{position:relative}
 
+/* "Who we help" is three words; left to wrap it took the header from 69px to
+   90px on narrow laptops. It is a menu label, so it should never wrap. */
 .site-header nav a.nav-top{
+  white-space:nowrap;
   display:inline-flex;align-items:center;gap:7px;
   padding:9px 11px;border-radius:var(--r-sm);
   font-size:.875rem;font-weight:700;letter-spacing:.004em;color:#2b4159;
@@ -1390,7 +1393,7 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 
 .site-header nav .btn.nav-cta{min-height:46px;padding-inline:20px;font-size:.86rem}
 
-@media (width > 1000px){
+@media (width > 1080px){
   /* the group keeps the pointer inside while it travels to the panel */
   .nav-group{padding-block:28px;margin-block:-28px}
   .nav-panel{
@@ -1415,7 +1418,7 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 }
 
 /* ---------- drawer ---------- */
-@media (max-width:1000px){
+@media (max-width:1080px){
   html{scroll-padding-top:86px}
   .header-inner{min-height:68px;position:relative;gap:12px}
   .logo img,.logo svg{width:min(186px,48vw)}
@@ -1573,7 +1576,7 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 }
 
 /* ---------- menu: glass panels, lit CTA ---------- */
-@media (width > 1000px){
+@media (width > 1080px){
   .nav-panel{
     background:rgba(252,253,255,.82);
     border-color:rgba(255,255,255,.7);
