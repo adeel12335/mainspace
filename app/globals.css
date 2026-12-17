@@ -260,15 +260,19 @@ h4{font-size:1.02rem;letter-spacing:-.015em}
   position:relative;isolation:isolate;overflow:hidden;
   background:var(--ink);color:#fff;
 }
+/* The photo has to be at full strength in the gap between the copy and the
+   form card, and around that card - not under it. The mask used to reach black
+   at 60% of this box, which lands at 67% of the hero, inside the card, so the
+   only fully visible photo was the part nobody could see. */
 .hero-media{
-  position:absolute;inset:0 0 0 18%;z-index:-2;
-  mask-image:linear-gradient(to right,transparent,#000 60%);
+  position:absolute;inset:0 0 0 14%;z-index:-2;
+  mask-image:linear-gradient(to right,transparent,#000 32%);
 }
 .hero-media img{object-fit:cover;object-position:55% 46%;filter:saturate(.82)}
 .hero::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-    linear-gradient(90deg,var(--ink),rgba(7,24,42,.94) 35%,rgba(7,24,42,.55) 62%,rgba(7,24,42,.22)),
+    linear-gradient(90deg,var(--ink) 0%,rgba(7,24,42,.95) 34%,rgba(7,24,42,.6) 52%,rgba(7,24,42,.3) 68%,rgba(7,24,42,.24) 100%),
     linear-gradient(0deg,rgba(7,24,42,.62),transparent 50%);
 }
 .hero-inner{
