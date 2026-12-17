@@ -15,7 +15,16 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: BOILERPLATE,
-  icons: { icon: [{ url: "/assets/favicon.svg", type: "image/svg+xml" }] },
+  // The SVG is what modern browsers use. The .ico is there because browsers
+  // and crawlers request /favicon.ico whether or not anything links to it, and
+  // it was answering 404; the PNG is what iOS saves to a home screen.
+  icons: {
+    icon: [
+      { url: "/assets/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "48x48 32x32 16x16" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 
 export const viewport: Viewport = {
