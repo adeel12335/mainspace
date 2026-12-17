@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
 import { JsonLd } from "@/components/JsonLd";
-import { Motion } from "@/components/Motion";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { BOILERPLATE, EMAIL, PHONE_HREF, SITE, SITE_NAME } from "@/lib/site";
 
 import "./globals.css";
@@ -98,20 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <div className="progress" aria-hidden="true">
-          <span />
-        </div>
-
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
-
-        <Motion />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

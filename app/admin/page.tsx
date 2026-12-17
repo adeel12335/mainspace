@@ -1,38 +1,51 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import Link from "next/link";
 
 import { login, logout } from "@/app/admin/actions";
 import { ADMIN_COOKIE, adminConfigured, sessionValid } from "@/lib/admin-session";
-import { listInquiries } from "@/lib/inquiries";
+import { listInquiries, type InquiryRow } from "@/lib/inquiries";
 import { EMAIL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Enquiries | Mainspace Advisory",
+  title: "Desk | Mainspace Advisory",
   robots: { index: false, follow: false },
 };
 
-function when(value: Date | string) {
+function asDate(value: Date | string) {
   const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function when(value: Date | string) {
+  const date = asDate(value);
+  if (!date) return "";
   return new Intl.DateTimeFormat("en-GB", {
-    dateStyle: "medium",
-    timeStyle: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
     timeZone: "UTC",
   }).format(date);
+}
+
+function label(kind: string) {
+  return kind === "notability" ? "Notability" : "Contact";
 }
 
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; kind?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, kind: rawKind } = await searchParams;
+  const kind = rawKind === "contact" || rawKind === "notability" ? rawKind : "";
   const jar = await cookies();
   const signedIn = adminConfigured() && sessionValid(jar.get(ADMIN_COOKIE)?.value);
 
-  let rows: Awaited<ReturnType<typeof listInquiries>> = [];
+  let rows: InquiryRow[] = [];
   let failed = false;
   if (signedIn) {
     try {
@@ -42,67 +55,138 @@ export default async function AdminPage({
     }
   }
 
+  const contact = rows.filter((row) => row.kind === "contact").length;
+  const notability = rows.filter((row) => row.kind === "notability").length;
+  const shown = kind ? rows.filter((row) => row.kind === kind) : rows;
+  const latest = rows[0];
+
   return (
-    <main id="main" className="section">
-      <div className="wrap admin-wrap">
-        <p className="tag">Private</p>
-        <h1>Enquiries</h1>
-
-        {!adminConfigured() && (
-          <p className="lead">The admin password is not set on the server yet.</p>
-        )}
-
-        {adminConfigured() && !signedIn && (
-          <form className="panel admin-login" action={login}>
-            {error && (
-              <p className="form-alert is-on" role="alert">
-                That password is not right.
-              </p>
-            )}
-            <div className="field-group">
-              <label htmlFor="admin-password">Password</label>
-              <input id="admin-password" name="password" type="password" autoComplete="current-password" required />
-            </div>
-            <button className="btn" type="submit">
-              Sign in <i aria-hidden="true" />
+    <main id="main" className="desk-main">
+      <header className="desk-top">
+        <p className="desk-brand">
+          <span>Mainspace</span> Desk
+        </p>
+        {signedIn && (
+          <form action={logout}>
+            <button className="desk-out" type="submit">
+              Sign out
             </button>
           </form>
         )}
+      </header>
 
-        {signedIn && (
-          <>
-            <div className="admin-bar">
-              <p>
-                {rows.length} saved. New ones are also sent to {EMAIL}.
+      {!adminConfigured() && (
+        <section className="desk-card desk-login">
+          <h1>The desk password is not set yet.</h1>
+        </section>
+      )}
+
+      {adminConfigured() && !signedIn && (
+        <section className="desk-card desk-login">
+          <p className="desk-kicker">Private</p>
+          <h1>Open the desk</h1>
+          <p className="desk-lead">Enquiries from the site forms land here, and in {EMAIL}.</p>
+          <form action={login}>
+            {error && (
+              <p className="desk-alert" role="alert">
+                That password is not right.
               </p>
-              <form action={logout}>
-                <button className="btn btn--ghost" type="submit">
-                  Sign out
-                </button>
-              </form>
+            )}
+            <label htmlFor="admin-password">Password</label>
+            <input id="admin-password" name="password" type="password" autoComplete="current-password" required />
+            <button className="desk-go" type="submit">
+              Sign in
+            </button>
+          </form>
+        </section>
+      )}
+
+      {signedIn && (
+        <div className="desk-grid">
+          <section className="desk-lime">
+            <p className="desk-kicker">Inbox</p>
+            {failed ? (
+              <p className="desk-lime-copy">The enquiry list could not be loaded.</p>
+            ) : (
+              <>
+                <h1>{rows.length}</h1>
+                <p className="desk-lime-copy">
+                  {rows.length === 1 ? "enquiry saved" : "enquiries saved"}. New ones are also sent to {EMAIL}.
+                </p>
+              </>
+            )}
+            {latest && (
+              <p className="desk-latest">
+                Latest: {latest.name || "Name not given"}
+                {(latest.topic || latest.subject) && ` · ${latest.topic || latest.subject}`}
+              </p>
+            )}
+            <a className="desk-mail" href={`mailto:${EMAIL}`}>
+              Open {EMAIL}
+            </a>
+          </section>
+
+          <section className="desk-card desk-split" aria-label="Enquiry types">
+            <h2>By form</h2>
+            <div className="desk-pills">
+              <p>
+                <strong>{failed ? "n/a" : contact}</strong>
+                <span>Contact</span>
+              </p>
+              <p>
+                <strong>{failed ? "n/a" : notability}</strong>
+                <span>Notability</span>
+              </p>
             </div>
-            {failed && <p className="form-alert is-on">The enquiry list could not be loaded.</p>}
-            {!failed && rows.length === 0 && <p>No enquiries yet.</p>}
-            <ul className="admin-list">
-              {rows.map((row) => (
-                <li key={row.id}>
-                  <p className="admin-meta">
-                    <span>{when(row.created_at)} UTC</span>
-                    <span>{row.kind}</span>
-                    {(row.topic || row.subject) && <span>{row.topic || row.subject}</span>}
-                  </p>
-                  <h2>{row.name || "Name not given"}</h2>
-                  <p>
-                    <a href={`mailto:${row.email}`}>{row.email}</a>
-                    {row.organisation ? ` · ${row.organisation}` : ""}
-                  </p>
-                  {row.message && <pre>{row.message}</pre>}
-                </li>
+          </section>
+
+          <section className="desk-card desk-inbox">
+            <div className="desk-inbox-bar">
+              <h2>Enquiries</h2>
+              <nav aria-label="Filter enquiries">
+                <Link href="/admin/" aria-current={kind ? undefined : "page"}>
+                  All
+                </Link>
+                <Link href="/admin/?kind=contact" aria-current={kind === "contact" ? "page" : undefined}>
+                  Contact
+                </Link>
+                <Link href="/admin/?kind=notability" aria-current={kind === "notability" ? "page" : undefined}>
+                  Notability
+                </Link>
+              </nav>
+            </div>
+
+            {failed && <p className="desk-alert">The enquiry list could not be loaded.</p>}
+            {!failed && shown.length === 0 && <p className="desk-empty">Nothing in this view yet.</p>}
+
+            <div className="desk-list">
+              {shown.map((row) => (
+                <details key={row.id} className="desk-item">
+                  <summary>
+                    <span className="desk-who">
+                      <strong>{row.name || "Name not given"}</strong>
+                      <span>{row.email}</span>
+                    </span>
+                    <span className={`desk-kind desk-kind--${row.kind}`}>{label(row.kind)}</span>
+                    <time dateTime={asDate(row.created_at)?.toISOString()}>{when(row.created_at)} UTC</time>
+                    <span className="desk-mark" aria-hidden="true" />
+                  </summary>
+                  <div className="desk-body">
+                    {(row.organisation || row.topic || row.subject) && (
+                      <p className="desk-facts">
+                        {row.organisation && <span>{row.organisation}</span>}
+                        {(row.topic || row.subject) && <span>{row.topic || row.subject}</span>}
+                      </p>
+                    )}
+                    {row.message && <pre>{row.message}</pre>}
+                    <a href={`mailto:${row.email}`}>Reply to {row.email}</a>
+                  </div>
+                </details>
               ))}
-            </ul>
-          </>
-        )}
-      </div>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   );
 }

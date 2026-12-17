@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 import { SubHero } from "@/components/ArticlePage";
+import { Motion } from "@/components/Motion";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata = {
   title: "Page not found | Mainspace Advisory",
@@ -12,6 +15,11 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main">
       <SubHero
         trail={[{ label: "Page not found", href: null }]}
         eyebrow="404"
@@ -34,6 +42,9 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
+      </main>
+      <SiteFooter />
+      <Motion />
     </>
   );
 }
