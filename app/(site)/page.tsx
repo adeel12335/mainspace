@@ -594,7 +594,7 @@ export default function HomePage() {
               <Kinetic as="h2" id="cta-title" text="Not sure if you qualify?" accent={["qualify?"]} />
               <p>
                 Send us the best three articles written about you (not by you). We&apos;ll tell you
-                what we think. A written assessment is $700.
+                what we think. The written assessment is free.
               </p>
             </div>
             <Link className="btn btn--light" href="/notability-check">

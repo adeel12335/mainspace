@@ -63,7 +63,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "What does it cost?",
-    a: "A notability assessment is $700. A new article starts at $2,000, corrections at $1,600 and training at $2,000. We confirm the price for each project in writing after the assessment. See our [pricing page](/pricing)."
+    a: "The notability assessment is free. A new article starts at $2,000, corrections at $1,600 and training at $2,000. We confirm the price for each project in writing after the assessment. See our [pricing page](/pricing)."
   }
 ];
 

@@ -17,7 +17,7 @@ export function SiteFooter() {
           <p className="footer-cta-title">Not sure if you qualify?</p>
           <p>
             Send us the best three articles written about you (not by you). We&apos;ll tell you what
-            we think. A written assessment is $700.
+            we think. The written assessment is free.
           </p>
           <Link className="btn btn--light" href="/notability-check">
             Start a notability check <i aria-hidden="true" />

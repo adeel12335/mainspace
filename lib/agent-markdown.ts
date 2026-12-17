@@ -19,7 +19,7 @@ We tell you honestly whether you qualify for a Wikipedia article. If you do, we 
 
 ## Services
 
-- [Notability assessment](${SITE}/services/notability-assessment/): Before anything is written, we read what has been published and say in writing whether an article is likely to be accepted.
+- [Notability assessment](${SITE}/services/notability-assessment/): Before anything is written, we read what has been published and say in writing whether an article is likely to be accepted. The assessment is free.
 - [New articles](${SITE}/services/wikipedia-page-creation/): If the sources are there, we write a neutral draft with every claim cited and submit it for review by a volunteer editor.
 - [Corrections and updates](${SITE}/services/wikipedia-page-corrections/): We ask Wikipedia's editors to fix a wrong fact or an unsourced claim on the article's talk page, with sources.
 - [Monitoring](${SITE}/services/wikipedia-monitoring/): We watch an article and say when something changes and what can be done about it.
@@ -55,7 +55,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/services/notability-assessment": {
     title: "Notability assessment",
     summary:
-      "Before anything is written, we read what has been published about the subject and say in writing whether an article is likely to be accepted.",
+      "Before anything is written, we read what has been published about the subject and say in writing whether an article is likely to be accepted. The assessment is free.",
   },
   "/services/wikipedia-page-creation": {
     title: "New articles",
@@ -79,7 +79,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/pricing": {
     title: "Pricing",
     summary:
-      "Notability assessment $700. New article from $2,000, including one month of watching. Corrections from $1,600. Training from $2,000. The project figure is confirmed in writing after the assessment.",
+      "The notability assessment is free. New article from $2,000, including one month of watching. Corrections from $1,600. Training from $2,000. The project figure is confirmed in writing after the assessment.",
   },
   "/about": {
     title: "About",

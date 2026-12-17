@@ -12,13 +12,13 @@ const TRAIL = [{ label: "Pricing", href: null }];
 export const metadata = pageMeta(
   URL,
   "Wikipedia consulting pricing | Mainspace Advisory",
-  "Starting prices for a Wikipedia notability assessment, a new article, corrections and training. The figure for your project is confirmed in writing.",
+  "The notability assessment is free. Starting prices for a new article, corrections and training. The figure for your project is confirmed in writing.",
 );
 
 const PLANS = [
   {
     name: "Notability assessment",
-    price: "$700",
+    price: "Free",
     from: false,
     text: "A written verdict on whether the sources are strong enough, before any draft is commissioned.",
     href: "/services/notability-assessment",
@@ -102,7 +102,7 @@ const DRIVERS = [
 
 const STEPS = [
   "You send us the subject and the coverage you know of. Nothing is charged for that conversation.",
-  "We return a written notability assessment. That is $700. If the sources are not there, we stop here and tell you what is missing.",
+  "We return a written notability assessment at no charge. If the sources are not there, we stop here and tell you what is missing.",
   "If they are, we put the scope and the price in writing, including what we can and cannot control. No work starts until you agree to it.",
 ];
 
@@ -114,7 +114,7 @@ export default function PricingPage() {
         trail={TRAIL}
         eyebrow="Pricing"
         h1="Wikipedia consulting pricing"
-        lead="These are the starting prices. We confirm the figure for your project in writing after the assessment."
+        lead="The notability assessment is free. We confirm the figure for any further work in writing after it."
       />
 
       <section className="wrap section" aria-labelledby="plans-title">
@@ -124,8 +124,8 @@ export default function PricingPage() {
             <Kinetic as="h2" id="plans-title" text="What the work costs" style={{ marginTop: 16 }} />
           </div>
           <p className="lead">
-            The same published starting rates other firms list. Talking to us costs nothing. The
-            assessment is the first thing that does.
+            The assessment is free. A new article, corrections and training use the published
+            starting rates below.
           </p>
         </div>
         <div className="plan-grid">
@@ -237,8 +237,9 @@ export default function PricingPage() {
             <section>
               <h2>What the rest of the market charges</h2>
               <p>
-                The cards above use those published starting rates. Some firms charge more for a
-                finished page, and some will not publish a number at all. Firms quoting $200 to
+                The paid cards use those published starting rates. The assessment is free. Some
+                firms charge more for a finished page, and some will not publish a number at all.
+                Firms quoting $200 to
                 $800 are the ones whose customers most often report being asked for more later. Our
                 guide to{" "}
                 <Link className="text-link" href="/guides/wikipedia-page-cost">
@@ -253,7 +254,7 @@ export default function PricingPage() {
             <CtaCard
               cta={{
                 heading: "Get a price for your project",
-                note: "It starts with the assessment. We confirm the price in writing after it.",
+                note: "The assessment is free. We confirm the price of any further work in writing after it.",
                 href: "/notability-check",
                 label: "Check if I qualify",
               }}

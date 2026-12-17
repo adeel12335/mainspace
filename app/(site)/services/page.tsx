@@ -187,12 +187,12 @@ export default function ServicesPage() {
             <Kinetic
               as="h2"
               id="price-title"
-              text="From $700"
-              accent={["$700"]}
+              text="The assessment is free"
+              accent={["free"]}
             />
             <p>
-              A notability assessment is $700. A new article starts at $2,000. We confirm your
-              figure in writing after the assessment.
+              A notability assessment costs nothing. A new article starts at $2,000. We confirm
+              your figure in writing after the assessment.
             </p>
           </div>
           <div className="actions reveal" data-d="1">
