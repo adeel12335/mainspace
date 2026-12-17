@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { JsonLd } from "@/components/JsonLd";
 import { HeroForm } from "@/components/HeroForm";
 import { DraftOdds } from "@/components/DraftOdds";
 import { Kinetic } from "@/components/Kinetic";
-import { pageMeta } from "@/lib/site";
+import { SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/",
@@ -128,6 +129,24 @@ const AUDIENCES = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Services",
+          itemListElement: PHOTO_SERVICES.map((service, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "Service",
+              name: service.title,
+              description: service.text,
+              url: `${SITE}${service.href}/`,
+              provider: { "@id": `${SITE}/#organization` },
+            },
+          })),
+        }}
+      />
       {/* ------------------------------ hero ------------------------------ */}
       <section className="hero" aria-labelledby="headline">
         <div className="hero-media" aria-hidden="true">

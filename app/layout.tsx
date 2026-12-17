@@ -34,6 +34,7 @@ export const viewport: Viewport = {
 const organisationLd = {
   "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
+  "@id": `${SITE}/#organization`,
   name: SITE_NAME,
   areaServed: "Worldwide",
   knowsAbout: [
@@ -72,7 +73,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        <link
+          rel="preload"
+          href="/assets/Inter-Bold.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <JsonLd data={organisationLd} />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": `${SITE}/#website`,
+            name: SITE_NAME,
+            url: `${SITE}/`,
+            description: BOILERPLATE,
+            inLanguage: "en",
+            publisher: { "@id": `${SITE}/#organization` },
+          }}
+        />
       </head>
       <body>
         <a className="skip" href="#main">
