@@ -38,6 +38,8 @@ export type DocPage = {
   eyebrow: string;
   h1: string;
   lead: string;
+  /** Optional photograph behind the sub-hero, on the side away from the copy. */
+  image?: { src: string; alt: string };
   sections: Section[];
   cta: Cta;
   rail: { heading: string; items: RailLink[] } | null;

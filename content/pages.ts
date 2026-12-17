@@ -24,6 +24,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Service",
     h1: "Wikipedia notability assessment",
     lead: "Find out if you qualify before you pay for a draft",
+    image: {
+      src: "/assets/editorial-method.webp",
+      alt: "An editor reading through printed source material"
+    },
     sections: [
       {
         paragraphs: [
@@ -88,6 +92,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Service",
     h1: "Wikipedia page creation, done through Wikipedia's own review",
     lead: "A draft Wikipedia's reviewers can accept",
+    image: {
+      src: "/assets/draft-writing.webp",
+      alt: "A fountain pen writing in a notebook by lamplight"
+    },
     sections: [
       {
         paragraphs: [
@@ -146,6 +154,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Service",
     h1: "Fix or update your page with our Wikipedia editing service",
     lead: "Our Wikipedia editing service exists because an existing article can be years out of date, or just wrong. Editing it yourself usually backfires. Wikipedia asks people with a conflict of interest, including anyone paid to represent you, to request changes on the article's talk page so an independent editor can review them. That's what we do.",
+    image: {
+      src: "/assets/corrections-redpen.webp",
+      alt: "A hand holding a red pen above a notepad"
+    },
     sections: [
       {
         h2: "What we do",
@@ -204,6 +216,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Service",
     h1: "Wikipedia page monitoring",
     lead: "Know when your article changes",
+    image: {
+      src: "/assets/monitoring-ledger.webp",
+      alt: "An open handwritten ledger beside archival gloves"
+    },
     sections: [
       {
         paragraphs: [
@@ -251,6 +267,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Service",
     h1: "Wikipedia training for communications teams",
     lead: "A lot of Wikipedia trouble starts with a well-meaning employee who edits the company's article. The edit gets reverted, the account gets flagged, and sometimes a note about it ends up in the article itself. A short session can prevent that.",
+    image: {
+      src: "/assets/advisory-hero.webp",
+      alt: "Colleagues around a meeting table going through documents"
+    },
     sections: [
       {
         h2: "What the session covers",
@@ -297,6 +317,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Who we help",
     h1: "Wikipedia pages for companies",
     lead: "Wikipedia is harder on companies than on almost any other subject. Its guideline for organisations excludes most of what companies usually point to: press releases, funding announcements, product launches, awards from industry bodies, and articles based on interviews with the founders. In Lumino's late-2025 audit of 1,009 drafts sent for review, 15% of business drafts were approved, and 6% of tech company drafts.",
+    image: {
+      src: "/assets/company-facade.webp",
+      alt: "The glass facade of a modern office building"
+    },
     sections: [
       {
         paragraphs: [
@@ -353,6 +377,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Who we help",
     h1: "Wikipedia page for a person: executives and founders",
     lead: "A Wikipedia page for a person rests on coverage, not on rank. A senior title doesn't make someone notable on Wikipedia. Profiles in national newspapers, books that discuss your work, and long features in serious trade publications all count. Quotes in articles about your company, conference bios and podcast interviews usually don't.",
+    image: {
+      src: "/assets/executive-view.webp",
+      alt: "A boardroom table before a window over the city at dusk"
+    },
     sections: [
       {
         h2: "Biographies are held to stricter rules",
@@ -404,6 +432,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Who we help",
     h1: "Wikipedia pages for academics and researchers",
     lead: "Academics are judged under their own notability guideline, and it works differently from the usual test. It sets out eight criteria, among them significant impact on the field, a highly prestigious award, election to a selective scholarly society, a distinguished professorship and chief editorship of a major journal. Meeting any single one of them is enough. That is why some researchers qualify with almost no press coverage, while some well-known ones still don't.",
+    image: {
+      src: "/assets/academic-library.webp",
+      alt: "A university reading room lined with books and brass lamps"
+    },
     sections: [
       {
         h2: "What we do",
@@ -452,6 +484,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Who we help",
     h1: "Wikipedia pages for authors, artists and musicians",
     lead: "For creative work, the sources that count are reviews in established publications, critical writing about your work, and serious coverage of your career. Wikipedia's specific guidelines for creative professionals also look at things like major awards and work held in significant collections. Sales figures, follower counts and self-published press kits don't help much.",
+    image: {
+      src: "/assets/author-study.webp",
+      alt: "An antique writing desk with an open journal and old books"
+    },
     sections: [
       {
         h2: "What the assessment tells you",
@@ -497,6 +533,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Who we help",
     h1: "Wikipedia pages for nonprofits and foundations",
     lead: "Wikipedia applies the same organisations guideline to nonprofits as to companies, so good work alone doesn't qualify an organisation. What counts is in-depth coverage in reliable sources that the organisation didn't write or pay for. Annual reports, grant announcements and partner websites usually don't count.",
+    image: {
+      src: "/assets/advisory-hero.webp",
+      alt: "Colleagues around a meeting table going through documents"
+    },
     sections: [
       {
         h2: "Existing charity articles",
@@ -541,6 +581,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Process",
     h1: "Our Wikipedia page creation process",
     lead: "The Wikipedia page creation process is slow and public. Here is what happens, in order, and who makes the decision at each step.",
+    image: {
+      src: "/assets/research-drafting.webp",
+      alt: "A consultant working at a laptop in a quiet office"
+    },
     sections: [
       {
         steps: [
@@ -604,6 +648,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "About",
     h1: "About Mainspace Advisory",
     lead: "A Wikipedia consultancy for companies, people and organisations, working inside Wikipedia's rules on paid editing.",
+    image: {
+      src: "/assets/source-assessment.webp",
+      alt: "Two colleagues going through printed sources at a table"
+    },
     sections: [
       {
         notes: [
@@ -663,6 +711,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Standards",
     h1: "Our ethical Wikipedia editing standards",
     lead: "Ethical Wikipedia editing comes down to a short list of rules. These are the ones we follow on every project. They're based on Wikipedia's own policies, and they're part of every client agreement.",
+    image: {
+      src: "/assets/editorial-method.webp",
+      alt: "An editor reading through printed source material"
+    },
     sections: [
       {
         h2: "Disclosure",
@@ -776,6 +828,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Guide",
     h1: "Do I qualify for a Wikipedia article?",
     lead: "Wikipedia doesn't ask whether you're important or famous. It asks whether reliable, independent sources have written about you in enough depth to build an article from. Editors call this notability. It's the reason most drafts are declined.",
+    image: {
+      src: "/assets/source-assessment.webp",
+      alt: "Two colleagues going through printed sources at a table"
+    },
     sections: [
       {
         byline: true
@@ -848,6 +904,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Guide",
     h1: "How to correct a Wikipedia article: ask, don't edit it",
     lead: "If you want to know how to correct a Wikipedia article, the quickest-looking fix is to edit it yourself. Please don't. Wikipedia's conflict of interest guideline asks people with a link to the subject to suggest changes, not make them. Direct edits by the subject or their staff are often reverted, and the account can end up blocked. Sometimes the episode gets mentioned in the article.",
+    image: {
+      src: "/assets/corrections-redpen.webp",
+      alt: "A hand holding a red pen above a notepad"
+    },
     sections: [
       {
         byline: true
@@ -915,6 +975,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Guide",
     h1: "How to spot a Wikipedia scam",
     lead: "Every year people pay for Wikipedia articles that are never published, or are deleted within days. Some scams are run by people who claim to be Wikipedia administrators or reviewers. Wikipedia keeps its own warning page about them. In 2015 it blocked 381 accounts from one ring that targeted businesses whose drafts had been declined.",
+    image: {
+      src: "/assets/draft-writing.webp",
+      alt: "A fountain pen writing in a notebook by lamplight"
+    },
     sections: [
       {
         byline: true
@@ -981,6 +1045,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Guide",
     h1: "How to create a Wikipedia page for your company",
     lead: "Most guides on this topic start with \"create an account\". There's a step before that, which is finding out whether your company can have a page at all. Most company drafts are declined. In Lumino's audit of 1,009 drafts sent for review in late 2025, 15% of business drafts were approved.",
+    image: {
+      src: "/assets/company-facade.webp",
+      alt: "The glass facade of a modern office building"
+    },
     sections: [
       {
         byline: true
@@ -1069,6 +1137,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Guide",
     h1: "How much does a Wikipedia page cost?",
     lead: "Creating a Wikipedia article is free. Anyone can write a draft and submit it, and Wikipedia's volunteers never charge to review one. What people pay for is someone else's time: the research, the writing and the work with reviewers. Prices for that vary a great deal.",
+    image: {
+      src: "/assets/price-coverage.webp",
+      alt: "A stack of folded newspapers, one open at a business section"
+    },
     sections: [
       {
         byline: true
@@ -1145,6 +1217,10 @@ export const DOC_PAGES: DocPage[] = [
     eyebrow: "Guide",
     h1: "Why was my Wikipedia page declined or deleted?",
     lead: "If your draft was declined or your page was deleted, you have plenty of company. In Lumino's audit of 1,009 drafts sent for review in late 2025, 68% were declined, and notability was the reason given on 57% of them. These are the usual reasons, with what you can do about each.",
+    image: {
+      src: "/assets/monitoring-ledger.webp",
+      alt: "An open handwritten ledger beside archival gloves"
+    },
     sections: [
       {
         byline: true

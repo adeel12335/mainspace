@@ -22,6 +22,10 @@ export default function ServicesPage() {
         eyebrow="Services"
         h1="Wikipedia consulting services"
         lead="Everything we do on Wikipedia happens in public, under our disclosed accounts. You can read every request we make for you, and every reply from Wikipedia's editors."
+        image={{
+          src: "/assets/advisory-hero.webp",
+          alt: "Colleagues around a meeting table going through documents",
+        }}
       />
       <div className="wrap section">
         <p className="lead measure reveal" style={{ marginBottom: "clamp(30px,3.6vw,48px)" }}>

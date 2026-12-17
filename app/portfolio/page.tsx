@@ -23,6 +23,10 @@ export default function PortfolioPage() {
         eyebrow="Our work"
         h1="Articles our editors have worked on"
         lead="Wikipedia keeps a public record of everything anyone does to an article. So rather than describe our work, here is where to go and read it."
+        image={{
+          src: "/assets/author-study.webp",
+          alt: "An antique writing desk with an open journal and old books",
+        }}
       />
 
       <div className="section">

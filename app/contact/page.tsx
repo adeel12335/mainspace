@@ -21,6 +21,10 @@ export default function ContactPage() {
         eyebrow="Contact"
         h1="Contact us"
         lead="For a new article, the notability check form is the quickest start. For anything else, such as corrections, monitoring, training or a question, write to us here."
+        image={{
+          src: "/assets/executive-view.webp",
+          alt: "A boardroom table before a window over the city at dusk",
+        }}
       />
 
       <div className="section">

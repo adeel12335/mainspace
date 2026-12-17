@@ -30,6 +30,10 @@ export default function NotabilityCheckPage() {
         eyebrow="Notability check"
         h1="Start a Wikipedia notability check"
         lead="A Wikipedia notability check tells you whether the published record supports an article. The more good sources you send, the more useful our answer will be. Please don't worry if you're unsure what counts; sorting that out is our job."
+        image={{
+          src: "/assets/source-assessment.webp",
+          alt: "Two colleagues going through printed sources at a table",
+        }}
       />
 
       <div className="section">

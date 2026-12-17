@@ -22,6 +22,10 @@ export default function GuidesPage() {
         eyebrow="Guides"
         h1="Wikipedia guides"
         lead="What we would tell you if you called and asked. No sign-up, and nothing held back for a sales call."
+        image={{
+          src: "/assets/academic-library.webp",
+          alt: "A university reading room lined with books and brass lamps",
+        }}
       />
       <div className="wrap section">
         <IndexRows rows={GUIDE_ROWS} cta="Read the guide" />

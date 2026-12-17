@@ -24,6 +24,10 @@ export default function FaqPage() {
         eyebrow="Questions"
         h1="Wikipedia consulting: questions clients ask"
         lead="Straight answers about paid editing, notability, review times and what we can and can't promise."
+        image={{
+          src: "/assets/research-drafting.webp",
+          alt: "A consultant working at a laptop in a quiet office",
+        }}
       />
       <div className="section">
         <div className="wrap doc-layout">

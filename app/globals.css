@@ -1712,3 +1712,28 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
   .js-motion .odd:not(.is-in) .odds-bar b{width:var(--w,0)}
   .js-motion .odds-bar b{transition:none}
 }
+
+/* ==========================================================================
+   LAYER 11 — photographs behind the sub-heroes
+   Same lesson as the home hero: the photo must be at full strength where
+   nothing covers it. The copy runs to roughly 50% here, so the mask reaches
+   black just past that and the wash eases off behind it.
+   ========================================================================== */
+.sub-hero-media{
+  position:absolute;inset:0 0 0 40%;z-index:-2;
+  mask-image:linear-gradient(to right,transparent,#000 38%);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 38%);
+}
+.sub-hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.sub-hero--photo::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,var(--ink) 0%,rgba(7,24,42,.94) 42%,rgba(7,24,42,.58) 70%,rgba(7,24,42,.34) 100%),
+    linear-gradient(0deg,rgba(7,24,42,.55),transparent 55%);
+}
+/* Narrow screens stack the copy over the whole width, so the photo becomes a
+   full-bleed ground and needs a flat wash instead of a sideways one. */
+@media(max-width:760px){
+  .sub-hero-media{inset:0;mask-image:none;-webkit-mask-image:none}
+  .sub-hero--photo::before{background:linear-gradient(0deg,rgba(7,24,42,.93),rgba(7,24,42,.82))}
+}

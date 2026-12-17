@@ -27,14 +27,24 @@ export function SubHero({
   eyebrow,
   h1,
   lead,
+  image,
 }: {
   trail: Crumb[];
   eyebrow: string;
   h1: string;
   lead: string;
+  image?: { src: string; alt: string };
 }) {
   return (
-    <header className="sub-hero">
+    <header className={image ? "sub-hero sub-hero--photo" : "sub-hero"}>
+      {image ? (
+        <div className="sub-hero-media" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* A sub-hero sits above the fold, so lazy-loading it would only delay
+              the largest paint. */}
+          <img src={image.src} alt="" fetchPriority="high" decoding="async" />
+        </div>
+      ) : null}
       <span className="grain" aria-hidden="true" />
       <div className="wrap">
         <Crumbs trail={trail} />
@@ -134,7 +144,13 @@ function SectionBlock({ section, updated }: { section: Section; updated?: string
 export function ArticlePage({ page }: { page: DocPage }) {
   return (
     <>
-      <SubHero trail={page.trail} eyebrow={page.eyebrow} h1={page.h1} lead={page.lead} />
+      <SubHero
+        trail={page.trail}
+        eyebrow={page.eyebrow}
+        h1={page.h1}
+        lead={page.lead}
+        image={page.image}
+      />
 
       <div className="section">
         <div className="wrap doc-layout">
