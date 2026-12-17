@@ -2560,6 +2560,22 @@ body:has(.desk){background:#c5cfc3}
 .desk-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 .desk-brand{margin:0;font-size:.95rem;font-weight:700;letter-spacing:-.02em}
 .desk-brand span{font-weight:800}
+.desk-tools{display:flex;align-items:flex-start;gap:10px}
+.desk-pass{position:relative}
+.desk-pass summary{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;
+  background:#fff;font-weight:700;list-style:none;cursor:pointer;
+  box-shadow:0 10px 24px -16px rgba(22,22,22,.6);
+}
+.desk-pass summary::-webkit-details-marker{display:none}
+.desk-pass form{
+  position:absolute;z-index:5;right:0;top:calc(100% + 8px);width:min(320px,80vw);
+  display:grid;gap:8px;padding:18px;border-radius:20px;background:#fff;
+  box-shadow:0 24px 50px -28px rgba(22,22,22,.5);
+}
+.desk-pass label{font-size:.78rem;font-weight:800}
+.desk-pass input{min-height:44px;padding:0 12px;border:1px solid #e1e4de;border-radius:12px;background:#f6f7f4}
+.desk-note{padding:10px 12px;border-radius:12px;background:#e4f56d;font-size:.88rem;font-weight:700}
 .desk-out{
   min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--desk-ink);
   font-weight:700;box-shadow:0 10px 24px -16px rgba(22,22,22,.6);
@@ -2642,6 +2658,8 @@ body:has(.desk){background:#c5cfc3}
 }
 .desk-go:hover{background:#000}
 @media(max-width:800px){
+  .desk-top{align-items:flex-start}
+  .desk-pass form{right:auto;left:0}
   .desk-grid{grid-template-columns:1fr}
   .desk-item summary{grid-template-columns:minmax(0,1fr) auto 28px}
   .desk-item time{grid-column:1;grid-row:2}

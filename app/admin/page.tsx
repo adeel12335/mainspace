@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 
-import { login, logout } from "@/app/admin/actions";
+import { changePassword, login, logout } from "@/app/admin/actions";
 import { ADMIN_COOKIE, adminConfigured, sessionValid } from "@/lib/admin-session";
+import { authState } from "@/lib/desk-password";
 import { listInquiries, type InquiryRow } from "@/lib/inquiries";
 import { EMAIL } from "@/lib/site";
 
@@ -38,12 +39,13 @@ function label(kind: string) {
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; kind?: string }>;
+  searchParams: Promise<{ error?: string; kind?: string; notice?: string }>;
 }) {
-  const { error, kind: rawKind } = await searchParams;
+  const { error, kind: rawKind, notice } = await searchParams;
   const kind = rawKind === "contact" || rawKind === "notability" ? rawKind : "";
   const jar = await cookies();
-  const signedIn = adminConfigured() && sessionValid(jar.get(ADMIN_COOKIE)?.value);
+  const state = await authState();
+  const signedIn = adminConfigured() && sessionValid(jar.get(ADMIN_COOKIE)?.value, state.generation);
 
   let rows: InquiryRow[] = [];
   let failed = false;
@@ -67,11 +69,48 @@ export default async function AdminPage({
           <span>Mainspace</span> Desk
         </p>
         {signedIn && (
-          <form action={logout}>
-            <button className="desk-out" type="submit">
-              Sign out
-            </button>
-          </form>
+          <div className="desk-tools">
+            <details className="desk-pass" open={Boolean(notice) || undefined}>
+              <summary>Password</summary>
+              <form action={changePassword}>
+                {notice === "saved" && <p className="desk-note">Password saved. Use the new one next time.</p>}
+                {notice === "wrong" && (
+                  <p className="desk-alert" role="alert">
+                    The current password is not right.
+                  </p>
+                )}
+                {notice === "short" && (
+                  <p className="desk-alert" role="alert">
+                    Use at least 10 characters.
+                  </p>
+                )}
+                {notice === "mismatch" && (
+                  <p className="desk-alert" role="alert">
+                    The new passwords do not match.
+                  </p>
+                )}
+                {notice === "failed" && (
+                  <p className="desk-alert" role="alert">
+                    The password could not be saved.
+                  </p>
+                )}
+                <label htmlFor="desk-current">Current password</label>
+                <input id="desk-current" name="current" type="password" autoComplete="current-password" required />
+                <label htmlFor="desk-next">New password</label>
+                <input id="desk-next" name="next" type="password" autoComplete="new-password" required minLength={10} />
+                <label htmlFor="desk-confirm">Confirm new password</label>
+                <input id="desk-confirm" name="confirm" type="password" autoComplete="new-password" required minLength={10} />
+                <button className="desk-go" type="submit">
+                  Save password
+                </button>
+              </form>
+            </details>
+            <form action={logout}>
+              <button className="desk-out" type="submit">
+                Sign out
+              </button>
+            </form>
+          </div>
         )}
       </header>
 

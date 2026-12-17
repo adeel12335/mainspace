@@ -11,28 +11,20 @@ export function adminConfigured(): boolean {
   return Boolean(env("ADMIN_PASSWORD") && env("ADMIN_SECRET"));
 }
 
-export function passwordMatches(input: string): boolean {
-  const expected = env("ADMIN_PASSWORD");
-  const given = Buffer.from(input);
-  const stored = Buffer.from(expected);
-  if (!expected || given.length !== stored.length) return false;
-  return timingSafeEqual(given, stored);
-}
-
-export function sessionToken(): string {
+export function sessionToken(generation: number): string {
   const exp = Date.now() + TWELVE_HOURS * 1000;
-  const payload = `ok.${exp}`;
+  const payload = `ok.${exp}.${generation}`;
   const sig = createHmac("sha256", env("ADMIN_SECRET")).update(payload).digest("hex");
   return `${payload}.${sig}`;
 }
 
-export function sessionValid(token: string | undefined): boolean {
+export function sessionValid(token: string | undefined, generation: number): boolean {
   if (!token) return false;
   const parts = token.split(".");
-  if (parts.length !== 3) return false;
-  const [mark, exp, sig] = parts;
-  if (mark !== "ok" || Number(exp) < Date.now()) return false;
-  const expected = createHmac("sha256", env("ADMIN_SECRET")).update(`${mark}.${exp}`).digest("hex");
+  if (parts.length !== 4) return false;
+  const [mark, exp, gen, sig] = parts;
+  if (mark !== "ok" || Number(exp) < Date.now() || Number(gen) !== generation) return false;
+  const expected = createHmac("sha256", env("ADMIN_SECRET")).update(`${mark}.${exp}.${gen}`).digest("hex");
   const given = Buffer.from(sig);
   const stored = Buffer.from(expected);
   if (given.length !== stored.length) return false;
