@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { HANDOFF_KEY } from "@/components/HeroForm";
+import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
 
 /**
- * No backend yet, so the form composes the enquiry and hands it to the
- * visitor's email app. The validation messages come from the content spec and
- * should not be reworded.
+ * The form stores the enquiry, then confirms. If storing it fails, the same
+ * text can still be opened in the visitor's own email app.
  */
 
 const MESSAGES = {
@@ -46,6 +46,8 @@ export function NotabilityForm() {
   const [draft, setDraft] = useState<string | null>(null);
   const [mailto, setMailto] = useState("");
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const [received, setReceived] = useState(false);
 
   /* Pick up whatever the hero's short form collected, then clear it so a
      later visit starts clean. */
@@ -75,87 +77,108 @@ export function NotabilityForm() {
   const clear = (name: string) =>
     setInvalid((prev) => prev.filter((f) => f !== (name as Field)));
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setAlert(null);
     setFailed(false);
 
-    try {
-      const data = new FormData(event.currentTarget);
-      const email = String(data.get("email") ?? "").trim();
-      const subject = String(data.get("subject") ?? "").trim();
-      const failures: Field[] = [];
+    const data = new FormData(event.currentTarget);
+    const email = String(data.get("email") ?? "").trim();
+    const subject = String(data.get("subject") ?? "").trim();
+    const failures: Field[] = [];
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) failures.push("email");
-      if (!subject) failures.push("subject");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) failures.push("email");
+    if (!subject) failures.push("subject");
 
-      const existingLink = tidyUrl(data.get("existingLink"));
-      if (existingLink === false) failures.push("existingLink");
+    const existingLink = tidyUrl(data.get("existingLink"));
+    if (existingLink === false) failures.push("existingLink");
 
-      const coverage: string[] = [];
-      let badCoverage = false;
-      String(data.get("coverage") ?? "")
-        .split(/\r?\n/)
-        .forEach((line) => {
-          const tidy = tidyUrl(line);
-          if (tidy === false) badCoverage = true;
-          else if (tidy) coverage.push(tidy);
-        });
-      if (badCoverage) failures.push("coverage");
+    const coverage: string[] = [];
+    let badCoverage = false;
+    String(data.get("coverage") ?? "")
+      .split(/\r?\n/)
+      .forEach((line) => {
+        const tidy = tidyUrl(line);
+        if (tidy === false) badCoverage = true;
+        else if (tidy) coverage.push(tidy);
+      });
+    if (badCoverage) failures.push("coverage");
 
-      if (!data.get("consent")) failures.push("consent");
+    if (!data.get("consent")) failures.push("consent");
 
-      if (failures.length) {
-        setInvalid(failures);
-        setAlert(MESSAGES[failures[0]]);
-        formRef.current
-          ?.querySelector<HTMLElement>(`[data-field="${failures[0]}"] input, [data-field="${failures[0]}"] textarea`)
-          ?.focus();
-        return;
+    if (failures.length) {
+      setInvalid(failures);
+      setAlert(MESSAGES[failures[0]]);
+      formRef.current
+        ?.querySelector<HTMLElement>(`[data-field="${failures[0]}"] input, [data-field="${failures[0]}"] textarea`)
+        ?.focus();
+      return;
+    }
+
+    const name = String(data.get("name") ?? "").trim();
+    const lines = [
+      "Notability check request",
+      "",
+      `Name: ${name || "not given"}`,
+      `Reply email: ${email}`,
+      `Subject of the article: ${subject}`,
+      `Type: ${data.get("type") ?? "not given"}`,
+      `Existing article or draft: ${data.get("existing") ?? "not given"}`,
+    ];
+    if (existingLink) lines.push(`Link to it: ${existingLink}`);
+
+    if (coverage.length) {
+      lines.push("", `Best coverage (${coverage.length}):`);
+      coverage.slice(0, 10).forEach((link, i) => lines.push(`${i + 1}. ${link}`));
+      if (coverage.length > 10) {
+        lines.push(`(${coverage.length - 10} more links were left out; the form asks for ten.)`);
       }
+    }
 
-      const name = String(data.get("name") ?? "").trim();
-      const lines = [
-        "Notability check request",
-        "",
-        `Name: ${name || "not given"}`,
-        `Reply email: ${email}`,
-        `Subject of the article: ${subject}`,
-        `Type: ${data.get("type") ?? "not given"}`,
-        `Existing article or draft: ${data.get("existing") ?? "not given"}`,
-      ];
-      if (existingLink) lines.push(`Link to it: ${existingLink}`);
+    const notes = String(data.get("notes") ?? "").trim();
+    if (notes) lines.push("", "Anything else:", notes);
 
-      if (coverage.length) {
-        lines.push("", `Best coverage (${coverage.length}):`);
-        coverage.slice(0, 10).forEach((link, i) => lines.push(`${i + 1}. ${link}`));
-        if (coverage.length > 10) {
-          lines.push(`(${coverage.length - 10} more links were left out; the form asks for ten.)`);
-        }
-      }
+    const heard = String(data.get("heardFrom") ?? "").trim();
+    if (heard) lines.push("", `Heard about us from: ${heard}`);
 
-      const notes = String(data.get("notes") ?? "").trim();
-      if (notes) lines.push("", "Anything else:", notes);
+    lines.push(
+      "",
+      "I understand that Mainspace Advisory can't guarantee that Wikipedia will publish an article.",
+    );
 
-      const heard = String(data.get("heardFrom") ?? "").trim();
-      if (heard) lines.push("", `Heard about us from: ${heard}`);
+    const body = lines.join("\n");
+    setSending(true);
+    const saved = await submitInquiry({
+      kind: "notability",
+      name,
+      email,
+      subject,
+      message: body,
+      website: String(data.get("website") ?? ""),
+      payload: {
+        type: String(data.get("type") ?? ""),
+        existing: String(data.get("existing") ?? ""),
+        existingLink: existingLink || "",
+        coverage: coverage.slice(0, 10),
+        notes,
+        heardFrom: heard,
+      },
+    });
+    setSending(false);
 
-      lines.push(
-        "",
-        "I understand that Mainspace Advisory can't guarantee that Wikipedia will publish an article.",
-      );
-
-      const body = lines.join("\n");
+    if (!saved) {
+      setFailed(true);
       setDraft(body);
       setMailto(
         `mailto:${EMAIL}?subject=${encodeURIComponent(`Notability check: ${subject}`)}` +
           `&body=${encodeURIComponent(body.split("\n").join("\r\n"))}`,
       );
-      setInvalid([]);
-      window.setTimeout(() => doneRef.current?.focus(), 0);
-    } catch {
-      setFailed(true);
+      return;
     }
+
+    setInvalid([]);
+    setReceived(true);
+    window.setTimeout(() => doneRef.current?.focus(), 0);
   };
 
   const copy = async () => {
@@ -185,7 +208,11 @@ export function NotabilityForm() {
         </div>
       )}
 
-      <form ref={formRef} onSubmit={onSubmit} hidden={draft !== null} noValidate>
+      <form ref={formRef} onSubmit={onSubmit} hidden={draft !== null || received} noValidate>
+        <div className="hp-field" aria-hidden="true">
+          <label htmlFor="nc-website">Website</label>
+          <input id="nc-website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="form-row">
           <div className="field-group">
             <label htmlFor="nc-name">Your name</label>
@@ -300,8 +327,8 @@ export function NotabilityForm() {
         </div>
 
         <div className="form-actions">
-          <button className="btn" type="submit">
-            Send <i aria-hidden="true" />
+          <button className="btn" type="submit" disabled={sending}>
+            {sending ? "Sending…" : "Send"} <i aria-hidden="true" />
           </button>
         </div>
 
@@ -322,6 +349,20 @@ export function NotabilityForm() {
           instead.
         </p>
       </noscript>
+
+      {received && (
+        <div className="done">
+          <span className="done-tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m4 12.5 5.5 5.5L20 7" />
+            </svg>
+          </span>
+          <h2 ref={doneRef} tabIndex={-1}>
+            Check received
+          </h2>
+          <p>We have your notability check and will reply to the email address you gave us.</p>
+        </div>
+      )}
 
       {draft !== null && (
         <div className="done">

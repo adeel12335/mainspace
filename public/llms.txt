@@ -45,3 +45,12 @@ We will not guarantee that volunteer editors accept an article. We will not edit
 - [Questions clients ask](https://mainspaceadvisory.com/faq/)
 - [Contact](https://mainspaceadvisory.com/contact/)
 - [Notability check](https://mainspaceadvisory.com/notability-check/)
+
+## Direct answers
+
+- Can you guarantee an article gets published? No. Volunteer reviewers decide, and nobody honest can guarantee it.
+- Is paying someone to edit Wikipedia allowed? Yes, if it is disclosed. We disclose the paid role and propose changes instead of editing directly.
+- How do I know if I qualify? Reliable sources that are independent of you must have written about you in some depth. A mention in a list is usually not enough.
+- What does not count as a source? Press releases, your own website, paid or sponsored articles, and interviews where you are the main source.
+- How long does it take? Wikipedia's review queue decides: sometimes days, often weeks, sometimes months.
+- Can you remove something negative? If it is wrong or unsourced, we can ask editors to fix it. If it is accurate and well sourced, it will very likely stay.

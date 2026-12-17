@@ -10,6 +10,13 @@ Site: ${SITE}/
 
 We tell you honestly whether you qualify for a Wikipedia article. If you do, we write a neutral, well-sourced draft and take it through Wikipedia's own review process, with our paid role disclosed from the first edit. We will not guarantee what volunteer editors decide.
 
+## Direct answers
+
+- Can you guarantee an article gets published? No. Volunteer reviewers decide.
+- Is paying someone to edit Wikipedia allowed? Yes, if it is disclosed. We disclose the paid role and propose changes instead of editing directly.
+- How do I know if I qualify? Independent, reliable sources must have written about you in some depth.
+- Can you remove something negative? Only when it is wrong, out of date, or unsourced. Accurate, well-sourced criticism stays.
+
 ## Services
 
 - [Notability assessment](${SITE}/services/notability-assessment/): Before anything is written, we read what has been published and say in writing whether an article is likely to be accepted.

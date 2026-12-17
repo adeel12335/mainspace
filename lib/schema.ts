@@ -6,19 +6,32 @@ export const GUIDE_AUTHOR = SITE_NAME;
 export const GUIDE_UPDATED_ISO = "2026-12-15";
 
 export function articleLd(url: string, headline: string, description: string, updatedIso?: string) {
+  const canonical = `${SITE}${url.endsWith("/") ? url : `${url}/`}`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline,
     description,
-    mainEntityOfPage: SITE + url,
-    author: { "@type": "Organization", name: GUIDE_AUTHOR, url: `${SITE}/about` },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      logo: { "@type": "ImageObject", url: `${SITE}/assets/logo.svg` },
-    },
+    mainEntityOfPage: canonical,
+    author: { "@id": `${SITE}/#organization`, name: GUIDE_AUTHOR },
+    publisher: { "@id": `${SITE}/#organization` },
     dateModified: updatedIso ?? GUIDE_UPDATED_ISO,
+    datePublished: updatedIso ?? GUIDE_UPDATED_ISO,
+    inLanguage: "en",
+  };
+}
+
+export function serviceLd(url: string, name: string, description: string) {
+  const canonical = `${SITE}${url.endsWith("/") ? url : `${url}/`}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: canonical,
+    serviceType: name,
+    areaServed: "Worldwide",
+    provider: { "@id": `${SITE}/#organization` },
   };
 }
 

@@ -8,6 +8,7 @@ import { RichText } from "@/components/RichText";
 import { FAQ } from "@/content/faq";
 import { GUIDE_ROWS } from "@/content/indexes";
 import { getDoc } from "@/lib/content";
+import { faqLd } from "@/lib/schema";
 import { PHONE, PHONE_HREF, SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
@@ -233,6 +234,7 @@ export default function HomePage() {
           })),
         }}
       />
+      <JsonLd data={faqLd(FAQ.slice(0, 6))} />
       {/* ------------------------------ hero ------------------------------ */}
       <section className="hero-c" aria-labelledby="headline">
         <div className="hero-c-media" aria-hidden="true">

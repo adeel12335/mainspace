@@ -3,12 +3,10 @@ import { notFound } from "next/navigation";
 import { ArticlePage } from "@/components/ArticlePage";
 import { JsonLd } from "@/components/JsonLd";
 import { getDoc, slugsUnder } from "@/lib/content";
-import { articleLd } from "@/lib/schema";
+import { serviceLd } from "@/lib/schema";
 import { breadcrumbLd, pageMeta } from "@/lib/site";
 
 const PREFIX = "/services";
-/** Guides are editorial, so they also carry Article structured data. */
-const IS_GUIDE = false;
 
 export function generateStaticParams() {
   return slugsUnder(PREFIX).map((slug) => ({ slug }));
@@ -30,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <JsonLd data={breadcrumbLd(page.trail, page.url)} />
-      {IS_GUIDE && <JsonLd data={articleLd(page.url, page.h1, page.description)} />}
+      <JsonLd data={serviceLd(page.url, page.h1, page.description)} />
       <ArticlePage page={page} />
     </>
   );

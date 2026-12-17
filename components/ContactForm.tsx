@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
 
 const MESSAGES = {
@@ -22,54 +23,68 @@ export function ContactForm() {
   const [draft, setDraft] = useState<string | null>(null);
   const [mailto, setMailto] = useState("");
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const [received, setReceived] = useState(false);
 
   const clear = (name: Field) => setInvalid((prev) => prev.filter((f) => f !== name));
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setAlert(null);
     setFailed(false);
 
-    try {
-      const data = new FormData(event.currentTarget);
-      const email = String(data.get("email") ?? "").trim();
-      const message = String(data.get("message") ?? "").trim();
-      const failures: Field[] = [];
+    const data = new FormData(event.currentTarget);
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const failures: Field[] = [];
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) failures.push("email");
-      if (!message) failures.push("message");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) failures.push("email");
+    if (!message) failures.push("message");
 
-      if (failures.length) {
-        setInvalid(failures);
-        setAlert(MESSAGES[failures[0]]);
-        formRef.current
-          ?.querySelector<HTMLElement>(
-            `[data-field="${failures[0]}"] input, [data-field="${failures[0]}"] textarea`,
-          )
-          ?.focus();
-        return;
-      }
+    if (failures.length) {
+      setInvalid(failures);
+      setAlert(MESSAGES[failures[0]]);
+      formRef.current
+        ?.querySelector<HTMLElement>(
+          `[data-field="${failures[0]}"] input, [data-field="${failures[0]}"] textarea`,
+        )
+        ?.focus();
+      return;
+    }
 
-      const topic = String(data.get("topic") ?? "Something else");
-      const lines = [
-        `Name: ${String(data.get("name") ?? "").trim() || "not given"}`,
-        `Reply email: ${email}`,
-      ];
-      const org = String(data.get("organisation") ?? "").trim();
-      if (org) lines.push(`Organisation: ${org}`);
-      lines.push(`What they need: ${topic}`, "", message);
+    const name = String(data.get("name") ?? "").trim();
+    const topic = String(data.get("topic") ?? "Something else");
+    const org = String(data.get("organisation") ?? "").trim();
+    const lines = [`Name: ${name || "not given"}`, `Reply email: ${email}`];
+    if (org) lines.push(`Organisation: ${org}`);
+    lines.push(`What they need: ${topic}`, "", message);
+    const body = lines.join("\n");
 
-      const body = lines.join("\n");
+    setSending(true);
+    const saved = await submitInquiry({
+      kind: "contact",
+      name,
+      email,
+      organisation: org,
+      topic,
+      message: body,
+      website: String(data.get("website") ?? ""),
+    });
+    setSending(false);
+
+    if (!saved) {
+      setFailed(true);
       setDraft(body);
       setMailto(
         `mailto:${EMAIL}?subject=${encodeURIComponent(`Enquiry: ${topic}`)}` +
           `&body=${encodeURIComponent(body.split("\n").join("\r\n"))}`,
       );
-      setInvalid([]);
-      window.setTimeout(() => doneRef.current?.focus(), 0);
-    } catch {
-      setFailed(true);
+      return;
     }
+
+    setInvalid([]);
+    setReceived(true);
+    window.setTimeout(() => doneRef.current?.focus(), 0);
   };
 
   const copy = async () => {
@@ -99,7 +114,11 @@ export function ContactForm() {
         </div>
       )}
 
-      <form ref={formRef} onSubmit={onSubmit} hidden={draft !== null} noValidate>
+      <form ref={formRef} onSubmit={onSubmit} hidden={draft !== null || received} noValidate>
+        <div className="hp-field" aria-hidden="true">
+          <label htmlFor="c-website">Website</label>
+          <input id="c-website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="form-row">
           <div className="field-group">
             <label htmlFor="c-name">Name</label>
@@ -152,8 +171,8 @@ export function ContactForm() {
         </div>
 
         <div className="form-actions">
-          <button className="btn" type="submit">
-            Send message <i aria-hidden="true" />
+          <button className="btn" type="submit" disabled={sending}>
+            {sending ? "Sending…" : "Send message"} <i aria-hidden="true" />
           </button>
         </div>
       </form>
@@ -167,6 +186,20 @@ export function ContactForm() {
           instead.
         </p>
       </noscript>
+
+      {received && (
+        <div className="done">
+          <span className="done-tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m4 12.5 5.5 5.5L20 7" />
+            </svg>
+          </span>
+          <h2 ref={doneRef} tabIndex={-1}>
+            Message received
+          </h2>
+          <p>We have your message and will reply to the email address you gave us.</p>
+        </div>
+      )}
 
       {draft !== null && (
         <div className="done">
