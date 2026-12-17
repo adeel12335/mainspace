@@ -18,7 +18,10 @@ export function SiteFooter() {
       <div className="wrap footer-cols">
         {FOOTER_COLUMNS.map((col) => (
           <div className="footer-col" key={col.heading}>
-            <h4>{col.heading}</h4>
+            {/* h3, not h4: the deepest heading in the page content above is an
+                h2, so an h4 here skips a level and breaks the outline a screen
+                reader navigates by. */}
+            <h3>{col.heading}</h3>
             <ul>
               {col.links.map((link) => (
                 <li key={link.href}>

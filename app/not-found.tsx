@@ -18,8 +18,11 @@ export default function NotFound() {
         h1="This page isn't here"
         lead="The link may be old, or the address may have a typo. Wikipedia editors would call this a red link."
       />
+      {/* The buttons had no heading over them, which left the group unnamed and
+          skipped from h1 straight to the footer's h3s. */}
       <div className="wrap section">
-        <div className="actions">
+        <h2>Where to go instead</h2>
+        <div className="actions" style={{ marginTop: 22 }}>
           <Link className="btn" href="/">
             Home <i aria-hidden="true" />
           </Link>
