@@ -73,11 +73,9 @@ const START = [
 ];
 
 /* The questions people ask before choosing a service. */
-const QUESTIONS = FAQ.filter((f) =>
-  ["Can you guarantee", "How long does it take", "What if my draft is declined"].some((q) =>
-    f.q.startsWith(q),
-  ),
-);
+const QUESTIONS = ["What does it cost?", "How do I know if I qualify?", "How long does it take?"]
+  .map((q) => FAQ.find((f) => f.q === q))
+  .filter((f): f is (typeof FAQ)[number] => Boolean(f));
 
 export default function ServicesPage() {
   return (

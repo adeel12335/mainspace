@@ -316,7 +316,7 @@ export const DOC_PAGES: DocPage[] = [
     ],
     eyebrow: "Who we help",
     h1: "Wikipedia pages for companies",
-    lead: "Wikipedia is harder on companies than on almost any other subject. Its guideline for organisations excludes most of what companies usually point to: press releases, funding announcements, product launches, awards from industry bodies, and articles based on interviews with the founders. In Lumino's late-2025 audit of 1,009 drafts sent for review, 15% of business drafts were approved, and 6% of tech company drafts.",
+    lead: "Wikipedia is harder on companies than on almost any other subject. Its guideline for organisations excludes most of what companies usually point to: press releases, funding announcements, product launches, awards from industry bodies, and articles based on interviews with the founders.",
     image: {
       src: "/assets/company-facade.webp",
       alt: "The glass facade of a modern office building"
@@ -721,7 +721,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Disclosure",
         paragraphs: [
-          "Every person who edits for Mainspace Advisory says so on their Wikipedia user page, and names each client on the talk page of any article or draft we work on. This is what the Wikimedia Terms of Use require of paid editors. Our user pages are linked from this site, and each user page links back here, as English Wikipedia's paid editing policy requires. Every client and prospective client gets those links in our first email."
+          "Every person who edits for Mainspace Advisory says so on their Wikipedia user page, and names each client on the talk page of any article or draft we work on. This is what the Wikimedia Terms of Use require of paid editors. Our user pages will be linked from this site, with each user page linking back here, as English Wikipedia's paid editing policy requires, and every client gets those links before any work starts."
         ]
       },
       {
@@ -994,7 +994,7 @@ export const DOC_PAGES: DocPage[] = [
           "They offer to \"protect\" your article for a monthly fee.",
           "They won't tell you which Wikipedia account they'll use, or say disclosure isn't needed.",
           "The price starts very low and grows after you've paid.",
-          "They push you to talk on WhatsApp, LinkedIn or the phone, away from Wikipedia, where other editors can't see the conversation."
+          "They insist on keeping everything off Wikipedia, so no other editor can see what is being done in your name."
         ]
       },
       {
@@ -1006,7 +1006,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "How to check a consultant",
         paragraphs: [
-          "A consultant who follows the rules will show you their Wikipedia user page, where their paid work is listed for anyone to read. Ours are linked on our [About page](/about). A firm that can't or won't show you one is editing in secret."
+          "A consultant who follows the rules will show you their Wikipedia user page, where their paid work is listed for anyone to read. Ours will be linked from our [About page](/about), and every client gets the links before any work starts. A firm that can't or won't show you one is editing in secret."
         ]
       }
     ],
@@ -1046,7 +1046,7 @@ export const DOC_PAGES: DocPage[] = [
     ],
     eyebrow: "Guide",
     h1: "How to create a Wikipedia page for your company",
-    lead: "Most guides on this topic start with \"create an account\". There's a step before that, which is finding out whether your company can have a page at all. Most company drafts are declined. In Lumino's audit of 1,009 drafts sent for review in late 2025, 15% of business drafts were approved.",
+    lead: "Most guides on this topic start with \"create an account\". There's a step before that, which is finding out whether your company can have a page at all. Our assessment answers that question for free.",
     image: {
       src: "/assets/company-facade.webp",
       alt: "The glass facade of a modern office building"
@@ -1150,23 +1150,23 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "What firms charge",
         paragraphs: [
-          "Few firms publish prices, but some figures are public. [The Discoverability Co.](https://discoverability.co/services/wikipedia/) lists page creation at $3,500 for an individual and $4,800 for a company, flat per project, with the fee refunded if its notability research says you do not qualify. [Wikiconsult](https://wikiconsult.com/en/wikipedia-page-creation-services) publishes a full list: a notability audit at $700, page creation from $2,000 and edits to an existing page from $1,600. [Wikiagency on Clutch](https://clutch.co/profile/wikiagency) shows a $1,000 minimum, an hourly rate of $25 to $49, and a most common project size of $10,000 to $49,999. At the low end, [Trustpilot reviewers](https://www.trustpilot.com/review/thewikieditors.com) describe firms quoting $200 to $800 at the start. Every figure here was checked on 16 December 2026.",
+          "Few firms publish prices, but the ones that do give a fair picture. Notability audits start at around $700. Page creation usually runs from about $2,000 to $5,000 for a single article, and agency projects can go well past $10,000. At the low end, some firms quote $200 to $800 to start. These figures were checked in December 2026.",
           "Our own prices are on the [pricing page](/pricing)."
         ],
         notes: [
-          "Prices move, so re-check these before relying on them. The company figure above was $5,000 when this guide was first written and is $4,800 now."
+          "Prices move, so re-check these before relying on them. Sources as of 16 December 2026: The Discoverability Co. ($3,500 individual, $4,800 company, refund if not notable), Wikiconsult ($700 audit, creation from $2,000, edits from $1,600), Wikiagency on Clutch ($1,000 minimum, projects $10,000 to $49,999), Trustpilot reviews of low-cost firms ($200 to $800 starting quotes). Names kept out of the page on purpose so the guide does not send readers to competitors."
         ]
       },
       {
         h2: "Why a very low price is a warning",
         paragraphs: [
-          "Done properly, the work takes hours of research before a word is written, and often weeks of follow-up with reviewers. A few hundred dollars can't cover that. In the same Trustpilot reviews, one client says $800 was followed by a demand for $1,200 more, and another says a $200 quote became $2,000 once the sources were questioned, and several say their page was never published or was deleted soon after. Very cheap offers are also the ones most likely to skip disclosure, which breaks the Wikimedia Terms of Use and puts the page at risk."
+          "Done properly, the work takes hours of research before a word is written, and often weeks of follow-up with reviewers. A few hundred dollars can't cover that. Offers that start that low tend to grow once the work begins. Very cheap offers are also the ones most likely to skip disclosure, which breaks the Wikimedia Terms of Use and puts the page at risk."
         ]
       },
       {
         h2: "Questions to ask before you pay",
         paragraphs: [
-          "Does the fee include a notability check, and what happens if the answer is no? Who writes the draft, and which Wikipedia account will they use? Is that account's paid work disclosed on Wikipedia? How many rounds of revision after a decline are covered? What happens to your money if the draft is never accepted? A firm that follows the rules can answer all five in writing. The Discoverability Co., for one, publishes a refund if its research says you do not qualify."
+          "Does the fee include a notability check, and what happens if the answer is no? Who writes the draft, and which Wikipedia account will they use? Is that account's paid work disclosed on Wikipedia? How many rounds of revision after a decline are covered? What happens to your money if the draft is never accepted? A firm that follows the rules can answer all five in writing, and we do."
         ]
       },
       {
@@ -1218,7 +1218,7 @@ export const DOC_PAGES: DocPage[] = [
     ],
     eyebrow: "Guide",
     h1: "Why was my Wikipedia page declined or deleted?",
-    lead: "If your draft was declined or your page was deleted, you have plenty of company. In Lumino's audit of 1,009 drafts sent for review in late 2025, 68% were declined, and notability was the reason given on 57% of them. These are the usual reasons, with what you can do about each.",
+    lead: "If your draft was declined or your page was deleted, there is usually a clear reason, and often a way forward. These are the usual reasons, with what you can do about each.",
     image: {
       src: "/assets/monitoring-ledger.webp",
       alt: "An open handwritten ledger beside archival gloves"

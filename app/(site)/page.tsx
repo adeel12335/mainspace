@@ -138,15 +138,29 @@ const SERVICES = [
   },
 ];
 
-/* The figures from the one study the section cites. Nothing here is derived:
-   68% is a decline rate and the two below it are approval rates, so the
-   labels, not the layout, carry which is which. */
-const ODDS = [
-  { n: 68, label: "of 1,009 drafts sent for review were declined" },
-  { n: 15, label: "of business drafts were approved" },
-  { n: 6, label: "of tech company drafts were approved" },
-  { n: 57, label: "of declines gave notability as the reason" },
+/* Why a first enquiry starts with the assessment. Every line here is a fact
+   stated elsewhere on the site: the free assessment (pricing), any language
+   edition (about), a month of watching with a new article (pricing), and the
+   price confirmed in writing before work starts (how we work). */
+const REASONS = [
+  { value: "Free", label: "The notability assessment costs nothing and comes in writing" },
+  { value: "Any", label: "Language edition of Wikipedia, under that edition's own rules" },
+  { value: "1 month", label: "Of watching included with every new article" },
+  { value: "Written", label: "Scope and price agreed with you before any work starts" },
 ];
+
+/* The questions the home page opens with: the ones a first-time visitor asks
+   first, so the answers they meet are the useful ones. */
+const HOME_QUESTIONS = [
+  "How do I know if I qualify?",
+  "What does it cost?",
+  "Is paying someone to edit Wikipedia allowed?",
+  "How long does it take?",
+  "Do you work on Wikipedias in other languages?",
+  "Will my name appear on Wikipedia as your client?",
+]
+  .map((q) => FAQ.find((f) => f.q === q))
+  .filter((f): f is (typeof FAQ)[number] => Boolean(f));
 
 const AUDIENCES = [
   {
@@ -234,7 +248,7 @@ export default function HomePage() {
           })),
         }}
       />
-      <JsonLd data={faqLd(FAQ.slice(0, 6))} />
+      <JsonLd data={faqLd(HOME_QUESTIONS)} />
       {/* ------------------------------ hero ------------------------------ */}
       <section className="hero-c" aria-labelledby="headline">
         <div className="hero-c-media" aria-hidden="true">
@@ -312,10 +326,6 @@ export default function HomePage() {
                 sizes="(max-width: 900px) 50vw, 280px"
               />
             </figure>
-            <div className="collage-badge">
-              <strong>100%</strong>
-              <span>of our Wikipedia requests are disclosed and public</span>
-            </div>
           </div>
 
           <div className="about-c-copy reveal" data-d="1">
@@ -413,68 +423,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------------------------- the odds ---------------------------- */}
-      <section className="odds-band section" aria-labelledby="risk-title">
+      {/* ------------------------- why start here -------------------------- */}
+      <section className="odds-band section" aria-labelledby="start-title">
         <span className="grain" aria-hidden="true" />
         <div className="wrap odds-band-inner">
           <div className="reveal">
-            <p className="tag tag--light">The problem</p>
+            <p className="tag tag--light">Why start here</p>
             <Kinetic
               as="h2"
-              id="risk-title"
-              text="Most paid Wikipedia pages don't last"
-              accent={["don't", "last"]}
+              id="start-title"
+              text="Know where you stand before you spend"
+              accent={["spend"]}
             />
             <div className="odds-copy">
               <p>
-                Wikipedia is written by volunteers, and they&apos;re very good at spotting a page
-                someone paid for. Articles that read like an ad get deleted, sometimes within hours.
-                Editors who hide that they were paid get blocked, and their work is often removed with
-                them.
+                Every project starts with a notability assessment, and it&apos;s free. We read what
+                has been published about you and tell you in writing whether an article is likely
+                to be accepted.
               </p>
               <p>
-                Most drafts fail even before that. In one sample of 1,009 drafts submitted for review
-                in late 2025, about two in three were declined. For business drafts, only 15% were
-                approved. The usual reason was that the subject didn&apos;t yet meet Wikipedia&apos;s
-                notability test.
+                If the sources are there, we agree the scope and price with you in writing, write a
+                neutral draft with every claim cited, and take it through Wikipedia&apos;s own
+                review. If they aren&apos;t there yet, you&apos;ll know what kind of coverage would
+                change that.
               </p>
-              <p>
-                So when a firm sells you a &quot;guaranteed&quot; page, it&apos;s selling something no
-                one can deliver. What a good consultant can do is tell you early whether you qualify,
-                then make the strongest honest case to Wikipedia&apos;s editors.
-              </p>
+            </div>
+            <div className="actions" style={{ marginTop: 30 }}>
+              <Link className="btn btn--light" href="/notability-check">
+                Start the free assessment <i aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
-          <div>
-            <ul className="counters" aria-label="Draft review statistics">
-              {ODDS.map((o, i) => (
-                <li className="counter reveal" key={o.label} data-d={i || undefined}>
-                  <p className="counter-num">
-                    {/* Rendered at its real value so it reads with no JS;
-                        Motion.tsx counts it up from 0 instead. */}
-                    <b className="count" data-n={o.n}>
-                      {o.n}
-                    </b>
-                    <span>%</span>
-                  </p>
-                  <p className="counter-label">{o.label}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="stat-source">
-              Source:{" "}
-              <a
-                href="https://www.luminodigital.com/wikipedia-afc-approval-rates-report"
-                rel="noopener nofollow"
-                target="_blank"
-              >
-                Lumino&apos;s Articles for Creation audit
-              </a>
-              , 1,009 submissions sampled in September and October 2025. Lumino is a Wikipedia
-              consultancy, like us.
-            </p>
-          </div>
+          <ul className="counters counters--text" aria-label="What you get from the start">
+            {REASONS.map((r, i) => (
+              <li className="counter reveal" key={r.value} data-d={i || undefined}>
+                <p className="counter-num">
+                  <b>{r.value}</b>
+                </p>
+                <p className="counter-label">{r.label}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -571,7 +561,7 @@ export default function HomePage() {
           </div>
 
           <div className="acc">
-            {FAQ.slice(0, 6).map((f, i) => (
+            {HOME_QUESTIONS.map((f, i) => (
               <details className="acc-item" key={f.q} open={i === 0}>
                 <summary>{f.q}</summary>
                 <p>

@@ -120,7 +120,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   },
   "/portfolio": {
     title: "Articles we have worked on",
-    summary: "Wikipedia articles Mainspace Advisory has worked on, with the paid role disclosed.",
+    summary: "Wikipedia articles our editors have contributed to as unpaid volunteers, under their own accounts. None of it was client work.",
   },
   "/who-we-help/companies": {
     title: "Companies",

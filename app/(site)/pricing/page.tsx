@@ -55,7 +55,7 @@ const DRIVERS = [
   {
     no: "01",
     title: "How much has been published about you",
-    text: "This is the single biggest factor. A subject with six substantial profiles is a short job. A subject with two is a long one, and a subject with none is a job we turn down.",
+    text: "This is the single biggest factor. A subject with six substantial profiles is a short job. A subject with two is a long one, and a subject with none isn't ready for an article yet. The free assessment tells you which you are.",
     icon: (
       <>
         <circle cx="11" cy="11" r="6" />
@@ -185,8 +185,8 @@ export default function PricingPage() {
             <Kinetic as="h2" id="drivers-title" text="Four things decide the cost" style={{ marginTop: 16 }} />
           </div>
           <p className="lead">
-            Any firm quoting before it knows these is guessing, or selling you something it cannot
-            deliver.
+            That is why we confirm the price in writing after the free assessment, once we know
+            all four.
           </p>
         </div>
 
@@ -238,9 +238,7 @@ export default function PricingPage() {
               <h2>What the rest of the market charges</h2>
               <p>
                 The paid cards use those published starting rates. The assessment is free. Some
-                firms charge more for a finished page, and some will not publish a number at all.
-                Firms quoting $200 to
-                $800 are the ones whose customers most often report being asked for more later. Our
+                firms charge more for a finished page, and some will not publish a number at all. Our
                 guide to{" "}
                 <Link className="text-link" href="/guides/wikipedia-page-cost">
                   what a Wikipedia page costs
