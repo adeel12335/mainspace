@@ -79,7 +79,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/pricing": {
     title: "Pricing",
     summary:
-      "What the work costs, and the three steps a client can stop after the first of: an honest notability verdict, then a draft, then submission.",
+      "Notability assessment $700. New article from $2,000, including one month of watching. Corrections from $1,600. Training from $2,000. The project figure is confirmed in writing after the assessment.",
   },
   "/about": {
     title: "About",

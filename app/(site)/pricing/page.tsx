@@ -12,23 +12,44 @@ const TRAIL = [{ label: "Pricing", href: null }];
 export const metadata = pageMeta(
   URL,
   "Wikipedia consulting pricing | Mainspace Advisory",
-  "What Wikipedia consulting costs with Mainspace Advisory, what each fee covers, and what happens if a draft is declined.",
+  "Starting prices for a Wikipedia notability assessment, a new article, corrections and training. The figure for your project is confirmed in writing.",
 );
 
-/*
-  The spec's starting-price list is left out until the client supplies figures.
-  Rather than show an empty page, this one answers the question underneath the
-  question: what makes one project cost more than another, and when you get a
-  number. Every factor below is drawn from the service pages, not invented.
-
-  BEFORE LAUNCH: restore the price list from the content spec, section 17:
-    Notability assessment: free or a price
-    New article, including up to N resubmissions: from X
-    Corrections and updates: from X per article
-    Monitoring: X per month
-    Training: X per session
-  Plus an "If a draft is declined" policy and payment terms.
-*/
+const PLANS = [
+  {
+    name: "Notability assessment",
+    price: "$700",
+    from: false,
+    text: "A written verdict on whether the sources are strong enough, before any draft is commissioned.",
+    href: "/services/notability-assessment",
+    link: "What the assessment covers",
+  },
+  {
+    name: "New article",
+    price: "$2,000",
+    from: true,
+    featured: true,
+    text: "A neutral, cited draft, one round of changes with you, submission for review, and one month of watching. A long source list can take it to $5,000.",
+    href: "/services/wikipedia-page-creation",
+    link: "How a new article works",
+  },
+  {
+    name: "Corrections",
+    price: "$1,600",
+    from: true,
+    text: "Sourced requests on an article that already exists, posted on its talk page, with follow-up.",
+    href: "/services/wikipedia-page-corrections",
+    link: "Corrections and updates",
+  },
+  {
+    name: "Training",
+    price: "$2,000",
+    from: true,
+    text: "A session for a communications team on how Wikipedia works and how to ask for a change.",
+    href: "/services/wikipedia-training",
+    link: "Training",
+  },
+];
 
 const DRIVERS = [
   {
@@ -69,7 +90,7 @@ const DRIVERS = [
   {
     no: "04",
     title: "Whether you want watching afterwards",
-    text: "Once an article is live anyone can edit it. Monitoring is a separate, ongoing service rather than part of the build.",
+    text: "A new article includes one month of watching. After that month, monitoring is quoted on its own.",
     icon: (
       <>
         <path d="M1.8 12S5.5 5.5 12 5.5 22.2 12 22.2 12 18.5 18.5 12 18.5 1.8 12 1.8 12Z" />
@@ -81,7 +102,7 @@ const DRIVERS = [
 
 const STEPS = [
   "You send us the subject and the coverage you know of. Nothing is charged for that conversation.",
-  "We return a written notability assessment. If the sources are not there, we stop here and tell you what is missing.",
+  "We return a written notability assessment. That is $700. If the sources are not there, we stop here and tell you what is missing.",
   "If they are, we put the scope and the price in writing, including what we can and cannot control. No work starts until you agree to it.",
 ];
 
@@ -93,8 +114,40 @@ export default function PricingPage() {
         trail={TRAIL}
         eyebrow="Pricing"
         h1="Wikipedia consulting pricing"
-        lead="We price each project after the notability assessment, once we know what the work involves."
+        lead="These are the starting prices. We confirm the figure for your project in writing after the assessment."
       />
+
+      <section className="wrap section" aria-labelledby="plans-title">
+        <div className="sec-head reveal">
+          <div>
+            <p className="eyebrow">Starting prices</p>
+            <Kinetic as="h2" id="plans-title" text="What the work costs" style={{ marginTop: 16 }} />
+          </div>
+          <p className="lead">
+            The same published starting rates other firms list. Talking to us costs nothing. The
+            assessment is the first thing that does.
+          </p>
+        </div>
+        <div className="plan-grid">
+          {PLANS.map((plan) => (
+            <article className={plan.featured ? "plan plan--lead" : "plan"} key={plan.name}>
+              <h3>{plan.name}</h3>
+              <p className="plan-price">
+                {plan.from && <span>From </span>}
+                {plan.price}
+              </p>
+              <p>{plan.text}</p>
+              <Link className="text-link" href={plan.href}>
+                {plan.link}
+              </Link>
+            </article>
+          ))}
+        </div>
+        <p className="plan-note">
+          One month of watching is included with a new article. Monitoring after that is quoted
+          separately. We do not sell a guaranteed page.
+        </p>
+      </section>
 
       {/* the honest headline answer, given the weight it deserves */}
       <section className="price-lead" aria-labelledby="price-lead-title">
@@ -184,10 +237,10 @@ export default function PricingPage() {
             <section>
               <h2>What the rest of the market charges</h2>
               <p>
-                Published figures run from a notability audit at $700 to page creation in the low
-                thousands, with agency projects reaching five figures. At the bottom end, firms
-                quoting $200 to $800 are the ones whose customers most often report being asked for
-                more later. Our guide to{" "}
+                The cards above use those published starting rates. Some firms charge more for a
+                finished page, and some will not publish a number at all. Firms quoting $200 to
+                $800 are the ones whose customers most often report being asked for more later. Our
+                guide to{" "}
                 <Link className="text-link" href="/guides/wikipedia-page-cost">
                   what a Wikipedia page costs
                 </Link>{" "}

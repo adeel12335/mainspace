@@ -1666,11 +1666,43 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 .driver h3{font-size:clamp(1.04rem,1.35vw,1.2rem);max-width:22ch}
 .driver p{margin-top:9px;font-size:.93rem;line-height:1.6;color:var(--muted)}
 
+.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,22px)}
+.plan{
+  display:flex;flex-direction:column;gap:12px;
+  padding:clamp(24px,2.8vw,34px);
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:var(--r-lg);
+  box-shadow:0 1px 2px rgba(7,24,42,.04),0 16px 36px -24px rgba(7,24,42,.35);
+  transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out);
+}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}
+.plan h3{font-size:1.05rem;letter-spacing:-.02em}
+.plan p{font-size:.98rem;line-height:1.6;color:var(--muted)}
+.plan .plan-price{
+  display:flex;flex-direction:column;gap:8px;
+  margin:2px 0 4px;
+  font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:.9;
+  font-size:clamp(2.8rem,4.4vw,3.6rem);color:var(--ink);
+}
+.plan .plan-price span{
+  font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blue);
+}
+.plan .text-link{margin-top:auto}
+.plan--lead{background:var(--ink);border-color:var(--ink);color:#fff}
+.plan--lead h3{color:#fff}
+.plan--lead p{color:#c5d2e0}
+.plan--lead .plan-price{color:#fff}
+.plan--lead .plan-price span{color:#9eb0c4}
+.plan--lead .text-link{color:#fff}
+.plan-note{max-width:68ch;margin-top:18px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.plan,.plan:hover{transition:none;transform:none}}
 @media(max-width:900px){
   .price-lead-inner{grid-template-columns:1fr;gap:28px}
   .price-lead h2{max-width:24ch}
 }
-@media(max-width:600px){.drivers{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .drivers,.plan-grid{grid-template-columns:1fr}
+}
 
 .footer-credit{font-size:.78rem;color:#7d93aa;margin-top:6px}
 .footer-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
