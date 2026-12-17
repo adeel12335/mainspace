@@ -14,6 +14,12 @@ export const EMAIL = "info@mainspaceadvisory.com";
 export const PHONE = "+1 (712) 414-0542";
 export const PHONE_HREF = "tel:+17124140542";
 
+/** Live chat (tawk.to). The two ids come from the tawk.to dashboard:
+ *  Administration > Chat Widget. The privacy policy names tawk.to, so update
+ *  it too if the chat provider ever changes. */
+export const TAWK_PROPERTY_ID = "6b242007f1142243cdef632a";
+export const TAWK_WIDGET_ID = "1ka2hq7ff";
+
 /** Used as the 50-word boilerplate in the footer and as the Organization description. */
 export const BOILERPLATE =
   "Mainspace Advisory is a Wikipedia consultancy. We assess notability, write neutral drafts for Wikipedia's review process and request corrections, with our paid role always disclosed.";

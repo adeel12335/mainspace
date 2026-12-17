@@ -1323,7 +1323,14 @@ export const DOC_PAGES: DocPage[] = [
         h2: "Where a message goes",
         paragraphs: [
           "A real message is saved in the site database on Hostinger, the company that hosts the site. A copy is emailed to info@mainspaceadvisory.com so we can reply. We use it to answer you and to do the work you asked about. We do not sell messages, and we do not give them to advertisers.",
-          "The public site does not set analytics or advertising cookies. The desk at /admin/ sets one cookie, ms_admin, after a password sign-in. It lasts 12 hours and keeps that sign-in. Reading the site does not set it."
+          "The public site does not set analytics or advertising cookies of its own. The desk at /admin/ sets one cookie, ms_admin, after a password sign-in. It lasts 12 hours and keeps that sign-in. Reading the site does not set it."
+        ]
+      },
+      {
+        h2: "Live chat",
+        paragraphs: [
+          "The chat window on the public site is run by tawk.to. It loads after the page has finished loading. It sets its own cookies so a conversation can carry on from page to page, and tawk.to stores what you type in the chat, with your browser details, the page you were on and an approximate location worked out from your IP address. We use a chat only to answer you. If you would rather not use it, write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com) or use the forms.",
+          "To have a chat deleted, email info@mainspaceadvisory.com and tell us roughly when it took place. We delete the conversation in tawk.to."
         ]
       },
       {
