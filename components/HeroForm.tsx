@@ -7,15 +7,16 @@ import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
 
 const MESSAGES = {
+  name: "Please add your name.",
   email: "Please add your email so we can reply.",
-  subject: "Please tell us who or what the article would be about.",
+  phone: "Please add a phone number we can call.",
+  case: "Please tell us about the case.",
 } as const;
 
 type Field = keyof typeof MESSAGES;
 
 /**
- * The homepage check. It saves the enquiry here. The longer form is still
- * available for people who already have links to send.
+ * The homepage check. Name, email, phone and the case are saved together.
  */
 export function HeroForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -35,11 +36,15 @@ export function HeroForm() {
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
-    const subject = String(data.get("subject") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const caseText = String(data.get("case") ?? "").trim();
     const failures: Field[] = [];
 
+    if (!name) failures.push("name");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) failures.push("email");
-    if (!subject) failures.push("subject");
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 7 || digits.length > 15 || /[a-z]/i.test(phone)) failures.push("phone");
+    if (!caseText) failures.push("case");
 
     if (failures.length) {
       setInvalid(failures);
@@ -48,16 +53,24 @@ export function HeroForm() {
         title: "Check the form",
         text: failures.map((field) => MESSAGES[field]).join(" "),
       });
-      formRef.current?.querySelector<HTMLElement>(`[data-field="${failures[0]}"] input`)?.focus();
+      formRef.current
+        ?.querySelector<HTMLElement>(
+          `[data-field="${failures[0]}"] input, [data-field="${failures[0]}"] textarea`,
+        )
+        ?.focus();
       return;
     }
 
+    const subject = caseText.split("\n")[0].slice(0, 180);
     const message = [
       "Notability check request",
       "",
-      `Name: ${name || "not given"}`,
+      `Name: ${name}`,
       `Reply email: ${email}`,
-      `Subject of the article: ${subject}`,
+      `Phone: ${phone}`,
+      "",
+      "Case:",
+      caseText,
       "",
       "Sent from the homepage form.",
     ].join("\n");
@@ -70,7 +83,7 @@ export function HeroForm() {
       subject,
       message,
       website: String(data.get("website") ?? ""),
-      payload: { source: "homepage" },
+      payload: { source: "homepage", phone },
     });
     setSending(false);
 
@@ -121,9 +134,23 @@ export function HeroForm() {
           <input id="hf-website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
 
-        <div className="field-group">
-          <label htmlFor="hf-name">Your name</label>
-          <input id="hf-name" name="name" autoComplete="name" maxLength={140} />
+        <div className={bad("name")} data-field="name">
+          <label htmlFor="hf-name">
+            Name <span className="req" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="hf-name"
+            name="name"
+            autoComplete="name"
+            maxLength={140}
+            required
+            aria-invalid={invalid.includes("name")}
+            aria-describedby={invalid.includes("name") ? "hf-name-error" : undefined}
+            onInput={() => clear("name")}
+          />
+          <p className="field-error" id="hf-name-error">
+            {MESSAGES.name}
+          </p>
         </div>
 
         <div className={bad("email")} data-field="email">
@@ -146,21 +173,43 @@ export function HeroForm() {
           </p>
         </div>
 
-        <div className={bad("subject")} data-field="subject">
-          <label htmlFor="hf-subject">
-            Who or what is the article about? <span className="req" aria-hidden="true">*</span>
+        <div className={`${bad("phone")} hero-span`} data-field="phone">
+          <label htmlFor="hf-phone">
+            Phone <span className="req" aria-hidden="true">*</span>
           </label>
           <input
-            id="hf-subject"
-            name="subject"
-            maxLength={180}
+            id="hf-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            maxLength={30}
             required
-            aria-invalid={invalid.includes("subject")}
-            aria-describedby={invalid.includes("subject") ? "hf-subject-error" : undefined}
-            onInput={() => clear("subject")}
+            aria-invalid={invalid.includes("phone")}
+            aria-describedby={invalid.includes("phone") ? "hf-phone-error" : undefined}
+            onInput={() => clear("phone")}
           />
-          <p className="field-error" id="hf-subject-error">
-            {MESSAGES.subject}
+          <p className="field-error" id="hf-phone-error">
+            {MESSAGES.phone}
+          </p>
+        </div>
+
+        <div className={`${bad("case")} hero-span`} data-field="case">
+          <label htmlFor="hf-case">
+            Case <span className="req" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="hf-case"
+            name="case"
+            rows={4}
+            maxLength={4000}
+            required
+            aria-invalid={invalid.includes("case")}
+            aria-describedby={invalid.includes("case") ? "hf-case-error" : undefined}
+            onInput={() => clear("case")}
+          />
+          <p className="field-error" id="hf-case-error">
+            {MESSAGES.case}
           </p>
         </div>
 
