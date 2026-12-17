@@ -654,23 +654,25 @@ export const DOC_PAGES: DocPage[] = [
     },
     sections: [
       {
-        notes: [
-          "BEFORE LAUNCH, and only you can write it: two or three sentences about the founder. When you started editing Wikipedia, what you have worked on there, and why you started the consultancy. ALSO REQUIRED HERE by Wikipedia's paid-editing policy: a link to the Wikipedia user page of every person who edits for Mainspace Advisory, with each user page linking back to this site. A public editing history is the strongest proof a Wikipedia consultant can offer."
-        ]
-      },
-      {
         h2: "Why we started",
         paragraphs: [
-          "We kept meeting people who'd paid for a Wikipedia page and had nothing to show for it. Some pages were deleted within a week, and some were never submitted at all. A few firms disappeared with the money. Most of those clients would have been better off hearing \"you don't qualify yet\" on day one. Mainspace Advisory was set up to be the firm that says it."
+          "We kept meeting people who'd paid for a Wikipedia page and had nothing to show for it. Some pages were deleted within a week, and some were never submitted at all. A few firms disappeared with the money. Most of those clients would have been better off hearing \"you don't qualify yet\" on day one. Mainspace Advisory was set up to be the firm that says it.",
+          "The people who edit for the firm are named on Wikipedia, on their user pages, once that work starts. Those pages are the record. A biography on this site would only repeat it."
+        ],
+        notes: [
+          "Still needed when paid editing starts: the Wikipedia user page of every person who edits for Mainspace Advisory, linked from this page, with each user page linking back here."
         ]
       },
       {
         h2: "The name",
         paragraphs: [
           "On Wikipedia, \"mainspace\" is what editors call the articles themselves, as opposed to drafts, talk pages and user pages. Getting a fair article into mainspace, and keeping it accurate, is the whole of the job."
-        ],
-        notes: [
-          "BEFORE LAUNCH: add a \"Where we work\" section with your city, country and the languages you work in."
+        ]
+      },
+      {
+        h2: "Languages",
+        paragraphs: [
+          "We take work on any language edition of Wikipedia. English is not a limit. The sources and the draft have to meet that edition's own rules, and the paid role is disclosed on that edition too."
         ]
       }
     ],
@@ -1291,6 +1293,57 @@ export const DOC_PAGES: DocPage[] = [
           label: "How to spot a Wikipedia scam",
           href: "/guides/wikipedia-scams"
         }
+      ]
+    }
+  },
+  {
+    url: "/privacy",
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    title: "Privacy policy | Mainspace Advisory",
+    description: "What Mainspace Advisory collects when you write to us, where those messages are kept, and how to ask for one to be deleted.",
+    trail: [{ label: "Privacy policy", href: null }],
+    eyebrow: "Privacy",
+    h1: "Privacy policy",
+    lead: "What this site collects when you write to us, where it is kept, and how to ask us to delete it. Last updated 17 December 2026.",
+    sections: [
+      {
+        h2: "Who runs the site",
+        paragraphs: [
+          "Mainspace Advisory runs mainspaceadvisory.com. Write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com) or call +1 (712) 414-0542. We do not publish a postal address."
+        ]
+      },
+      {
+        h2: "What the forms store",
+        paragraphs: [
+          "The contact form stores your name, email address, organisation, the topic you picked, and the message. The notability form stores your name, email address, who or what the article is about, whether a page already exists, the links you send, and any note you add.",
+          "Each form has a field that visitors are not meant to fill in. If that field contains text, we drop the submission and do not store it."
+        ]
+      },
+      {
+        h2: "Where a message goes",
+        paragraphs: [
+          "A real message is saved in the site database on Hostinger, the company that hosts the site. A copy is emailed to info@mainspaceadvisory.com so we can reply. We use it to answer you and to do the work you asked about. We do not sell messages, and we do not give them to advertisers.",
+          "The public site does not set analytics or advertising cookies. The desk at /admin/ sets one cookie, ms_admin, after a password sign-in. It lasts 12 hours and keeps that sign-in. Reading the site does not set it."
+        ]
+      },
+      {
+        h2: "How long, and how to delete it",
+        paragraphs: [
+          "We keep an enquiry while we are dealing with it. Email info@mainspaceadvisory.com from the address you used, or name that address, and ask us to delete it. We delete the database row. We also delete the copy in the mailbox, unless a legal claim means we have to keep that mail."
+        ]
+      }
+    ],
+    cta: {
+      heading: "Ask about a message you sent",
+      note: "We will delete it, or send you a copy of what we stored.",
+      href: "/contact",
+      label: "Contact"
+    },
+    rail: {
+      heading: "Read next",
+      items: [
+        { label: "Contact", href: "/contact" },
+        { label: "Our editing standards", href: "/editing-standards" }
       ]
     }
   }

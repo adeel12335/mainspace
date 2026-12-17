@@ -44,6 +44,7 @@ We will not guarantee that volunteer editors accept an article. We will not edit
 - [Pricing](https://mainspaceadvisory.com/pricing/)
 - [Questions clients ask](https://mainspaceadvisory.com/faq/)
 - [Contact](https://mainspaceadvisory.com/contact/)
+- [Privacy policy](https://mainspaceadvisory.com/privacy/)
 - [Notability check](https://mainspaceadvisory.com/notability-check/)
 
 ## Direct answers
@@ -54,3 +55,4 @@ We will not guarantee that volunteer editors accept an article. We will not edit
 - What does not count as a source? Press releases, your own website, paid or sponsored articles, and interviews where you are the main source.
 - How long does it take? Wikipedia's review queue decides: sometimes days, often weeks, sometimes months.
 - Can you remove something negative? If it is wrong or unsourced, we can ask editors to fix it. If it is accurate and well sourced, it will very likely stay.
+- Do you work on other language Wikipedias? Yes. Any language edition, under that edition's own rules, with the paid role disclosed.

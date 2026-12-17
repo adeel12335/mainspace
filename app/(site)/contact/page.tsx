@@ -44,7 +44,6 @@ export default function ContactPage() {
                   {PHONE}
                 </a>
               </p>
-              {/* BEFORE LAUNCH: add office hours and your time zone beside the number. */}
             </div>
             <LinksCard
               heading="Starting a new article?"

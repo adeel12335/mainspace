@@ -150,6 +150,7 @@ export const FOOTER_COLUMNS = [
       { label: "Pricing", href: "/pricing" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
+      { label: "Privacy policy", href: "/privacy" },
       { label: EMAIL, href: `mailto:${EMAIL}`, mail: true },
       { label: PHONE, href: PHONE_HREF, mail: true },
     ],
@@ -165,10 +166,6 @@ export const FOOTER_COLUMNS = [
       { label: "Declined or deleted", href: "/guides/wikipedia-page-declined-or-deleted" },
     ],
   },
-  // BEFORE LAUNCH: add a "Legal" column with Privacy policy and Terms of service.
-  // The content spec deliberately does not draft them, because a generic version
-  // can be wrong in ways that matter; a lawyer or a reputable policy generator
-  // should produce them for your company and country.
 ];
 
 /**

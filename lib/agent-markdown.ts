@@ -42,6 +42,7 @@ We tell you honestly whether you qualify for a Wikipedia article. If you do, we 
 - [FAQ](${SITE}/faq/)
 - [About](${SITE}/about/)
 - [Contact](${SITE}/contact/)
+- [Privacy policy](${SITE}/privacy/)
 - [Full site map for agents](${SITE}/llms.txt)
 `;
 
@@ -106,6 +107,11 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/contact": {
     title: "Contact",
     summary: `Write to ${EMAIL}. Nothing is sent until you review it in your own email program.`,
+  },
+  "/privacy": {
+    title: "Privacy policy",
+    summary:
+      "Contact and notability forms are stored in the site database and emailed to info@mainspaceadvisory.com. The public site does not set analytics cookies. Ask info@ to delete an enquiry.",
   },
   "/notability-check": {
     title: "Notability check",

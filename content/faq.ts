@@ -55,7 +55,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Do you work on Wikipedias in other languages?",
-    a: "Not at the moment. We work on English Wikipedia only."
+    a: "Yes. We take work on any language edition of Wikipedia. The sources and the draft have to meet that edition's rules, and the paid role is disclosed there the same way."
   },
   {
     q: "Someone emailed offering to publish or \"protect\" my Wikipedia page. Is that real?",
@@ -71,6 +71,4 @@ export const FAQ: Faq[] = [
  * BEFORE LAUNCH, from the content spec:
  *  - "How long does it take?" should also state how long the assessment and the
  *    drafting take, once you have decided those.
- *  - "Do you work on Wikipedias in other languages?" is the spec writer's guess;
- *    confirm or change it.
  */
