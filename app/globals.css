@@ -1110,6 +1110,33 @@ select{appearance:none;padding-right:38px;
 .form-alert.is-on{display:flex}
 .form-alert a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
 
+.toaster{
+  position:fixed;z-index:90;right:16px;bottom:16px;
+  display:grid;gap:10px;width:min(380px,calc(100vw - 32px));
+  pointer-events:none;
+}
+.toast{
+  pointer-events:auto;
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 12px 14px 16px;
+  background:#fff;color:var(--ink);
+  border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;
+  box-shadow:0 18px 44px -22px rgba(8,30,53,.55);
+  animation:toastIn .35s var(--ease-out) both;
+}
+.toast--err{border-left-color:#9a3523}
+.toast--ok{border-left-color:#1c7a46}
+.toast strong{display:block;font-size:.95rem;letter-spacing:-.02em}
+.toast p{margin-top:3px;font-size:.86rem;line-height:1.45;color:var(--muted)}
+.toast button{
+  flex:none;display:grid;place-items:center;width:28px;height:28px;margin:-2px 0 0;
+  border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;
+}
+.toast button:hover{background:var(--paper);color:var(--ink)}
+.toast button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+
 .form-foot{
   margin-top:6px;padding-top:18px;border-top:1px solid var(--line);
   font-size:.84rem;line-height:1.6;color:var(--muted);
@@ -1542,7 +1569,7 @@ legend{padding:0;font-size:.83rem;font-weight:700;letter-spacing:.02em;color:#2b
 }
 @media(min-width:1120px){
   .hero-form form{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-form [data-field="subject"],.hero-form .btn,.hero-form-foot{grid-column:1/-1}
+  .hero-form [data-field="subject"],.hero-form .form-alert,.hero-form .btn,.hero-form-foot{grid-column:1/-1}
 }
 
 /* ---------- lit, gradient buttons ---------- */
@@ -1953,7 +1980,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 }
 
 /* ---------- promise boxes over the hero's foot ---------- */
-.features{position:relative;z-index:3;margin-top:calc(-1 * clamp(96px,9vw,120px))}
+.features{position:relative;z-index:3;margin-top:calc(-1 * clamp(96px,9vw,120px));pointer-events:none}
+.features-grid{pointer-events:auto}
 .features-grid{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   background:#fff;border-radius:16px;overflow:hidden;
@@ -2699,3 +2727,7 @@ body:has(.desk){background:#c5cfc3}
 @media(prefers-reduced-motion:reduce){
   .desk-mark::after{transition:none}
 }
+
+/* the "why start here" band: words, not percentages, in the counter cards */
+.counters--text .counter-num{font-size:clamp(2.1rem,3.4vw,3rem);letter-spacing:-.035em}
+.counters--text .counter-label{font-size:.98rem}

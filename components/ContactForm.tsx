@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
 
@@ -43,7 +44,11 @@ export function ContactForm() {
 
     if (failures.length) {
       setInvalid(failures);
-      setAlert(MESSAGES[failures[0]]);
+      toast({
+        tone: "err",
+        title: "Check the form",
+        text: failures.map((field) => MESSAGES[field]).join(" "),
+      });
       formRef.current
         ?.querySelector<HTMLElement>(
           `[data-field="${failures[0]}"] input, [data-field="${failures[0]}"] textarea`,
@@ -72,18 +77,24 @@ export function ContactForm() {
     });
     setSending(false);
 
-    if (!saved) {
+    if (!saved.ok) {
       setFailed(true);
       setDraft(body);
       setMailto(
         `mailto:${EMAIL}?subject=${encodeURIComponent(`Enquiry: ${topic}`)}` +
           `&body=${encodeURIComponent(body.split("\n").join("\r\n"))}`,
       );
+      toast({ tone: "err", title: "Not sent", text: saved.error });
       return;
     }
 
     setInvalid([]);
     setReceived(true);
+    toast({
+      tone: "ok",
+      title: "Message received",
+      text: "We'll reply to the email you gave us.",
+    });
     window.setTimeout(() => doneRef.current?.focus(), 0);
   };
 

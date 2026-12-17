@@ -1,61 +1,126 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
-export const HANDOFF_KEY = "mainspace:notability-start";
+import { toast } from "@/components/Toaster";
+import { submitInquiry } from "@/lib/submit-inquiry";
+import { EMAIL } from "@/lib/site";
+
+const MESSAGES = {
+  email: "Please add your email so we can reply.",
+  subject: "Please tell us who or what the article would be about.",
+} as const;
+
+type Field = keyof typeof MESSAGES;
 
 /**
- * The short front door. It takes the three things we always need, stores them
- * for the full form to pick up and sends the visitor there.
- *
- * The handoff goes through sessionStorage rather than the URL on purpose: a
- * name and an email are personal data and have no business in a query string,
- * a browser history entry or a server log.
+ * The homepage check. It saves the enquiry here. The longer form is still
+ * available for people who already have links to send.
  */
 export function HeroForm() {
-  const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
-  const [invalid, setInvalid] = useState<string[]>([]);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  const [invalid, setInvalid] = useState<Field[]>([]);
+  const [sending, setSending] = useState(false);
+  const [received, setReceived] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const clear = (field: Field) => setInvalid((prev) => prev.filter((item) => item !== field));
+  const bad = (field: Field) => (invalid.includes(field) ? "field-group is-invalid" : "field-group");
+
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setFailed(null);
+
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const subject = String(data.get("subject") ?? "").trim();
+    const failures: Field[] = [];
 
-    const failures: string[] = [];
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) failures.push("email");
     if (!subject) failures.push("subject");
 
     if (failures.length) {
       setInvalid(failures);
-      formRef.current
-        ?.querySelector<HTMLElement>(`[data-field="${failures[0]}"] input`)
-        ?.focus();
+      toast({
+        tone: "err",
+        title: "Check the form",
+        text: failures.map((field) => MESSAGES[field]).join(" "),
+      });
+      formRef.current?.querySelector<HTMLElement>(`[data-field="${failures[0]}"] input`)?.focus();
       return;
     }
 
-    try {
-      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ name, email, subject }));
-    } catch {
-      /* private mode: the full form simply starts empty */
+    const message = [
+      "Notability check request",
+      "",
+      `Name: ${name || "not given"}`,
+      `Reply email: ${email}`,
+      `Subject of the article: ${subject}`,
+      "",
+      "Sent from the homepage form.",
+    ].join("\n");
+
+    setSending(true);
+    const saved = await submitInquiry({
+      kind: "notability",
+      name,
+      email,
+      subject,
+      message,
+      website: String(data.get("website") ?? ""),
+      payload: { source: "homepage" },
+    });
+    setSending(false);
+
+    if (!saved.ok) {
+      setFailed(saved.error);
+      toast({ tone: "err", title: "Not sent", text: saved.error });
+      return;
     }
-    router.push("/notability-check");
+
+    setInvalid([]);
+    setReceived(true);
+    toast({
+      tone: "ok",
+      title: "Check received",
+      text: "We'll reply to the email you gave us. The assessment is free.",
+    });
+    window.setTimeout(() => doneRef.current?.focus(), 0);
   };
 
-  const clear = (field: string) => setInvalid((prev) => prev.filter((f) => f !== field));
-  const bad = (f: string) => (invalid.includes(f) ? "field-group is-invalid" : "field-group");
+  if (received) {
+    return (
+      <div className="hero-form form-card" id="start-check" tabIndex={-1}>
+        <div className="done">
+          <span className="done-tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m4 12.5 5.5 5.5L20 7" />
+            </svg>
+          </span>
+          <h2 ref={doneRef} tabIndex={-1}>
+            Check received
+          </h2>
+          <p>We have your check and will reply to the email you gave us. The assessment is free.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="hero-form form-card" id="start-check" tabIndex={-1}>
       <div className="hero-form-head">
         <h2 id="hero-form-title">Check if you qualify</h2>
-        <p>Start here. You can add sources in the next step.</p>
+        <p>The assessment is free. We reply to the email you give us.</p>
       </div>
 
       <form ref={formRef} aria-labelledby="hero-form-title" onSubmit={onSubmit} noValidate>
+        <div className="hp-field" aria-hidden="true">
+          <label htmlFor="hf-website">Website</label>
+          <input id="hf-website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+
         <div className="field-group">
           <label htmlFor="hf-name">Your name</label>
           <input id="hf-name" name="name" autoComplete="name" maxLength={140} />
@@ -76,7 +141,9 @@ export function HeroForm() {
             aria-describedby={invalid.includes("email") ? "hf-email-error" : undefined}
             onInput={() => clear("email")}
           />
-          <p className="field-error" id="hf-email-error">Please add your email so we can reply.</p>
+          <p className="field-error" id="hf-email-error">
+            {MESSAGES.email}
+          </p>
         </div>
 
         <div className={bad("subject")} data-field="subject">
@@ -92,15 +159,23 @@ export function HeroForm() {
             aria-describedby={invalid.includes("subject") ? "hf-subject-error" : undefined}
             onInput={() => clear("subject")}
           />
-          <p className="field-error" id="hf-subject-error">Please tell us who or what the article would be about.</p>
+          <p className="field-error" id="hf-subject-error">
+            {MESSAGES.subject}
+          </p>
         </div>
 
-        <button className="btn btn--block" type="submit">
-          Start the check <i aria-hidden="true" />
+        {failed && (
+          <div className="form-alert is-on" role="alert">
+            <span>
+              {failed} You can also email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+            </span>
+          </div>
+        )}
+
+        <button className="btn btn--block" type="submit" disabled={sending}>
+          {sending ? "Sending…" : "Send the check"} <i aria-hidden="true" />
         </button>
-        <p className="hero-form-foot">
-Nothing is sent until you review your details.
-        </p>
+        <p className="hero-form-foot">We don&apos;t share what you send us.</p>
       </form>
     </div>
   );

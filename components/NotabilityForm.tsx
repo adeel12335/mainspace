@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
-import { HANDOFF_KEY } from "@/components/HeroForm";
+import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
 
@@ -49,31 +49,6 @@ export function NotabilityForm() {
   const [sending, setSending] = useState(false);
   const [received, setReceived] = useState(false);
 
-  /* Pick up whatever the hero's short form collected, then clear it so a
-     later visit starts clean. */
-  useEffect(() => {
-    let stored: string | null = null;
-    try {
-      stored = sessionStorage.getItem(HANDOFF_KEY);
-      if (stored) sessionStorage.removeItem(HANDOFF_KEY);
-    } catch {
-      return;
-    }
-    if (!stored || !formRef.current) return;
-
-    try {
-      const handoff = JSON.parse(stored) as Partial<Record<string, string>>;
-      const fields = formRef.current.elements;
-      (["name", "email", "subject"] as const).forEach((key) => {
-        const value = handoff[key];
-        const input = fields.namedItem(key);
-        if (value && input instanceof HTMLInputElement) input.value = value;
-      });
-    } catch {
-      /* nothing usable was stored */
-    }
-  }, []);
-
   const clear = (name: string) =>
     setInvalid((prev) => prev.filter((f) => f !== (name as Field)));
 
@@ -108,7 +83,11 @@ export function NotabilityForm() {
 
     if (failures.length) {
       setInvalid(failures);
-      setAlert(MESSAGES[failures[0]]);
+      toast({
+        tone: "err",
+        title: "Check the form",
+        text: failures.map((field) => MESSAGES[field]).join(" "),
+      });
       formRef.current
         ?.querySelector<HTMLElement>(`[data-field="${failures[0]}"] input, [data-field="${failures[0]}"] textarea`)
         ?.focus();
@@ -166,18 +145,24 @@ export function NotabilityForm() {
     });
     setSending(false);
 
-    if (!saved) {
+    if (!saved.ok) {
       setFailed(true);
       setDraft(body);
       setMailto(
         `mailto:${EMAIL}?subject=${encodeURIComponent(`Notability check: ${subject}`)}` +
           `&body=${encodeURIComponent(body.split("\n").join("\r\n"))}`,
       );
+      toast({ tone: "err", title: "Not sent", text: saved.error });
       return;
     }
 
     setInvalid([]);
     setReceived(true);
+    toast({
+      tone: "ok",
+      title: "Check received",
+      text: "We'll reply to the email you gave us.",
+    });
     window.setTimeout(() => doneRef.current?.focus(), 0);
   };
 
