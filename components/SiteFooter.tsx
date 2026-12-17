@@ -13,6 +13,16 @@ export function SiteFooter() {
           </Link>
         </div>
         <p>{BOILERPLATE}</p>
+        <div className="footer-cta">
+          <p className="footer-cta-title">Not sure if you qualify?</p>
+          <p>
+            Send us the best three articles written about you (not by you). We&apos;ll tell you what
+            we think.
+          </p>
+          <Link className="btn btn--light" href="/notability-check">
+            Start a notability check <i aria-hidden="true" />
+          </Link>
+        </div>
       </div>
 
       <div className="wrap footer-cols">
@@ -25,7 +35,7 @@ export function SiteFooter() {
             <ul>
               {col.links.map((link) => (
                 <li key={link.href}>
-                  {link.href.startsWith("mailto:") ? (
+                  {link.href.startsWith("mailto:") || link.href.startsWith("tel:") ? (
                     <a className="mail" href={link.href}>
                       {link.label}
                     </a>
@@ -52,18 +62,6 @@ export function SiteFooter() {
       */}
       <div className="wrap footer-legal">
         <p className="footer-copy">&copy; {new Date().getFullYear()} Mainspace Advisory.</p>
-        {/* Neither licence demands credit, but naming the source is the decent thing. */}
-        <p className="footer-credit">
-          Photography from{" "}
-          <a href="https://www.pexels.com/" rel="noopener nofollow" target="_blank">
-            Pexels
-          </a>{" "}
-          and{" "}
-          <a href="https://unsplash.com/" rel="noopener nofollow" target="_blank">
-            Unsplash
-          </a>
-          , used under their free licences.
-        </p>
       </div>
     </footer>
   );

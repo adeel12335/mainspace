@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { LinksCard, SubHero } from "@/components/ArticlePage";
 import { ContactForm } from "@/components/ContactForm";
-import { EMAIL, breadcrumbLd, pageMeta } from "@/lib/site";
+import { EMAIL, PHONE, PHONE_HREF, breadcrumbLd, pageMeta } from "@/lib/site";
 
 const URL = "/contact";
 const TRAIL = [{ label: "Contact", href: null }];
@@ -39,8 +39,12 @@ export default function ContactPage() {
                   {EMAIL}
                 </a>
               </p>
-              {/* BEFORE LAUNCH: add a phone or WhatsApp number if you want one shown,
-                  plus office hours and your time zone. */}
+              <p>
+                <a className="text-link" href={PHONE_HREF}>
+                  {PHONE}
+                </a>
+              </p>
+              {/* BEFORE LAUNCH: add office hours and your time zone beside the number. */}
             </div>
             <LinksCard
               heading="Starting a new article?"

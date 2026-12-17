@@ -79,7 +79,7 @@ It only bites once paid work is taken on. Volunteer editing needs none of it.
 
 | Where | What is needed |
 |---|---|
-| `/contact` | Phone or WhatsApp number — **or say "email only"** and the section is written that way |
+| `/contact` | ~~Phone number~~ Done: +1 (712) 414-0542, set once as `PHONE` in `lib/site.ts` |
 | `/contact` | Office hours and time zone |
 | Notability form | Reply time, e.g. "We'll reply within two working days" |
 | Footer | Registered company name, number and address — only if you want them shown |

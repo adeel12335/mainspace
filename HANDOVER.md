@@ -43,16 +43,24 @@ follows.
 
 ## Type and navigation
 
-Two families, subset to Latin and served as woff2: **Source Serif 4** (variable
-on weight, used for display headings) and **Inter** (body and UI). 88 KB for the
-whole site, down from 834 KB of TTFs. Source Serif was chosen over Instrument
-Serif and Fraunces because reviewers consistently describe it as the more
-institutional of the three, which suits an advisory firm.
+Two families, subset to Latin and served as woff2, both variable on weight:
+**Plus Jakarta Sans** for headings and UI, **Hanken Grotesk** for running text.
+The look follows the established consulting-template pattern (info bar, solid
+header, photo hero with promise boxes overlapping it, collage, icon service
+cards, dark figures band, timeline, accordion, CTA band), built only from the
+site's own copy. It lives in LAYER 12 at the end of `globals.css`, which
+overrides the layers above and keeps their class names, so every page follows.
+Accent words in headings come from the `accent` / `accentLast` props on
+`<Kinetic>`. `Inter-*.woff2` are no longer used.
 
-The menu is six grouped items rather than seven loose links, so every page is
-reachable from it. The dropdowns are CSS only, opening on hover and on
-focus-within, so they work for the keyboard without a script; on mobile the
-drawer simply shows each group expanded.
+The menu is six top-level items; four open a **mega menu** (icon, label and a
+one-line description per link, plus a feature card), defined in `NAV` in
+`lib/site.ts` with icons in `components/NavIcons.tsx`. The header is a floating
+pill over each page's dark hero, so heroes reserve `--hdr` at their top. On
+desktop the panels are CSS only, opening on hover and on focus-within, so they
+work from the keyboard without a script; in the mobile drawer each group is an
+accordion opened by the chevron beside its label (the label stays a link).
+These rules are in LAYER 13 of `globals.css`.
 
 ## Hero and surfaces
 

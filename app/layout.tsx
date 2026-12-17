@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Motion } from "@/components/Motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { BOILERPLATE, EMAIL, SITE, SITE_NAME } from "@/lib/site";
+import { BOILERPLATE, EMAIL, PHONE_HREF, SITE, SITE_NAME } from "@/lib/site";
 
 import "./globals.css";
 
@@ -46,39 +46,43 @@ const organisationLd = {
   url: `${SITE}/`,
   logo: `${SITE}/assets/logo.svg`,
   email: EMAIL,
+  telephone: PHONE_HREF.replace("tel:", ""),
   description: BOILERPLATE,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
     email: EMAIL,
+    telephone: PHONE_HREF.replace("tel:", ""),
     availableLanguage: "English",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // The class is set by the inline script below before React hydrates, so
+    // React is told not to treat it as a mismatch.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link
           rel="preload"
-          href="/assets/SourceSerif4-Variable.woff2"
+          href="/assets/HankenGrotesk-Variable.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
         />
         <link
           rel="preload"
-          href="/assets/Inter-Regular.woff2"
+          href="/assets/PlusJakartaSans-Variable.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <link
-          rel="preload"
-          href="/assets/Inter-Bold.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
+        {/* Marks the page as motion-driven before the first paint, so headings
+            start below their line instead of flashing in and then dropping.
+            The stylesheet reveals them on its own after 3s should Motion.tsx
+            never run, and nothing hides under prefers-reduced-motion. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-motion')" }}
         />
         <JsonLd data={organisationLd} />
         <JsonLd

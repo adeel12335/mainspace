@@ -49,7 +49,7 @@ export function SubHero({
       <div className="wrap">
         <Crumbs trail={trail} />
         <p className="eyebrow eyebrow--light">{eyebrow}</p>
-        <Kinetic as="h1" text={h1} />
+        <Kinetic as="h1" text={h1} accentLast />
         <p className="lead">{lead}</p>
       </div>
     </header>

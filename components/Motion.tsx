@@ -73,7 +73,7 @@ export function Motion() {
     // Tells the stylesheet that motion is driven from here, so anything that
     // animates from a zero state may do so. Without JS the class never lands
     // and those elements keep their resting value.
-    document.documentElement.classList.add("js-motion");
+    document.documentElement.classList.add("js-motion", "motion-ready");
 
     const markIn = (el: Element) => el.classList.add("is-in");
     document.querySelectorAll(".reveal, .rt").forEach((el) => when(el, markIn));
@@ -91,7 +91,7 @@ export function Motion() {
       }),
     );
 
-    document.querySelectorAll<HTMLElement>(".weight-num, .gauge-num, .odd-number").forEach((el) =>
+    document.querySelectorAll<HTMLElement>(".weight-num, .gauge-num, .odd-number, .count").forEach((el) =>
       when(el, (node) => {
         const target = Number((node as HTMLElement).dataset.n ?? 0);
         if (reduced) {

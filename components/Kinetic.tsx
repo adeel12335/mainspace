@@ -11,19 +11,27 @@ export function Kinetic({
   as: Tag = "h2" as ElementType,
   text,
   mark,
+  accent,
+  accentLast,
   id,
   className,
   style,
 }: {
   as?: ElementType;
   text: string;
-  /** One word to carry the brass underline, as in "Know where you stand". */
+  /** One word to carry the underline, as in "Know where you stand". */
   mark?: string;
+  /** Words to pick out in the accent colour, as in "follows Wikipedia's rules". */
+  accent?: string[];
+  /** Pick out the last word. Used where the copy comes from content/. */
+  accentLast?: boolean;
   id?: string;
   className?: string;
   style?: React.CSSProperties;
 }) {
   const words = text.split(/\s+/).filter(Boolean);
+  const isAccent = (word: string, i: number) =>
+    (accentLast && i === words.length - 1 && words.length > 2) || (accent ?? []).includes(word);
 
   return (
     <Tag id={id} className={["rt", className].filter(Boolean).join(" ")} style={style}>
@@ -32,7 +40,13 @@ export function Kinetic({
           {i > 0 && " "}
           <span className="w">
             <i style={{ transitionDelay: `${(i * 0.055).toFixed(3)}s` }}>
-              {mark && word === mark ? <span className="mark">{word}</span> : word}
+              {mark && word === mark ? (
+                <span className="mark">{word}</span>
+              ) : isAccent(word, i) ? (
+                <em className="it">{word}</em>
+              ) : (
+                word
+              )}
             </i>
           </span>
         </Fragment>
