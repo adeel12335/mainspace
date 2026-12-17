@@ -111,7 +111,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/privacy": {
     title: "Privacy policy",
     summary:
-      "Contact and notability forms are stored in the site database and emailed to info@mainspaceadvisory.com. The public site sets no analytics cookies of its own; the tawk.to live chat sets its own cookies and stores chat messages. Ask info@ to delete an enquiry or a chat.",
+      "Contact and notability forms are stored in the site database and emailed to info@mainspaceadvisory.com. The public site uses Google Analytics, which sets cookies, to count visits; the tawk.to live chat sets its own cookies and stores chat messages. Ask info@ to delete an enquiry or a chat.",
   },
   "/notability-check": {
     title: "Notability check",
