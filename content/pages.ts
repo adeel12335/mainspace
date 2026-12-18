@@ -1304,6 +1304,91 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    url: "/guides/how-long-does-wikipedia-approval-take",
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
+    title: "How long does it take to get a Wikipedia page approved?",
+    description: "How long Wikipedia's review of a new draft takes, why there is a queue, what slows a draft down, and what you can do to avoid delays.",
+    trail: [
+      {
+        label: "Guides",
+        href: "/guides"
+      },
+      {
+        label: "Approval time",
+        href: null
+      }
+    ],
+    eyebrow: "Guide",
+    h1: "How long does it take to get a Wikipedia page approved?",
+    lead: "Usually weeks, and often months. A new article goes through Articles for Creation, where volunteers review drafts in no particular order. When we checked on 18 December 2026, Wikipedia's own notice on waiting drafts said the review \"may take 3 months or more\", with 3,728 drafts in the queue.",
+    image: {
+      src: "/assets/author-study.webp",
+      alt: "An antique writing desk with an open journal and old books"
+    },
+    sections: [
+      {
+        byline: true
+      },
+      {
+        h2: "Why there is a queue",
+        paragraphs: [
+          "Every reviewer at Articles for Creation is a volunteer, and they pick drafts in no particular order. Nobody can pay to move a draft up the line, and nobody can promise a date. The wait shown on a draft is an estimate that Wikipedia updates as the queue grows and shrinks, so the same draft can show a different wait from one week to the next."
+        ],
+        notes: [
+          "Checked 18 December 2026. The notice comes from Template:AfC status/age and Template:AfC status/backlog, which render \"This may take 3 months or more, since drafts are reviewed in no specific order. There are 3,728 pending submissions waiting for review.\" Both figures change daily; re-check before quoting them again."
+        ]
+      },
+      {
+        h2: "A decline restarts the clock",
+        paragraphs: [
+          "Most drafts are declined at least once. When that happens, the reviewer gives a reason, the draft is fixed and resubmitted, and it waits in the queue again. Two declines can turn a wait of a few months into a wait of most of a year. The quickest route to a published article is a draft that is ready to be accepted the first time it is read."
+        ]
+      },
+      {
+        h2: "Corrections to an existing article are usually faster",
+        paragraphs: [
+          "If you already have an article, changes go through an edit request on its talk page rather than through Articles for Creation. Volunteers answer those on their own schedule too, from a day to several weeks, but a short request with one clear change and a good source is often handled sooner than a whole new article. Our guide to [asking for a correction](/guides/how-to-correct-a-wikipedia-article) shows how to write one."
+        ]
+      },
+      {
+        h2: "What you can do to avoid delays",
+        list: [
+          "Check notability before anything is written. A draft about a subject that doesn't qualify yet will be declined however long it waits.",
+          "Gather the sources first, then write from them. Drafts written the other way round read like marketing and come back.",
+          "Write plainly and cite every claim. Praise and promotional wording are among the most common reasons for a decline.",
+          "When a reviewer leaves a reason, fix exactly that before resubmitting. Sending it back unchanged only adds another wait.",
+          "Keep the draft active. A draft that no person edits for six months can be deleted as abandoned, under Wikipedia's speedy deletion criterion G13."
+        ]
+      },
+      {
+        h2: "What doesn't speed it up",
+        paragraphs: [
+          "Paying someone who promises a fast track. Reviewers are volunteers and there is no paid lane, so an offer like that is a warning sign; our guide on [spotting a Wikipedia scam](/guides/wikipedia-scams) explains why. Messaging reviewers to ask them to hurry, or submitting the same draft twice, doesn't help either."
+        ]
+      },
+      {
+        h2: "How long it takes with us",
+        paragraphs: [
+          "We reply to every enquiry within a few hours, and the notability assessment is free. We agree the timetable for writing with you before work starts. The review itself is Wikipedia's to schedule, which is why we put our effort into a draft that can be accepted on the first read, and why a new article we write comes with a full refund if it isn't accepted."
+        ]
+      }
+    ],
+    cta: {
+      heading: "Start with a free assessment",
+      note: "Find out whether a draft is worth the wait before anything is written.",
+      href: "/notability-check",
+      label: "Check if I qualify"
+    },
+    rail: {
+      heading: "Read next",
+      items: [
+        { label: "Why was my Wikipedia page declined or deleted?", href: "/guides/wikipedia-page-declined-or-deleted" },
+        { label: "Do I qualify for a Wikipedia article?", href: "/guides/do-i-qualify-for-a-wikipedia-page" },
+        { label: "Our Wikipedia page creation process", href: "/how-we-work" }
+      ]
+    }
+  },
+  {
     url: "/privacy",
     updated: { iso: "2026-12-17", label: "17 December 2026" },
     title: "Privacy policy | Mainspace Advisory",

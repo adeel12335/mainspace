@@ -106,6 +106,7 @@ export const NAV: NavItem[] = [
       { label: "Creating a company page", href: "/guides/how-to-create-a-wikipedia-page-for-your-company", icon: "building", desc: "What a company needs first" },
       { label: "What a page costs", href: "/guides/wikipedia-page-cost", icon: "tag", desc: "What moves the price, and why" },
       { label: "Declined or deleted", href: "/guides/wikipedia-page-declined-or-deleted", icon: "alert", desc: "Why drafts fail, and what helps" },
+      { label: "How long approval takes", href: "/guides/how-long-does-wikipedia-approval-take", icon: "steps", desc: "The review queue, and how to avoid delays" },
     ],
     all: { label: "All guides", href: "/guides" },
     feature: {
@@ -182,6 +183,7 @@ export const FOOTER_COLUMNS = [
       { label: "Creating a company page", href: "/guides/how-to-create-a-wikipedia-page-for-your-company" },
       { label: "What a page costs", href: "/guides/wikipedia-page-cost" },
       { label: "Declined or deleted", href: "/guides/wikipedia-page-declined-or-deleted" },
+      { label: "How long approval takes", href: "/guides/how-long-does-wikipedia-approval-take" },
     ],
   },
 ];

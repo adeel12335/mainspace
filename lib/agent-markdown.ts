@@ -104,7 +104,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/guides": {
     title: "Guides",
     summary:
-      "Practical guides on qualifying for a Wikipedia page, asking for a correction, spotting scams, company pages, cost, and declined or deleted pages.",
+      "Practical guides on qualifying for a Wikipedia page, asking for a correction, spotting scams, company pages, cost, declined or deleted pages, and how long approval takes.",
   },
   "/contact": {
     title: "Contact",
@@ -168,6 +168,10 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/guides/wikipedia-page-cost": {
     title: "What a page costs",
     summary: "What Wikipedia page work actually costs, and what the price should include.",
+  },
+  "/guides/how-long-does-wikipedia-approval-take": {
+    title: "How long approval takes",
+    summary: "Wikipedia's review of a new draft usually takes weeks, often months; a decline restarts the wait. How to avoid delays.",
   },
   "/guides/wikipedia-page-declined-or-deleted": {
     title: "If a page was declined or deleted",

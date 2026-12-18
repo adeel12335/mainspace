@@ -63,5 +63,10 @@ export const GUIDE_ROWS: IndexRow[] = [
     title: "Why was my Wikipedia page declined or deleted?",
     summary: "The common reasons Wikipedia declines drafts and deletes pages, what each one means, and what you can do about it.",
     href: "/guides/wikipedia-page-declined-or-deleted"
+  },
+  {
+    title: "How long does it take to get a Wikipedia page approved?",
+    summary: "How long Wikipedia's review of a new draft takes, why there is a queue, what slows a draft down, and what you can do to avoid delays.",
+    href: "/guides/how-long-does-wikipedia-approval-take"
   }
 ];
