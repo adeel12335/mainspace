@@ -1,6 +1,7 @@
 import mysql, { type Pool, type ResultSetHeader } from "mysql2/promise";
 import nodemailer from "nodemailer";
 
+import { verifyCaptcha } from "@/lib/recaptcha";
 import { EMAIL } from "@/lib/site";
 
 export type InquiryKind = "contact" | "notability";
@@ -161,6 +162,14 @@ async function notify(inquiry: InquiryInput): Promise<void> {
 }
 
 export async function saveInquiry(body: unknown): Promise<SaveResult> {
+  if (body && typeof body === "object" && typeof (body as { website?: unknown }).website === "string") {
+    if ((body as { website: string }).website.trim()) return { ok: true };
+  }
+  const captcha = await verifyCaptcha(
+    body && typeof body === "object" ? (body as { captcha?: unknown }).captcha : "",
+  );
+  if (!captcha.ok) return captcha;
+
   const parsed = readInquiry(body);
   if ("ok" in parsed) return parsed;
 

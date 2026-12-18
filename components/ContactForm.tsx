@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
@@ -26,6 +27,10 @@ export function ContactForm() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const [received, setReceived] = useState(false);
+
+  useEffect(() => {
+    preloadCaptcha();
+  }, []);
 
   const clear = (name: Field) => setInvalid((prev) => prev.filter((f) => f !== name));
 
@@ -66,6 +71,12 @@ export function ContactForm() {
     const body = lines.join("\n");
 
     setSending(true);
+    const captcha = await getCaptchaToken("contact");
+    if (!captcha) {
+      setSending(false);
+      toast({ tone: "err", title: "Check the form", text: "Please confirm you are not a robot." });
+      return;
+    }
     const saved = await submitInquiry({
       kind: "contact",
       name,
@@ -74,6 +85,7 @@ export function ContactForm() {
       topic,
       message: body,
       website: String(data.get("website") ?? ""),
+      captcha,
     });
     setSending(false);
 

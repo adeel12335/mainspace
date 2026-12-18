@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
@@ -25,6 +26,10 @@ export function HeroForm() {
   const [sending, setSending] = useState(false);
   const [received, setReceived] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
+
+  useEffect(() => {
+    preloadCaptcha();
+  }, []);
 
   const clear = (field: Field) => setInvalid((prev) => prev.filter((item) => item !== field));
   const bad = (field: Field) => (invalid.includes(field) ? "field-group is-invalid" : "field-group");
@@ -76,6 +81,14 @@ export function HeroForm() {
     ].join("\n");
 
     setSending(true);
+    const captcha = await getCaptchaToken("homepage");
+    if (!captcha) {
+      setSending(false);
+      const text = "Please confirm you are not a robot.";
+      setFailed(text);
+      toast({ tone: "err", title: "Check the form", text });
+      return;
+    }
     const saved = await submitInquiry({
       kind: "notability",
       name,
@@ -84,6 +97,7 @@ export function HeroForm() {
       message,
       website: String(data.get("website") ?? ""),
       payload: { source: "homepage", phone },
+      captcha,
     });
     setSending(false);
 

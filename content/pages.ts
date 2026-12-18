@@ -1316,7 +1316,7 @@ export const DOC_PAGES: DocPage[] = [
         h2: "What the forms store",
         paragraphs: [
           "The contact form stores your name, email address, organisation, the topic you picked, and the message. The notability form stores your name, email address, who or what the article is about, whether a page already exists, the links you send, and any note you add.",
-          "Each form has a field that visitors are not meant to fill in. If that field contains text, we drop the submission and do not store it."
+          "Each form has a field that visitors are not meant to fill in. If that field contains text, we drop the submission and do not store it. The forms also use Google reCAPTCHA. Google checks the browser before a message is accepted, and may set a cookie to do that. We do not store the check with the enquiry."
         ]
       },
       {

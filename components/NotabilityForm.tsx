@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
@@ -48,6 +49,10 @@ export function NotabilityForm() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const [received, setReceived] = useState(false);
+
+  useEffect(() => {
+    preloadCaptcha();
+  }, []);
 
   const clear = (name: string) =>
     setInvalid((prev) => prev.filter((f) => f !== (name as Field)));
@@ -127,6 +132,12 @@ export function NotabilityForm() {
 
     const body = lines.join("\n");
     setSending(true);
+    const captcha = await getCaptchaToken("notability");
+    if (!captcha) {
+      setSending(false);
+      toast({ tone: "err", title: "Check the form", text: "Please confirm you are not a robot." });
+      return;
+    }
     const saved = await submitInquiry({
       kind: "notability",
       name,
@@ -142,6 +153,7 @@ export function NotabilityForm() {
         notes,
         heardFrom: heard,
       },
+      captcha,
     });
     setSending(false);
 
