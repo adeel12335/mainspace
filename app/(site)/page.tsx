@@ -82,8 +82,8 @@ const PROMISES = [
     icon: ICONS.public,
   },
   {
-    title: "No false guarantees",
-    text: "We won't guarantee what volunteers decide, and we'll tell you so in writing.",
+    title: "Your money back",
+    text: "If Wikipedia doesn't accept your new article, we refund the fee in full.",
     icon: ICONS.honest,
   },
 ];
@@ -139,13 +139,13 @@ const SERVICES = [
 ];
 
 /* Why a first enquiry starts with the assessment. Every line here is a fact
-   stated elsewhere on the site: the free assessment (pricing), any language
-   edition (about), a month of watching with a new article (pricing), and the
-   price confirmed in writing before work starts (how we work). */
+   stated elsewhere on the site: the free assessment (pricing), the full refund
+   on a new article that isn't accepted (pricing, FAQ), any language edition
+   (about), and the price confirmed in writing before work starts (how we work). */
 const REASONS = [
   { value: "Free", label: "The notability assessment costs nothing and comes in writing" },
+  { value: "100%", label: "Of your fee back if Wikipedia doesn't accept your new article" },
   { value: "Any", label: "Language edition of Wikipedia, under that edition's own rules" },
-  { value: "1 month", label: "Of watching included with every new article" },
   { value: "Written", label: "Scope and price agreed with you before any work starts" },
 ];
 

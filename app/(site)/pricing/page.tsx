@@ -29,7 +29,7 @@ const PLANS = [
     price: "$2,000",
     from: true,
     featured: true,
-    text: "A neutral, cited draft, one round of changes with you, submission for review, and one month of watching. A long source list can take it to $5,000.",
+    text: "A neutral, cited draft, one round of changes with you, submission for review, and one month of watching. A long source list can take it to $5,000. Full refund if it isn't accepted.",
     href: "/services/wikipedia-page-creation",
     link: "How a new article works",
   },
@@ -145,7 +145,8 @@ export default function PricingPage() {
         </div>
         <p className="plan-note">
           One month of watching is included with a new article. Monitoring after that is quoted
-          separately. We do not sell a guaranteed page.
+          separately. Nobody can promise what Wikipedia&apos;s reviewers decide, so we back the work
+          instead: if your new article isn&apos;t accepted, we refund the fee in full.
         </p>
       </section>
 
@@ -225,8 +226,9 @@ export default function PricingPage() {
               <h2>What you&apos;re paying for</h2>
               <p>
                 You&apos;re paying for research and writing, and for the time we spend working with
-                Wikipedia&apos;s editors. You&apos;re not paying for a published article, because no
-                one can sell you that. If someone offers to, read our guide on{" "}
+                Wikipedia&apos;s editors. No one can sell you a published article, which is why a new
+                article comes with a full refund if Wikipedia doesn&apos;t accept it. If someone offers
+                to sell you a guaranteed page, read our guide on{" "}
                 <Link className="text-link" href="/guides/wikipedia-scams">
                   spotting Wikipedia scams
                 </Link>

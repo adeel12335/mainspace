@@ -113,7 +113,7 @@ export const DOC_PAGES: DocPage[] = [
         h2: "How it gets published",
         paragraphs: [
           "We submit the draft through Articles for Creation, with a disclosure that we were paid and by whom. A volunteer reviewer then accepts it, declines it with reasons, or asks for changes. That can take days, but it's often weeks and sometimes months, depending on the backlog.",
-          "If the draft is declined, we read the reason, fix what can be fixed and resubmit."
+          "If the draft is declined, we read the reason, fix what can be fixed and resubmit. If it still isn't accepted, we refund your fee in full."
         ],
         notes: [
           "BEFORE LAUNCH: say how many resubmissions the fee covers."
@@ -1166,7 +1166,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Questions to ask before you pay",
         paragraphs: [
-          "Does the fee include a notability check, and what happens if the answer is no? Who writes the draft, and which Wikipedia account will they use? Is that account's paid work disclosed on Wikipedia? How many rounds of revision after a decline are covered? What happens to your money if the draft is never accepted? A firm that follows the rules can answer all five in writing, and we do."
+          "Does the fee include a notability check, and what happens if the answer is no? Who writes the draft, and which Wikipedia account will they use? Is that account's paid work disclosed on Wikipedia? How many rounds of revision after a decline are covered? What happens to your money if the draft is never accepted? A firm that follows the rules can answer all five in writing, and we do: the notability check is free, and if a new article isn't accepted, the fee comes back to you in full."
         ]
       },
       {

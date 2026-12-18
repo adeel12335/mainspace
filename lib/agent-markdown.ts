@@ -12,7 +12,7 @@ We tell you honestly whether you qualify for a Wikipedia article. If you do, we 
 
 ## Direct answers
 
-- Can you guarantee an article gets published? No. Volunteer reviewers decide.
+- Can you guarantee an article gets published? No one can; volunteer reviewers decide. If a new article isn't accepted, we refund the fee in full.
 - Is paying someone to edit Wikipedia allowed? Yes, if it is disclosed. We disclose the paid role and propose changes instead of editing directly.
 - How do I know if I qualify? Independent, reliable sources must have written about you in some depth.
 - Can you remove something negative? Only when it is wrong, out of date, or unsourced. Accurate, well-sourced criticism stays.
@@ -79,7 +79,7 @@ const PAGES: Record<string, { title: string; summary: string }> = {
   "/pricing": {
     title: "Pricing",
     summary:
-      "The notability assessment is free. New article from $2,000, including one month of watching. Corrections from $1,600. Training from $2,000. The project figure is confirmed in writing after the assessment.",
+      "The notability assessment is free. New article from $2,000, including one month of watching, fully refunded if it isn't accepted. Corrections from $1,600. Training from $2,000. The project figure is confirmed in writing after the assessment.",
   },
   "/about": {
     title: "About",

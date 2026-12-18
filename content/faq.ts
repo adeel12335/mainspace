@@ -3,7 +3,7 @@ import type { Faq } from "@/lib/types";
 export const FAQ: Faq[] = [
   {
     q: "Can you guarantee my article gets published?",
-    a: "No, and nobody honest can. Volunteer reviewers decide whether a draft is accepted, and any editor can nominate an article for deletion later. What we can give you is a well-sourced, neutral draft submitted in the open, which is the best chance a draft can have."
+    a: "No one can promise what Wikipedia's volunteer reviewers decide. What we can promise is your money: if your new article isn't accepted, we refund the fee in full. What we give you is a well-sourced, neutral draft submitted in the open, which is the best chance a draft can have."
   },
   {
     q: "Is paying someone to edit Wikipedia allowed?",
@@ -27,7 +27,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "What if my draft is declined?",
-    a: "Most drafts are declined at least once, so this is normal. The reviewer gives a reason. If it's something we can fix, like tone or a missing source, we fix it and resubmit. If the reason is notability and no better sources exist, resubmitting won't help, and we'll tell you so. Our guide explains [why drafts are declined or deleted](/guides/wikipedia-page-declined-or-deleted)."
+    a: "Most drafts are declined at least once, so this is normal. The reviewer gives a reason. If it's something we can fix, like tone or a missing source, we fix it and resubmit. If the reason is notability and no better sources exist, resubmitting won't help, and we'll tell you so. If the article still isn't accepted, we refund the fee in full. Our guide explains [why drafts are declined or deleted](/guides/wikipedia-page-declined-or-deleted)."
   },
   {
     q: "There's something negative in my article. Can you remove it?",
@@ -63,7 +63,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "What does it cost?",
-    a: "The notability assessment is free. A new article starts at $2,000, corrections at $1,600 and training at $2,000. We confirm the price for each project in writing after the assessment. See our [pricing page](/pricing)."
+    a: "The notability assessment is free. A new article starts at $2,000, corrections at $1,600 and training at $2,000. If your new article isn't accepted, the fee is refunded in full. We confirm the price for each project in writing after the assessment. See our [pricing page](/pricing)."
   }
 ];
 
