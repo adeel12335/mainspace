@@ -165,6 +165,7 @@ export const FOOTER_COLUMNS = [
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
       { label: "Privacy policy", href: "/privacy" },
+      { label: "Terms and conditions", href: "/terms" },
       { label: EMAIL, href: `mailto:${EMAIL}`, mail: true },
       { label: PHONE, href: PHONE_HREF, mail: true },
     ],

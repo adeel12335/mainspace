@@ -43,6 +43,7 @@ We tell you honestly whether you qualify for a Wikipedia article. If you do, we 
 - [About](${SITE}/about/)
 - [Contact](${SITE}/contact/)
 - [Privacy policy](${SITE}/privacy/)
+- [Terms and conditions](${SITE}/terms/)
 - [Full site map for agents](${SITE}/llms.txt)
 `;
 
@@ -112,6 +113,11 @@ const PAGES: Record<string, { title: string; summary: string }> = {
     title: "Privacy policy",
     summary:
       "Contact and notability forms are stored in the site database and emailed to info@mainspaceadvisory.com. The forms use Google reCAPTCHA, which may set a cookie. The public site uses Google Analytics, which sets cookies, to count visits; the tawk.to live chat sets its own cookies and stores chat messages. Ask info@ to delete an enquiry or a chat.",
+  },
+  "/terms": {
+    title: "Terms and conditions",
+    summary:
+      "The notability assessment is free. Price and payment are agreed in writing before paid work starts. If Wikipedia does not accept a new article, the fee is refunded in full. Clients are named on Wikipedia as the disclosure rules require. Nobody controls what Wikipedia's volunteers decide.",
   },
   "/notability-check": {
     title: "Notability check",

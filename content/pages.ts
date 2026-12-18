@@ -1353,5 +1353,115 @@ export const DOC_PAGES: DocPage[] = [
         { label: "Our editing standards", href: "/editing-standards" }
       ]
     }
+  },
+  {
+    url: "/terms",
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
+    title: "Terms and conditions | Mainspace Advisory",
+    description: "The terms Mainspace Advisory works under: the free assessment, prices, the full refund on new articles, disclosure on Wikipedia, and what nobody can control.",
+    trail: [{ label: "Terms and conditions", href: null }],
+    eyebrow: "Terms",
+    h1: "Terms and conditions",
+    lead: "The terms we work under, in plain English. Last updated 18 December 2026.",
+    sections: [
+      {
+        h2: "How these terms work",
+        paragraphs: [
+          "These terms apply to any work Mainspace Advisory does for you. Before paid work starts, we agree the scope and the price with you in writing. That written agreement is part of these terms, and where the two differ, the written agreement applies.",
+          "Our [editing standards](/editing-standards) are also part of every agreement. They set out how we work on Wikipedia and what we will not do."
+        ],
+        notes: [
+          "BEFORE LAUNCH: have a lawyer review this page, and add the registered company name, its address and the law that governs these terms (country or state). None of these were supplied, so none were invented."
+        ]
+      },
+      {
+        h2: "What nobody can control",
+        paragraphs: [
+          "Wikipedia is written and run by volunteers. Its reviewers decide whether a draft is published, and once an article is live, anyone can edit it. We do not control those decisions, and nobody can sell you control over them. We do not promise that an article will be published, what it will say, how long it will stay as written, or where it will appear in search results."
+        ]
+      },
+      {
+        h2: "The notability assessment",
+        paragraphs: [
+          "The notability assessment is free and comes with no obligation. It is our written opinion, based on the sources we find and the ones you send, on whether an article is likely to be accepted. It is an honest judgement, not a promise about what Wikipedia's reviewers will decide."
+        ]
+      },
+      {
+        h2: "Prices and payment",
+        paragraphs: [
+          "Our starting prices are on the [pricing page](/pricing). The price for your project, what it includes, when payment is due and in what currency are all set out in the written agreement before any paid work starts. We do not add charges that are not in that agreement."
+        ]
+      },
+      {
+        h2: "Full refund on new articles",
+        paragraphs: [
+          "If Wikipedia does not accept a new article we write for you, we refund the fee for that article in full, to the way you paid. Accepted means the draft has been accepted through Articles for Creation and published as an article.",
+          "The refund does not apply if you ask us to stop or withdraw the draft before review is finished, if the draft is declined or removed because you or someone acting for you edited it, or the article, in a way Wikipedia's rules do not allow, or if an article that was accepted is later changed or deleted by Wikipedia's editors.",
+          "Corrections, monitoring and training are not covered by this refund. What happens if they end early is set out in the written agreement."
+        ]
+      },
+      {
+        h2: "Disclosure on Wikipedia",
+        paragraphs: [
+          "The Wikimedia Terms of Use require paid editors to disclose who pays them. By working with us, you agree that we will name you as our client on the talk page of any article or draft we work on for you, and on our own Wikipedia user pages. We will remind you before anything is posted. This disclosure is what keeps the work within Wikipedia's rules and protects the article."
+        ]
+      },
+      {
+        h2: "Your part",
+        paragraphs: [
+          "Give us accurate information, and tell us if anything you sent us turns out to be wrong. Do not edit the draft or the article about you directly, and do not ask staff, friends or agencies to edit, comment or vote for you. Tell us if you, or anyone working for you, has edited the article before. These steps matter, because breaking Wikipedia's rules can get an article deleted and accounts blocked."
+        ]
+      },
+      {
+        h2: "Text published on Wikipedia",
+        paragraphs: [
+          "Anything submitted to Wikipedia is released under Wikipedia's own free licences (Creative Commons Attribution-ShareAlike 4.0 and the GNU Free Documentation License), so anyone may reuse and change it. Neither you nor we own an article once it is on Wikipedia."
+        ]
+      },
+      {
+        h2: "Confidentiality",
+        paragraphs: [
+          "We keep what you tell us private. The only exceptions are what Wikipedia's disclosure rules require us to publish, which is described above, and anything the law requires us to share. Our [privacy policy](/privacy) explains what this site stores and how to have it deleted."
+        ]
+      },
+      {
+        h2: "Ending the work",
+        paragraphs: [
+          "Either of us can end a project by email. If that happens, the written agreement sets out what is owed for work already done. The refund terms above still apply to any new article that was submitted for review and not accepted."
+        ]
+      },
+      {
+        h2: "Responsibility",
+        paragraphs: [
+          "We do our work with care. We are not responsible for decisions made by Wikipedia's volunteers, for edits other people make, or for indirect losses such as lost business. Our total responsibility for a project is limited to the fee you paid for it. Nothing in these terms takes away any right you have by law that cannot be taken away."
+        ]
+      },
+      {
+        h2: "Changes to these terms",
+        paragraphs: [
+          "We may update these terms. The date at the top shows when they last changed. The version in force on the day you sign your written agreement is the one that applies to that project."
+        ]
+      },
+      {
+        h2: "Questions",
+        paragraphs: [
+          "Write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com) or call +1 (712) 414-0542."
+        ]
+      }
+    ],
+    cta: {
+      heading: "Start with a free assessment",
+      note: "No obligation, and a written answer on whether an article is realistic.",
+      href: "/notability-check",
+      label: "Check if I qualify"
+    },
+    rail: {
+      heading: "Read next",
+      items: [
+        { label: "Pricing", href: "/pricing" },
+        { label: "Privacy policy", href: "/privacy" },
+        { label: "Our editing standards", href: "/editing-standards" }
+      ]
+    }
   }
 ];
