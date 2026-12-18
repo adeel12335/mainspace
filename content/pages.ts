@@ -113,10 +113,10 @@ export const DOC_PAGES: DocPage[] = [
         h2: "How it gets published",
         paragraphs: [
           "We submit the draft through Articles for Creation, with a disclosure that we were paid and by whom. A volunteer reviewer then accepts it, declines it with reasons, or asks for changes. That can take days, but it's often weeks and sometimes months, depending on the backlog.",
-          "If the draft is declined, we read the reason, fix what can be fixed and resubmit. If it still isn't accepted, we refund your fee in full."
+          "If the draft is declined, we read the reason, fix what can be fixed and resubmit, up to three times at no extra charge. If it still isn't accepted, we refund your fee in full."
         ],
         notes: [
-          "BEFORE LAUNCH: say how many resubmissions the fee covers."
+          "Decided 18 December 2026: up to three resubmissions are included in the fee."
         ]
       },
       {
@@ -285,10 +285,10 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "What your team gets",
         paragraphs: [
-          "A session, online or in person, and a one-page internal Wikipedia policy that your team can adapt."
+          "A 90-minute session, online or in person, and a one-page internal Wikipedia policy that your team can adapt."
         ],
         notes: [
-          "BEFORE LAUNCH: state the session length (for example 90 minutes) and the price."
+          "Decided 18 December 2026: sessions are 90 minutes; the price is on the pricing page."
         ]
       }
     ],
@@ -654,10 +654,16 @@ export const DOC_PAGES: DocPage[] = [
     },
     sections: [
       {
+        h2: "Who we are",
+        paragraphs: [
+          "Mainspace Advisory was started by a Wikipedia editor, not by a marketing agency. Before taking on any paid work, our founder edited Wikipedia as an unpaid volunteer, mostly on biographies of academics and performers, where an article stands or falls on its sources. That is where we learned how reviewers read a draft, which sources they trust, and why promotional pages get deleted. Some of that work is listed on our [portfolio page](/portfolio)."
+        ]
+      },
+      {
         h2: "Why we started",
         paragraphs: [
           "We kept meeting people who'd paid for a Wikipedia page and had nothing to show for it. Some pages were deleted within a week, and some were never submitted at all. A few firms disappeared with the money. Most of those clients would have been better off hearing \"you don't qualify yet\" on day one. Mainspace Advisory was set up to be the firm that says it.",
-          "The people who edit for the firm are named on Wikipedia, on their user pages, once that work starts. Those pages are the record. A biography on this site would only repeat it."
+          "The people who edit for the firm say so on their Wikipedia user pages, where their paid work is listed for anyone to read. We send every client the links before any work starts."
         ],
         notes: [
           "Decided 18 December 2026: user page links are sent privately to each client who gets in touch, not published on this site. English Wikipedia's paid-contribution policy asks for them on any site that offers paid editing; revisit if that becomes a problem."
@@ -1323,7 +1329,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Where a message goes",
         paragraphs: [
-          "A real message is saved in the site database on Hostinger, the company that hosts the site. A copy is emailed to info@mainspaceadvisory.com so we can reply. We use it to answer you and to do the work you asked about. We do not sell messages, and we do not give them to advertisers.",
+          "A real message is saved in the site database on Hostinger, the company that hosts the site. A copy is emailed to info@mainspaceadvisory.com so we can reply, and we send one automatic email to the address you gave, confirming we received it. That email repeats nothing you wrote. We use the message to answer you and to do the work you asked about. We do not sell messages, and we do not give them to advertisers.",
           "The public site uses Google Analytics to count visits. It sets cookies and sends Google the page you are on, details of your device and browser, and your approximate location. We do not set advertising cookies. The desk at /admin/ sets one cookie, ms_admin, after a password sign-in. It lasts 12 hours and keeps that sign-in. Reading the site does not set it."
         ]
       },
@@ -1396,7 +1402,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Full refund on new articles",
         paragraphs: [
-          "If Wikipedia does not accept a new article we write for you, we refund the fee for that article in full, to the way you paid. Accepted means the draft has been accepted through Articles for Creation and published as an article.",
+          "If Wikipedia does not accept a new article we write for you, we refund the fee for that article in full, to the way you paid. Accepted means the draft has been accepted through Articles for Creation and published as an article. The fee covers up to three resubmissions after a decline; the refund applies if the draft is still not accepted after them, or if a reviewer rejects it outright.",
           "The refund does not apply if you ask us to stop or withdraw the draft before review is finished, if the draft is declined or removed because you or someone acting for you edited it, or the article, in a way Wikipedia's rules do not allow, or if an article that was accepted is later changed or deleted by Wikipedia's editors.",
           "Corrections, monitoring and training are not covered by this refund. What happens if they end early is set out in the written agreement."
         ]

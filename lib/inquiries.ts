@@ -1,8 +1,7 @@
 import mysql, { type Pool, type ResultSetHeader } from "mysql2/promise";
-import nodemailer from "nodemailer";
 
+import { sendInquiryMails } from "@/lib/inquiry-mail";
 import { verifyCaptcha } from "@/lib/recaptcha";
-import { EMAIL } from "@/lib/site";
 
 export type InquiryKind = "contact" | "notability";
 
@@ -136,31 +135,6 @@ function readInquiry(body: unknown): InquiryInput | SaveResult {
   };
 }
 
-async function notify(inquiry: InquiryInput): Promise<void> {
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  if (!host || !user || !pass) return;
-
-  const transport = nodemailer.createTransport({
-    host,
-    port: Number(process.env.SMTP_PORT || 465),
-    secure: (process.env.SMTP_PORT || "465") === "465",
-    auth: { user, pass },
-  });
-  const subject =
-    inquiry.kind === "notability"
-      ? `Notability check: ${inquiry.subject || "new enquiry"}`
-      : `Enquiry: ${inquiry.topic || "new message"}`;
-  await transport.sendMail({
-    from: process.env.SMTP_FROM || user,
-    to: EMAIL,
-    replyTo: inquiry.email,
-    subject,
-    text: inquiry.message,
-  });
-}
-
 export async function saveInquiry(body: unknown): Promise<SaveResult> {
   if (body && typeof body === "object" && typeof (body as { website?: unknown }).website === "string") {
     if ((body as { website: string }).website.trim()) return { ok: true };
@@ -190,9 +164,12 @@ export async function saveInquiry(body: unknown): Promise<SaveResult> {
   );
 
   try {
-    await notify(parsed);
+    // A copy to the inbox and an acknowledgement to the sender. Each failure
+    // is caught inside; this outer catch is for anything unexpected. The
+    // enquiry is already stored, so a mail failure must not lose it.
+    await sendInquiryMails(parsed);
   } catch {
-    /* The enquiry is already stored. A mail failure must not lose it. */
+    /* already saved */
   }
   return { ok: true };
 }

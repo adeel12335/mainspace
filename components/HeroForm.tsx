@@ -112,7 +112,7 @@ export function HeroForm() {
     toast({
       tone: "ok",
       title: "Check received",
-      text: "We'll reply to the email you gave us. The assessment is free.",
+      text: "We'll reply within a few hours. The assessment is free.",
     });
     window.setTimeout(() => doneRef.current?.focus(), 0);
   };
@@ -129,7 +129,7 @@ export function HeroForm() {
           <h2 ref={doneRef} tabIndex={-1}>
             Check received
           </h2>
-          <p>We have your check and will reply to the email you gave us. The assessment is free.</p>
+          <p>We have your check and will reply within a few hours, to the email you gave us. The assessment is free.</p>
         </div>
       </div>
     );
@@ -139,7 +139,7 @@ export function HeroForm() {
     <div className="hero-form form-card" id="start-check" tabIndex={-1}>
       <div className="hero-form-head">
         <h2 id="hero-form-title">Check if you qualify</h2>
-        <p>The assessment is free. We reply to the email you give us.</p>
+        <p>The assessment is free. We reply within a few hours.</p>
       </div>
 
       <form ref={formRef} aria-labelledby="hero-form-title" onSubmit={onSubmit} noValidate>

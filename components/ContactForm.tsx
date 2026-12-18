@@ -105,7 +105,7 @@ export function ContactForm() {
     toast({
       tone: "ok",
       title: "Message received",
-      text: "We'll reply to the email you gave us.",
+      text: "We'll reply within a few hours, to the email you gave us.",
     });
     window.setTimeout(() => doneRef.current?.focus(), 0);
   };
@@ -220,7 +220,7 @@ export function ContactForm() {
           <h2 ref={doneRef} tabIndex={-1}>
             Message received
           </h2>
-          <p>We have your message and will reply to the email address you gave us.</p>
+          <p>We have your message and will reply within a few hours, to the email address you gave us. We have also sent you a confirmation email.</p>
         </div>
       )}
 

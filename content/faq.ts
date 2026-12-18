@@ -23,7 +23,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "How long does it take?",
-    a: "Wikipedia's review queue decides: sometimes days, often weeks, now and then months. Edit requests on existing articles are usually faster, but there's no fixed timeline."
+    a: "We reply to every enquiry within a few hours. After that, Wikipedia's review queue decides: sometimes days, often weeks, now and then months. Edit requests on existing articles are usually faster, but there's no fixed timeline."
   },
   {
     q: "What if my draft is declined?",

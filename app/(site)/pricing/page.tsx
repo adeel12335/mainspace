@@ -29,7 +29,7 @@ const PLANS = [
     price: "$2,000",
     from: true,
     featured: true,
-    text: "A neutral, cited draft, one round of changes with you, submission for review, and one month of watching. A long source list can take it to $5,000. Full refund if it isn't accepted.",
+    text: "A neutral, cited draft, one round of changes with you, submission for review, up to three resubmissions, and one month of watching. A long source list can take it to $5,000. Full refund if it isn't accepted.",
     href: "/services/wikipedia-page-creation",
     link: "How a new article works",
   },

@@ -173,7 +173,7 @@ export function NotabilityForm() {
     toast({
       tone: "ok",
       title: "Check received",
-      text: "We'll reply to the email you gave us.",
+      text: "We'll reply within a few hours, to the email you gave us.",
     });
     window.setTimeout(() => doneRef.current?.focus(), 0);
   };
@@ -330,9 +330,7 @@ export function NotabilityForm() {
         </div>
 
         <p className="form-foot">
-          {/* BEFORE LAUNCH: open this line with the reply time, for example
-              "We'll reply within two working days." */}
-          We don&apos;t share what you send us. If we work together, Wikipedia&apos;s rules require
+          We&apos;ll reply within a few hours. We don&apos;t share what you send us. If we work together, Wikipedia&apos;s rules require
           us to name you as our client on Wikipedia, and we&apos;ll remind you before that happens.
         </p>
       </form>
@@ -357,7 +355,7 @@ export function NotabilityForm() {
           <h2 ref={doneRef} tabIndex={-1}>
             Check received
           </h2>
-          <p>We have your notability check and will reply to the email address you gave us.</p>
+          <p>We have your notability check and will reply within a few hours, to the email address you gave us. We have also sent you a confirmation email.</p>
         </div>
       )}
 
