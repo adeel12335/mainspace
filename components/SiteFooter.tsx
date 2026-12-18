@@ -53,10 +53,11 @@ export function SiteFooter() {
         The independence and trademark note the content spec puts here (section 32)
         was removed at the client's request.
 
-        REQUIRED BEFORE LAUNCH by Wikipedia's paid-contribution disclosure policy:
-        a link here to the Wikipedia user page of every person who edits for Mainspace
-        Advisory, with each user page linking back to this site. That requirement is
-        separate from the note above and still stands.
+        Wikipedia user page links: Wikipedia's paid-contribution disclosure policy asks
+        for a link here to the user page of every person who edits for Mainspace
+        Advisory. On 18 December 2026 the client decided to send those links privately
+        to each client who gets in touch instead of publishing them. The site's copy
+        says exactly that; if the decision changes, the links go here and on /about.
 
         BEFORE LAUNCH: registered company name, number and address, if you want them shown.
       */}
