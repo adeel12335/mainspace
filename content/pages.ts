@@ -660,7 +660,7 @@ export const DOC_PAGES: DocPage[] = [
           "The people who edit for the firm are named on Wikipedia, on their user pages, once that work starts. Those pages are the record. A biography on this site would only repeat it."
         ],
         notes: [
-          "Still needed when paid editing starts: the Wikipedia user page of every person who edits for Mainspace Advisory, linked from this page, with each user page linking back here."
+          "Decided 18 December 2026: user page links are sent privately to each client who gets in touch, not published on this site. English Wikipedia's paid-contribution policy asks for them on any site that offers paid editing; revisit if that becomes a problem."
         ]
       },
       {
@@ -721,7 +721,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Disclosure",
         paragraphs: [
-          "Every person who edits for Mainspace Advisory says so on their Wikipedia user page, and names each client on the talk page of any article or draft we work on. This is what the Wikimedia Terms of Use require of paid editors. Our user pages will be linked from this site, with each user page linking back here, as English Wikipedia's paid editing policy requires, and every client gets those links before any work starts."
+          "Every person who edits for Mainspace Advisory says so on their Wikipedia user page, and names each client on the talk page of any article or draft we work on. This is what the Wikimedia Terms of Use require of paid editors. Every client gets links to our Wikipedia user pages when they get in touch, before any work starts, so they can read our editing history for themselves."
         ]
       },
       {
@@ -1006,7 +1006,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "How to check a consultant",
         paragraphs: [
-          "A consultant who follows the rules will show you their Wikipedia user page, where their paid work is listed for anyone to read. Ours will be linked from our [About page](/about), and every client gets the links before any work starts. A firm that can't or won't show you one is editing in secret."
+          "A consultant who follows the rules will show you their Wikipedia user page, where their paid work is listed for anyone to read. Ask us and we'll send you ours. A firm that can't or won't show you one is editing in secret."
         ]
       }
     ],
