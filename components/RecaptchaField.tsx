@@ -37,7 +37,12 @@ function loadRecaptcha(): Promise<void> {
   return loading;
 }
 
-/** Loads the reCAPTCHA script so the badge is on the page before a send. */
+/**
+ * Loads the reCAPTCHA script. Forms call this when someone first focuses or
+ * taps them, not when the page opens: the script is about 880 KB and only a
+ * visitor who is about to send needs it. getCaptchaToken still loads it on
+ * send if this never ran.
+ */
 export function preloadCaptcha(): void {
   void loadRecaptcha().catch(() => undefined);
 }

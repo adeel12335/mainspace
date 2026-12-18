@@ -7,6 +7,15 @@ const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // Pages from the static site this replaced. Two were already marked
+  // noindex and superseded; sending them on keeps any old links working.
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/method.html", destination: "/editing-standards/", permanent: true },
+      { source: "/sample-assessment.html", destination: "/services/notability-assessment/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

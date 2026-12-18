@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
@@ -50,9 +50,6 @@ export function NotabilityForm() {
   const [sending, setSending] = useState(false);
   const [received, setReceived] = useState(false);
 
-  useEffect(() => {
-    preloadCaptcha();
-  }, []);
 
   const clear = (name: string) =>
     setInvalid((prev) => prev.filter((f) => f !== (name as Field)));
@@ -205,7 +202,9 @@ export function NotabilityForm() {
         </div>
       )}
 
-      <form ref={formRef} onSubmit={onSubmit} hidden={draft !== null || received} noValidate>
+      <form
+        onFocus={preloadCaptcha}
+        onPointerDown={preloadCaptcha} ref={formRef} onSubmit={onSubmit} hidden={draft !== null || received} noValidate>
         <div className="hp-field" aria-hidden="true">
           <label htmlFor="nc-website">Website</label>
           <input id="nc-website" name="website" tabIndex={-1} autoComplete="off" />

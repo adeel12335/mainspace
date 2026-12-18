@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
@@ -27,9 +27,6 @@ export function HeroForm() {
   const [received, setReceived] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
 
-  useEffect(() => {
-    preloadCaptcha();
-  }, []);
 
   const clear = (field: Field) => setInvalid((prev) => prev.filter((item) => item !== field));
   const bad = (field: Field) => (invalid.includes(field) ? "field-group is-invalid" : "field-group");
@@ -142,7 +139,9 @@ export function HeroForm() {
         <p>The assessment is free. We reply within a few hours.</p>
       </div>
 
-      <form ref={formRef} aria-labelledby="hero-form-title" onSubmit={onSubmit} noValidate>
+      <form
+        onFocus={preloadCaptcha}
+        onPointerDown={preloadCaptcha} ref={formRef} aria-labelledby="hero-form-title" onSubmit={onSubmit} noValidate>
         <div className="hp-field" aria-hidden="true">
           <label htmlFor="hf-website">Website</label>
           <input id="hf-website" name="website" tabIndex={-1} autoComplete="off" />

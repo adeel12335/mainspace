@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
@@ -28,9 +28,6 @@ export function ContactForm() {
   const [sending, setSending] = useState(false);
   const [received, setReceived] = useState(false);
 
-  useEffect(() => {
-    preloadCaptcha();
-  }, []);
 
   const clear = (name: Field) => setInvalid((prev) => prev.filter((f) => f !== name));
 
@@ -137,7 +134,9 @@ export function ContactForm() {
         </div>
       )}
 
-      <form ref={formRef} onSubmit={onSubmit} hidden={draft !== null || received} noValidate>
+      <form
+        onFocus={preloadCaptcha}
+        onPointerDown={preloadCaptcha} ref={formRef} onSubmit={onSubmit} hidden={draft !== null || received} noValidate>
         <div className="hp-field" aria-hidden="true">
           <label htmlFor="c-website">Website</label>
           <input id="c-website" name="website" tabIndex={-1} autoComplete="off" />

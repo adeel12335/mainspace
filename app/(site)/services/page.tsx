@@ -157,8 +157,9 @@ export default function ServicesPage() {
                     <p className="svc-x-summary">{row.summary}</p>
                     <p className="svc-x-text">{x.text}</p>
                     <div className="actions">
-                      <Link className="btn" href={row.href} aria-label={`Read more about ${row.title.toLowerCase()}`}>
-                        Read more <i aria-hidden="true" />
+                      <Link className="btn" href={row.href}>
+                        Read more<span className="sr-only"> about {row.title.toLowerCase()}</span>{" "}
+                        <i aria-hidden="true" />
                       </Link>
                       <Link className="alink" href="/notability-check">
                         Check if I qualify <i aria-hidden="true" />

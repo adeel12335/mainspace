@@ -362,7 +362,9 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Do I qualify for a Wikipedia article?",
           href: "/guides/do-i-qualify-for-a-wikipedia-page"
-        }
+        },
+        { label: "How we work", href: "/how-we-work" },
+        { label: "Start a notability check", href: "/notability-check" }
       ]
     }
   },
@@ -841,7 +843,7 @@ export const DOC_PAGES: DocPage[] = [
     trail: [
       {
         label: "Guides",
-        href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        href: "/guides"
       },
       {
         label: "Do I qualify?",
@@ -918,7 +920,7 @@ export const DOC_PAGES: DocPage[] = [
     trail: [
       {
         label: "Guides",
-        href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        href: "/guides"
       },
       {
         label: "Asking for a correction",
@@ -990,7 +992,7 @@ export const DOC_PAGES: DocPage[] = [
     trail: [
       {
         label: "Guides",
-        href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        href: "/guides"
       },
       {
         label: "Spotting a Wikipedia scam",
@@ -1049,7 +1051,8 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "How much does a Wikipedia page cost?",
           href: "/guides/wikipedia-page-cost"
-        }
+        },
+        { label: "Our notability assessment", href: "/services/notability-assessment" }
       ]
     }
   },
@@ -1061,7 +1064,7 @@ export const DOC_PAGES: DocPage[] = [
     trail: [
       {
         label: "Guides",
-        href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        href: "/guides"
       },
       {
         label: "Creating a company page",
@@ -1150,7 +1153,7 @@ export const DOC_PAGES: DocPage[] = [
     trail: [
       {
         label: "Guides",
-        href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        href: "/guides"
       },
       {
         label: "What a page costs",
@@ -1231,7 +1234,7 @@ export const DOC_PAGES: DocPage[] = [
     trail: [
       {
         label: "Guides",
-        href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        href: "/guides"
       },
       {
         label: "Declined or deleted",
@@ -1400,7 +1403,8 @@ export const DOC_PAGES: DocPage[] = [
       items: [
         { label: "Why was my Wikipedia page declined or deleted?", href: "/guides/wikipedia-page-declined-or-deleted" },
         { label: "Do I qualify for a Wikipedia article?", href: "/guides/do-i-qualify-for-a-wikipedia-page" },
-        { label: "Our Wikipedia page creation process", href: "/how-we-work" }
+        { label: "Our Wikipedia page creation process", href: "/how-we-work" },
+        { label: "Wikipedia page creation service", href: "/services/wikipedia-page-creation" }
       ]
     }
   },

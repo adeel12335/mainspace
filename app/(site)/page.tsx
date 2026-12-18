@@ -8,7 +8,6 @@ import { RichText } from "@/components/RichText";
 import { FAQ } from "@/content/faq";
 import { GUIDE_ROWS } from "@/content/indexes";
 import { getDoc } from "@/lib/content";
-import { faqLd } from "@/lib/schema";
 import { PHONE, PHONE_HREF, SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
@@ -248,7 +247,6 @@ export default function HomePage() {
           })),
         }}
       />
-      <JsonLd data={faqLd(HOME_QUESTIONS)} />
       {/* ------------------------------ hero ------------------------------ */}
       <section className="hero-c" aria-labelledby="headline">
         <div className="hero-c-media" aria-hidden="true">
@@ -312,7 +310,7 @@ export default function HomePage() {
           <div className="collage reveal">
             <figure className="collage-main">
               <Image
-                src="/assets/reading-room.webp"
+                src="/assets/reading-room-760.webp"
                 alt="A reading room with rows of desks surrounded by library shelves"
                 fill
                 sizes="(max-width: 900px) 90vw, 520px"
@@ -320,7 +318,7 @@ export default function HomePage() {
             </figure>
             <figure className="collage-small">
               <Image
-                src="/assets/editorial-method.webp"
+                src="/assets/editorial-method-480.webp"
                 alt="An editor reading through printed source material"
                 fill
                 sizes="(max-width: 900px) 50vw, 280px"
