@@ -1421,7 +1421,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Who runs the site",
         paragraphs: [
-          "Mainspace Advisory runs mainspaceadvisory.com. Write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com) or call +1 (712) 414-0542. We are based in Humble, Texas, USA. We do not publish a street address."
+          "Mainspace Advisory runs mainspaceadvisory.com. Write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com), call +1 (732) 610-5767 ext. 800, or message +1 (712) 414-0542 on WhatsApp. We are based in Humble, Texas, USA. We do not publish a street address."
         ]
       },
       {
@@ -1442,7 +1442,8 @@ export const DOC_PAGES: DocPage[] = [
         h2: "Live chat",
         paragraphs: [
           "The chat window on the public site is run by tawk.to. It loads after the page has finished loading. It sets its own cookies so a conversation can carry on from page to page, and tawk.to stores what you type in the chat, with your browser details, the page you were on and an approximate location worked out from your IP address. We use a chat only to answer you. If you would rather not use it, write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com) or use the forms.",
-          "To have a chat deleted, email info@mainspaceadvisory.com and tell us roughly when it took place. We delete the conversation in tawk.to."
+          "To have a chat deleted, email info@mainspaceadvisory.com and tell us roughly when it took place. We delete the conversation in tawk.to.",
+          "If you message us on WhatsApp, the message goes through WhatsApp, which Meta runs under its own terms and privacy policy. We use it only to answer you, and we delete a WhatsApp conversation if you ask us to."
         ]
       },
       {
@@ -1557,7 +1558,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Questions",
         paragraphs: [
-          "Write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com) or call +1 (712) 414-0542."
+          "Write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com), call +1 (732) 610-5767 ext. 800, or message +1 (712) 414-0542 on WhatsApp."
         ]
       }
     ],

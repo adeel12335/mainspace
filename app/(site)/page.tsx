@@ -8,7 +8,7 @@ import { RichText } from "@/components/RichText";
 import { FAQ } from "@/content/faq";
 import { GUIDE_ROWS } from "@/content/indexes";
 import { getDoc } from "@/lib/content";
-import { PHONE, PHONE_HREF, SITE, pageMeta } from "@/lib/site";
+import { PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_HREF, SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
   "/",
@@ -554,6 +554,11 @@ export default function HomePage() {
               <p className="faq-card-phone">
                 Or call{" "}
                 <a href={PHONE_HREF}>{PHONE}</a>
+                <br />
+                Or WhatsApp{" "}
+                <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                  {WHATSAPP}
+                </a>
               </p>
             </div>
           </div>

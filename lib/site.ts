@@ -10,12 +10,19 @@ export const SITE = (
 ).replace(/\/$/, "");
 export const SITE_NAME = "Mainspace Advisory";
 export const EMAIL = "info@mainspaceadvisory.com";
-/** Shown as written; PHONE_HREF is the same number in the form tel: links need. */
-export const PHONE = "+1 (712) 414-0542";
+/** The number for calls, shown as written. PHONE_HREF is the same number in
+ *  the form tel: links need: the comma makes a phone pause after the call
+ *  connects and then dial the extension on its own. PHONE_SCHEMA is the
+ *  RFC 3966 form search engines read in the structured data. */
+export const PHONE = "+1 (732) 610-5767 ext. 800";
 /** Shown to the city only, on purpose: the street address stays private and
  *  is not kept anywhere in this repository. */
 export const LOCATION = "Humble, Texas, USA";
-export const PHONE_HREF = "tel:+17124140542";
+export const PHONE_HREF = "tel:+17326105767,800";
+export const PHONE_SCHEMA = "+1-732-610-5767;ext=800";
+/** WhatsApp only, not for calls. WHATSAPP_HREF opens a chat in the app. */
+export const WHATSAPP = "+1 (712) 414-0542";
+export const WHATSAPP_HREF = "https://wa.me/17124140542";
 
 /** Live chat (tawk.to). The two ids come from the tawk.to dashboard:
  *  Administration > Chat Widget. The privacy policy names tawk.to, so update
@@ -171,7 +178,8 @@ export const FOOTER_COLUMNS = [
       { label: "Privacy policy", href: "/privacy" },
       { label: "Terms and conditions", href: "/terms" },
       { label: EMAIL, href: `mailto:${EMAIL}`, mail: true },
-      { label: PHONE, href: PHONE_HREF, mail: true },
+      { label: `Call ${PHONE}`, href: PHONE_HREF, mail: true },
+      { label: `WhatsApp ${WHATSAPP}`, href: WHATSAPP_HREF, mail: true },
     ],
   },
   {

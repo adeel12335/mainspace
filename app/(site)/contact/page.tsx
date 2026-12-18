@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { LinksCard, SubHero } from "@/components/ArticlePage";
 import { ContactForm } from "@/components/ContactForm";
-import { EMAIL, LOCATION, PHONE, PHONE_HREF, breadcrumbLd, pageMeta } from "@/lib/site";
+import { EMAIL, LOCATION, PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_HREF, breadcrumbLd, pageMeta } from "@/lib/site";
 
 const URL = "/contact";
 const TRAIL = [{ label: "Contact", href: null }];
@@ -40,8 +40,15 @@ export default function ContactPage() {
                 </a>
               </p>
               <p>
+                Call{" "}
                 <a className="text-link" href={PHONE_HREF}>
                   {PHONE}
+                </a>
+              </p>
+              <p>
+                WhatsApp{" "}
+                <a className="text-link" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                  {WHATSAPP}
                 </a>
               </p>
               <p>Based in {LOCATION}. We work with clients anywhere.</p>

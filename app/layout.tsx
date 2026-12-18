@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import { JsonLd } from "@/components/JsonLd";
-import { BOILERPLATE, EMAIL, PHONE_HREF, SITE, SITE_NAME } from "@/lib/site";
+import { BOILERPLATE, EMAIL, PHONE_SCHEMA, SITE, SITE_NAME } from "@/lib/site";
 
 import "./globals.css";
 
@@ -50,13 +50,13 @@ const organisationLd = {
   url: `${SITE}/`,
   logo: `${SITE}/assets/logo.svg`,
   email: EMAIL,
-  telephone: PHONE_HREF.replace("tel:", ""),
+  telephone: PHONE_SCHEMA,
   description: BOILERPLATE,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
     email: EMAIL,
-    telephone: PHONE_HREF.replace("tel:", ""),
+    telephone: PHONE_SCHEMA,
     availableLanguage: "English",
   },
 };

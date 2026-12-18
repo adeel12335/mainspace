@@ -9,7 +9,7 @@ import { RichText } from "@/components/RichText";
 import { FAQ } from "@/content/faq";
 import { SERVICE_ROWS } from "@/content/indexes";
 import { getDoc } from "@/lib/content";
-import { PHONE, PHONE_HREF, breadcrumbLd, pageMeta } from "@/lib/site";
+import { PHONE, PHONE_HREF, WHATSAPP, WHATSAPP_HREF, breadcrumbLd, pageMeta } from "@/lib/site";
 
 const URL = "/services";
 const TRAIL = [{ label: "Services", href: null }];
@@ -224,6 +224,11 @@ export default function ServicesPage() {
               <p className="faq-card-phone">
                 Or call{" "}
                 <a href={PHONE_HREF}>{PHONE}</a>
+                <br />
+                Or WhatsApp{" "}
+                <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                  {WHATSAPP}
+                </a>
               </p>
             </div>
           </div>

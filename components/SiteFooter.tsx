@@ -35,7 +35,11 @@ export function SiteFooter() {
             <ul>
               {col.links.map((link) => (
                 <li key={link.href}>
-                  {link.href.startsWith("mailto:") || link.href.startsWith("tel:") ? (
+                  {link.href.startsWith("https:") ? (
+                    <a className="mail" href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  ) : link.href.startsWith("mailto:") || link.href.startsWith("tel:") ? (
                     <a className="mail" href={link.href}>
                       {link.label}
                     </a>

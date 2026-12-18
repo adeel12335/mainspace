@@ -1,4 +1,4 @@
-import { BOILERPLATE, EMAIL, LOCATION, PHONE, SITE, SITE_NAME } from "@/lib/site";
+import { BOILERPLATE, EMAIL, LOCATION, PHONE, SITE, SITE_NAME, WHATSAPP } from "@/lib/site";
 
 const HOME = `# ${SITE_NAME}
 
@@ -6,6 +6,7 @@ ${BOILERPLATE}
 
 Contact: ${EMAIL}
 Phone: ${PHONE}
+WhatsApp: ${WHATSAPP}
 Based in: ${LOCATION}
 Site: ${SITE}/
 
@@ -209,6 +210,7 @@ ${page.summary}
 
 Contact: ${EMAIL}
 Phone: ${PHONE}
+WhatsApp: ${WHATSAPP}
 Based in: ${LOCATION}
 
 - [Home](${SITE}/)

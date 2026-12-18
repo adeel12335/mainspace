@@ -1,6 +1,6 @@
 import nodemailer, { type Transporter } from "nodemailer";
 
-import { EMAIL, LOCATION, PHONE, SITE, SITE_NAME } from "@/lib/site";
+import { EMAIL, LOCATION, PHONE, SITE, SITE_NAME, WHATSAPP } from "@/lib/site";
 
 /**
  * The two emails an enquiry sends: a notification to the firm's inbox, and an
@@ -137,10 +137,10 @@ function link(href: string, label: string): string {
   return `<a href="${escapeHtml(href)}" style="color:${BLUE};text-decoration:underline;">${escapeHtml(label)}</a>`;
 }
 
-const SIGNATURE_TEXT = [`The ${SITE_NAME} team`, `${SITE.replace(/^https?:\/\//, "")} · ${PHONE}`, LOCATION].join("\n");
+const SIGNATURE_TEXT = [`The ${SITE_NAME} team`, `${SITE.replace(/^https?:\/\//, "")} · Call ${PHONE} · WhatsApp ${WHATSAPP}`, LOCATION].join("\n");
 
 const SIGNATURE_HTML = p(
-  `The ${escapeHtml(SITE_NAME)} team<br><span style="color:${MUTED};font-size:14px;">${link(SITE + "/", SITE.replace(/^https?:\/\//, ""))} · ${escapeHtml(PHONE)}<br>${escapeHtml(LOCATION)}</span>`,
+  `The ${escapeHtml(SITE_NAME)} team<br><span style="color:${MUTED};font-size:14px;">${link(SITE + "/", SITE.replace(/^https?:\/\//, ""))} · Call ${escapeHtml(PHONE)}<br>WhatsApp ${escapeHtml(WHATSAPP)}<br>${escapeHtml(LOCATION)}</span>`,
 );
 
 /* ------------------------------------------------------------------------ */
