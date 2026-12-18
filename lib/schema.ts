@@ -5,7 +5,13 @@ import { SITE, SITE_NAME } from "@/lib/site";
 export const GUIDE_AUTHOR = SITE_NAME;
 export const GUIDE_UPDATED_ISO = "2026-12-15";
 
-export function articleLd(url: string, headline: string, description: string, updatedIso?: string) {
+export function articleLd(
+  url: string,
+  headline: string,
+  description: string,
+  updatedIso?: string,
+  publishedIso?: string,
+) {
   const canonical = `${SITE}${url.endsWith("/") ? url : `${url}/`}`;
   return {
     "@context": "https://schema.org",
@@ -15,8 +21,9 @@ export function articleLd(url: string, headline: string, description: string, up
     mainEntityOfPage: canonical,
     author: { "@id": `${SITE}/#organization`, name: GUIDE_AUTHOR },
     publisher: { "@id": `${SITE}/#organization` },
-    dateModified: updatedIso ?? GUIDE_UPDATED_ISO,
-    datePublished: updatedIso ?? GUIDE_UPDATED_ISO,
+    // Published stays the day the guide first went up; modified moves with edits.
+    dateModified: updatedIso ?? publishedIso ?? GUIDE_UPDATED_ISO,
+    datePublished: publishedIso ?? GUIDE_UPDATED_ISO,
     inLanguage: "en",
   };
 }

@@ -32,6 +32,8 @@ export type DocPage = {
    * the others were revised too. ISO date plus the form shown on the page.
    */
   updated?: { iso: string; label: string };
+  /** ISO date first published, when later than the site launch (GUIDE_UPDATED_ISO). */
+  published?: string;
   title: string;
   description: string;
   trail: Crumb[];

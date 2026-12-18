@@ -8,6 +8,7 @@ import type { DocPage } from "@/lib/types";
 
 export const DOC_PAGES: DocPage[] = [
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/services/notability-assessment",
     title: "Wikipedia notability assessment | Mainspace Advisory",
     description: "Find out whether you qualify for a Wikipedia article before you pay for one. A written verdict, source by source, from people who know how reviewers read.",
@@ -76,6 +77,7 @@ export const DOC_PAGES: DocPage[] = [
     rail: null
   },
   {
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/services/wikipedia-page-creation",
     title: "Wikipedia page creation service | Mainspace Advisory",
     description: "A Wikipedia page creation service that works in the open: neutral, cited drafts submitted through Articles for Creation. No guarantees we can't keep.",
@@ -138,6 +140,7 @@ export const DOC_PAGES: DocPage[] = [
     rail: null
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/services/wikipedia-page-corrections",
     title: "Wikipedia editing service | Mainspace Advisory",
     description: "Wrong or outdated information on your Wikipedia page? Our Wikipedia editing service posts disclosed, sourced edit requests and follows them through.",
@@ -200,6 +203,7 @@ export const DOC_PAGES: DocPage[] = [
     rail: null
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/services/wikipedia-monitoring",
     title: "Wikipedia page monitoring | Mainspace Advisory",
     description: "We watch your Wikipedia article and related pages, and tell you when something changes and what can be done about it.",
@@ -251,6 +255,7 @@ export const DOC_PAGES: DocPage[] = [
     rail: null
   },
   {
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/services/wikipedia-training",
     title: "Wikipedia training for PR teams | Mainspace Advisory",
     description: "A hands-on session for PR and communications staff on how Wikipedia works, why editing your own article backfires, and how to ask for changes properly.",
@@ -301,6 +306,7 @@ export const DOC_PAGES: DocPage[] = [
     rail: null
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/who-we-help/companies",
     title: "Wikipedia pages for companies | Mainspace Advisory",
     description: "Company Wikipedia articles face Wikipedia's strictest notability rules. We tell you where you stand, then draft or correct your article the right way.",
@@ -361,6 +367,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/who-we-help/executives-and-founders",
     title: "Wikipedia page for a person | Mainspace Advisory",
     description: "Whether a Wikipedia page for a person is realistic, for executives and founders, and help correcting an existing biography the right way.",
@@ -416,6 +423,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/who-we-help/academics",
     title: "Wikipedia for academics and researchers | Mainspace Advisory",
     description: "Academics have their own Wikipedia notability guideline. We assess where you stand and draft or correct articles with proper citations.",
@@ -468,6 +476,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/who-we-help/authors-and-artists",
     title: "Wikipedia for authors and artists | Mainspace Advisory",
     description: "Reviews, critical writing and coverage of your work are what count on Wikipedia. We tell you whether you have enough, then help with the article.",
@@ -517,6 +526,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/who-we-help/nonprofits",
     title: "Wikipedia pages for nonprofits | Mainspace Advisory",
     description: "Nonprofits face the same notability test as companies. We help charities and foundations find out where they stand and keep their articles accurate.",
@@ -569,6 +579,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/how-we-work",
     title: "The Wikipedia page creation process | Mainspace Advisory",
     description: "The Wikipedia page creation process from notability check to published article, who decides at each step, and why we disclose our paid role.",
@@ -636,6 +647,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/about",
     title: "About Mainspace Advisory",
     description: "Who we are, why we started a Wikipedia consultancy that discloses its paid editing, and the rules we work by.",
@@ -708,6 +720,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/editing-standards",
     title: "Ethical Wikipedia editing standards | Mainspace Advisory",
     description: "The rules we follow for ethical Wikipedia editing: disclosure, conflict of interest, sourcing, and what we will and won't do for clients.",
@@ -821,6 +834,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/guides/do-i-qualify-for-a-wikipedia-page",
     title: "Do I qualify for a Wikipedia page? | Mainspace Advisory",
     description: "What Wikipedia means by notability, which sources count, which don't, and a quick way to check your own coverage.",
@@ -897,6 +911,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/guides/how-to-correct-a-wikipedia-article",
     title: "How to correct a Wikipedia article the right way",
     description: "How to correct a Wikipedia article without editing it yourself, and how to write a talk-page edit request that editors act on.",
@@ -968,6 +983,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/wikipedia-scams",
     title: "How to spot a Wikipedia page scam | Mainspace Advisory",
     description: "Warning signs of Wikipedia page scams, from guaranteed articles to fake administrators, and what to do if you've been approached.",
@@ -1038,6 +1054,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/guides/how-to-create-a-wikipedia-page-for-your-company",
     title: "How to create a Wikipedia page for your company",
     description: "The real steps to a company Wikipedia page: check notability, gather independent sources, disclose your connection, write neutrally and submit for review.",
@@ -1126,10 +1143,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
-    updated: {
-      iso: "2026-12-16",
-      label: "16 December 2026"
-    },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/wikipedia-page-cost",
     title: "How much does a Wikipedia page cost? | Mainspace Advisory",
     description: "What Wikipedia page creation really costs, from offers of a few hundred dollars to five-figure agency projects, and what the price should include.",
@@ -1210,6 +1224,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-17", label: "17 December 2026" },
     url: "/guides/wikipedia-page-declined-or-deleted",
     title: "Why was my Wikipedia page declined or deleted?",
     description: "The common reasons Wikipedia declines drafts and deletes pages, what each one means, and what you can do about it.",
@@ -1305,6 +1320,7 @@ export const DOC_PAGES: DocPage[] = [
   },
   {
     url: "/guides/how-long-does-wikipedia-approval-take",
+    published: "2026-12-18",
     updated: { iso: "2026-12-18", label: "18 December 2026" },
     title: "How long does it take to get a Wikipedia page approved?",
     description: "How long Wikipedia's review of a new draft takes, why there is a queue, what slows a draft down, and what you can do to avoid delays.",
@@ -1389,14 +1405,14 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/privacy",
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
     title: "Privacy policy | Mainspace Advisory",
     description: "What Mainspace Advisory collects when you write to us, where those messages are kept, and how to ask for one to be deleted.",
     trail: [{ label: "Privacy policy", href: null }],
     eyebrow: "Privacy",
     h1: "Privacy policy",
-    lead: "What this site collects when you write to us, where it is kept, and how to ask us to delete it. Last updated 17 December 2026.",
+    lead: "What this site collects when you write to us, where it is kept, and how to ask us to delete it. Last updated 18 December 2026.",
     sections: [
       {
         h2: "Who runs the site",
