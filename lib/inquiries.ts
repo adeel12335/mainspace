@@ -147,29 +147,41 @@ export async function saveInquiry(body: unknown): Promise<SaveResult> {
   const parsed = readInquiry(body);
   if ("ok" in parsed) return parsed;
 
-  await ensureSchema();
-  await getPool().execute<ResultSetHeader>(
-    `INSERT INTO inquiries (kind, name, email, organisation, topic, subject, message, payload)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [
-      parsed.kind,
-      parsed.name,
-      parsed.email,
-      parsed.organisation,
-      parsed.topic,
-      parsed.subject,
-      parsed.message,
-      parsed.payload ? JSON.stringify(parsed.payload) : null,
-    ],
-  );
+  let stored = false;
+  try {
+    await ensureSchema();
+    await getPool().execute<ResultSetHeader>(
+      `INSERT INTO inquiries (kind, name, email, organisation, topic, subject, message, payload)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        parsed.kind,
+        parsed.name,
+        parsed.email,
+        parsed.organisation,
+        parsed.topic,
+        parsed.subject,
+        parsed.message,
+        parsed.payload ? JSON.stringify(parsed.payload) : null,
+      ],
+    );
+    stored = true;
+  } catch (error) {
+    // Don't lose the lead when the database is down: the inbox copy below
+    // still carries every field.
+    console.error("Enquiry not stored:", error instanceof Error ? error.message : error);
+  }
 
+  let mailed = false;
   try {
     // A copy to the inbox and an acknowledgement to the sender. Each failure
-    // is caught inside; this outer catch is for anything unexpected. The
-    // enquiry is already stored, so a mail failure must not lose it.
-    await sendInquiryMails(parsed);
+    // is caught inside; this outer catch is for anything unexpected.
+    mailed = (await sendInquiryMails(parsed)).notification;
   } catch {
-    /* already saved */
+    /* reported below if nothing else got through */
+  }
+
+  if (!stored && !mailed) {
+    return { ok: false, status: 500, error: "Something went wrong on our side. Please try again." };
   }
   return { ok: true };
 }

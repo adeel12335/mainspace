@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
+import { CAPTCHA_FAILED, getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
@@ -81,9 +81,9 @@ export function HeroForm() {
     const captcha = await getCaptchaToken("homepage");
     if (!captcha) {
       setSending(false);
-      const text = "Please confirm you are not a robot.";
+      const text = CAPTCHA_FAILED;
       setFailed(text);
-      toast({ tone: "err", title: "Check the form", text });
+      toast({ tone: "err", title: "Not sent", text });
       return;
     }
     const saved = await submitInquiry({

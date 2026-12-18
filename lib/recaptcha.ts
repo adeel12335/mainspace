@@ -5,7 +5,8 @@ const ALLOWED_HOSTS = new Set([
   "127.0.0.1",
 ]);
 
-export const CAPTCHA_MESSAGE = "Please confirm you are not a robot.";
+// reCAPTCHA v3 has no box to tick, so the message says what happened instead.
+export const CAPTCHA_MESSAGE = "Our spam check stopped this message. Please try again in a moment.";
 
 type Verify =
   | { ok: true }
@@ -30,6 +31,7 @@ export async function verifyCaptcha(token: unknown): Promise<Verify> {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ secret, response }),
+      signal: AbortSignal.timeout(8000),
     });
     const data = (await result.json()) as {
       success?: boolean;

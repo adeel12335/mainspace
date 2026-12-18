@@ -13,26 +13,50 @@ declare global {
   }
 }
 
+/** Shown when the spam check cannot run in the visitor's browser. */
+export const CAPTCHA_FAILED =
+  "Our spam check didn't load, so this wasn't sent. Please try again in a moment.";
+
+/** How long to wait for Google before giving up, so the button never sticks on "Sending". */
+const WAIT_MS = 12000;
+
 let loading: Promise<void> | null = null;
 
 function loadRecaptcha(): Promise<void> {
-  if (window.grecaptcha?.execute) return Promise.resolve();
+  if (window.grecaptcha?.ready) return Promise.resolve();
   if (loading) return loading;
-  loading = new Promise((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>("script[data-recaptcha='1']");
-    const script = existing ?? document.createElement("script");
-    const done = () => {
-      if (window.grecaptcha?.execute) resolve();
-      else reject(new Error("reCAPTCHA did not load"));
-    };
-    script.addEventListener("load", done, { once: true });
-    script.addEventListener("error", () => reject(new Error("reCAPTCHA did not load")), { once: true });
-    if (!existing) {
-      script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
-      script.async = true;
-      script.dataset.recaptcha = "1";
-      document.head.appendChild(script);
-    }
+  loading = new Promise<void>((resolve, reject) => {
+    // A script tag that already failed can't load again, so start with a fresh one.
+    document.querySelector("script[data-recaptcha='1']")?.remove();
+    const script = document.createElement("script");
+    const timer = window.setTimeout(() => reject(new Error("reCAPTCHA timed out")), WAIT_MS);
+    script.addEventListener(
+      "load",
+      () => {
+        window.clearTimeout(timer);
+        // api.js defines ready() at once; execute() arrives a moment later,
+        // which is why getCaptchaToken waits on ready() before calling it.
+        if (window.grecaptcha?.ready) resolve();
+        else reject(new Error("reCAPTCHA did not load"));
+      },
+      { once: true },
+    );
+    script.addEventListener(
+      "error",
+      () => {
+        window.clearTimeout(timer);
+        reject(new Error("reCAPTCHA did not load"));
+      },
+      { once: true },
+    );
+    script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+    script.async = true;
+    script.dataset.recaptcha = "1";
+    document.head.appendChild(script);
+  }).catch((error) => {
+    // Forget the failure, so the next try (a second click on Send) loads it again.
+    loading = null;
+    throw error;
   });
   return loading;
 }
@@ -53,9 +77,14 @@ export async function getCaptchaToken(action: "homepage" | "contact" | "notabili
     await loadRecaptcha();
     const grecaptcha = window.grecaptcha;
     if (!grecaptcha) return "";
-    return await new Promise((resolve) => {
+    return await new Promise<string>((resolve) => {
+      const timer = window.setTimeout(() => resolve(""), WAIT_MS);
+      const finish = (token: string) => {
+        window.clearTimeout(timer);
+        resolve(token);
+      };
       grecaptcha.ready(() => {
-        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action }).then(resolve).catch(() => resolve(""));
+        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action }).then(finish).catch(() => finish(""));
       });
     });
   } catch {

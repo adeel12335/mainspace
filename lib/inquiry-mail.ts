@@ -329,6 +329,10 @@ export function smtpTransport(): Transporter | null {
     port: Number(process.env.SMTP_PORT || 465),
     secure: (process.env.SMTP_PORT || "465") === "465",
     auth: { user, pass },
+    // Fail in seconds, not minutes: the visitor is waiting on the form.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
   });
 }
 

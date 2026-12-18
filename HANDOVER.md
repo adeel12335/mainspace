@@ -50,7 +50,9 @@ header, photo hero with promise boxes overlapping it, collage, icon service
 cards, dark figures band, timeline, accordion, CTA band), built only from the
 site's own copy. It lives in LAYER 12 at the end of `globals.css`, which
 overrides the layers above and keeps their class names, so every page follows.
-Accent words in headings come from the `accent` / `accentLast` props on
+The earlier layers were pruned on 18 Dec 2026: rules no page uses, and values
+a later layer always overrode, were taken out, checked against every page at
+eight widths with no change in any element's computed style. Accent words in headings come from the `accent` / `accentLast` props on
 `<Kinetic>`. `Inter-*.woff2` are no longer used.
 
 The menu is six top-level items; four open a **mega menu** (icon, label and a
@@ -114,9 +116,12 @@ paid-contribution policy requires a link to the user page of every person who
 edits for the firm, on every site where paid editing is advertised, with each
 user page linking back. Nothing else on the list carries that weight.
 
-Forms currently compose an email and hand it to the visitor's mail app. The
-spec's thank-you page and automatic reply both need a backend, so neither was
-faked.
+The three forms post to `/api/inquiries`, which checks reCAPTCHA v3, saves the
+enquiry to MySQL and sends two emails (a copy to the inbox and an
+acknowledgement to the sender, `lib/inquiry-mail.ts`). If the database is down
+the inbox copy still goes, so a lead is not lost. Google's script loads when a
+visitor first touches a form; if it can't load, or the server fails, the form
+says why and offers the visitor's own mail app with the text filled in.
 
 `legacy/method.html` and `legacy/sample-assessment.html` were superseded by
 `/editing-standards` and are already marked `noindex`.

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 
-import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
+import { CAPTCHA_FAILED, getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
@@ -130,32 +130,31 @@ export function NotabilityForm() {
     const body = lines.join("\n");
     setSending(true);
     const captcha = await getCaptchaToken("notability");
-    if (!captcha) {
-      setSending(false);
-      toast({ tone: "err", title: "Check the form", text: "Please confirm you are not a robot." });
-      return;
-    }
-    const saved = await submitInquiry({
-      kind: "notability",
-      name,
-      email,
-      subject,
-      message: body,
-      website: String(data.get("website") ?? ""),
-      payload: {
-        type: String(data.get("type") ?? ""),
-        existing: String(data.get("existing") ?? ""),
-        existingLink: existingLink || "",
-        coverage: coverage.slice(0, 10),
-        notes,
-        heardFrom: heard,
-      },
-      captcha,
-    });
+    // No token means the spam check couldn't run; offer the email route as for any failure.
+    const saved = !captcha
+      ? { ok: false as const, error: CAPTCHA_FAILED }
+      : await submitInquiry({
+          kind: "notability",
+          name,
+          email,
+          subject,
+          message: body,
+          website: String(data.get("website") ?? ""),
+          payload: {
+            type: String(data.get("type") ?? ""),
+            existing: String(data.get("existing") ?? ""),
+            existingLink: existingLink || "",
+            coverage: coverage.slice(0, 10),
+            notes,
+            heardFrom: heard,
+          },
+          captcha,
+        });
     setSending(false);
 
     if (!saved.ok) {
       setFailed(true);
+      setAlert(saved.error);
       setDraft(body);
       setMailto(
         `mailto:${EMAIL}?subject=${encodeURIComponent(`Notability check: ${subject}`)}` +
@@ -193,8 +192,8 @@ export function NotabilityForm() {
         <div className="form-alert is-on" role="alert">
           {failed ? (
             <span>
-              Something went wrong on our side. Please try again, or email us at{" "}
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+              {alert ?? "Something went wrong on our side. Please try again."} You can also email us
+              at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
             </span>
           ) : (
             alert

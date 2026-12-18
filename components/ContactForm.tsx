@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-import { getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
+import { CAPTCHA_FAILED, getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import { EMAIL } from "@/lib/site";
@@ -69,25 +69,24 @@ export function ContactForm() {
 
     setSending(true);
     const captcha = await getCaptchaToken("contact");
-    if (!captcha) {
-      setSending(false);
-      toast({ tone: "err", title: "Check the form", text: "Please confirm you are not a robot." });
-      return;
-    }
-    const saved = await submitInquiry({
-      kind: "contact",
-      name,
-      email,
-      organisation: org,
-      topic,
-      message: body,
-      website: String(data.get("website") ?? ""),
-      captcha,
-    });
+    // No token means the spam check couldn't run; offer the email route as for any failure.
+    const saved = !captcha
+      ? { ok: false as const, error: CAPTCHA_FAILED }
+      : await submitInquiry({
+          kind: "contact",
+          name,
+          email,
+          organisation: org,
+          topic,
+          message: body,
+          website: String(data.get("website") ?? ""),
+          captcha,
+        });
     setSending(false);
 
     if (!saved.ok) {
       setFailed(true);
+      setAlert(saved.error);
       setDraft(body);
       setMailto(
         `mailto:${EMAIL}?subject=${encodeURIComponent(`Enquiry: ${topic}`)}` +
@@ -125,8 +124,8 @@ export function ContactForm() {
         <div className="form-alert is-on" role="alert">
           {failed ? (
             <span>
-              Something went wrong on our side. Please try again, or email us at{" "}
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+              {alert ?? "Something went wrong on our side. Please try again."} You can also email us
+              at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
             </span>
           ) : (
             alert
