@@ -1,4 +1,4 @@
-import { BOILERPLATE, EMAIL, PHONE, SITE, SITE_NAME } from "@/lib/site";
+import { BOILERPLATE, EMAIL, LOCATION, PHONE, SITE, SITE_NAME } from "@/lib/site";
 
 const HOME = `# ${SITE_NAME}
 
@@ -6,6 +6,7 @@ ${BOILERPLATE}
 
 Contact: ${EMAIL}
 Phone: ${PHONE}
+Based in: ${LOCATION}
 Site: ${SITE}/
 
 We tell you honestly whether you qualify for a Wikipedia article. If you do, we write a neutral, well-sourced draft and take it through Wikipedia's own review process, openly and by Wikipedia's rules. We will not guarantee what volunteer editors decide.
@@ -204,6 +205,7 @@ ${page.summary}
 
 Contact: ${EMAIL}
 Phone: ${PHONE}
+Based in: ${LOCATION}
 
 - [Home](${SITE}/)
 - [Full site map for agents](${SITE}/llms.txt)

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { BOILERPLATE, FOOTER_COLUMNS } from "@/lib/site";
+import { BOILERPLATE, FOOTER_COLUMNS, LOCATION } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -62,7 +62,7 @@ export function SiteFooter() {
         BEFORE LAUNCH: registered company name, number and address, if you want them shown.
       */}
       <div className="wrap footer-legal">
-        <p className="footer-copy">&copy; {new Date().getFullYear()} Mainspace Advisory.</p>
+        <p className="footer-copy">&copy; {new Date().getFullYear()} Mainspace Advisory. {LOCATION}</p>
       </div>
     </footer>
   );

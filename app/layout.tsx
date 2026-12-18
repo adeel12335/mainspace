@@ -34,6 +34,13 @@ const organisationLd = {
   "@id": `${SITE}/#organization`,
   name: SITE_NAME,
   areaServed: "Worldwide",
+  // City-level only: the street address is deliberately not published.
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Humble",
+    addressRegion: "TX",
+    addressCountry: "US",
+  },
   knowsAbout: [
     "Wikipedia notability",
     "Wikipedia paid-contribution disclosure",

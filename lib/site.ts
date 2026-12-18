@@ -12,6 +12,9 @@ export const SITE_NAME = "Mainspace Advisory";
 export const EMAIL = "info@mainspaceadvisory.com";
 /** Shown as written; PHONE_HREF is the same number in the form tel: links need. */
 export const PHONE = "+1 (712) 414-0542";
+/** Shown to the city only, on purpose: the street address stays private and
+ *  is not kept anywhere in this repository. */
+export const LOCATION = "Humble, Texas, USA";
 export const PHONE_HREF = "tel:+17124140542";
 
 /** Live chat (tawk.to). The two ids come from the tawk.to dashboard:

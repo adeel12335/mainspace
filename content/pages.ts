@@ -670,8 +670,9 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
-        h2: "Languages",
+        h2: "Where we work",
         paragraphs: [
+          "We are based in Humble, Texas, in the United States, and work with clients anywhere. Most of our work is done by email and video call.",
           "We take work on any language edition of Wikipedia. English is not a limit. The sources and the draft have to meet that edition's own rules, and the paid role is disclosed on that edition too."
         ]
       }
@@ -1309,7 +1310,7 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Who runs the site",
         paragraphs: [
-          "Mainspace Advisory runs mainspaceadvisory.com. Write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com) or call +1 (712) 414-0542. We do not publish a postal address."
+          "Mainspace Advisory runs mainspaceadvisory.com. Write to [info@mainspaceadvisory.com](mailto:info@mainspaceadvisory.com) or call +1 (712) 414-0542. We are based in Humble, Texas, USA. We do not publish a street address."
         ]
       },
       {
