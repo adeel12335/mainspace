@@ -8,7 +8,7 @@ import type { DocPage } from "@/lib/types";
 
 export const DOC_PAGES: DocPage[] = [
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/services/notability-assessment",
     title: "Wikipedia notability assessment | Mainspace Advisory",
     description: "Find out whether you qualify for a Wikipedia article before you pay for one. A written verdict, source by source, from people who know how reviewers read.",
@@ -36,18 +36,44 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "The test reviewers apply",
+        paragraphs: [
+          "Wikipedia's general notability guideline presumes a subject is suitable for an article when it has received significant coverage in reliable sources that are independent of the subject. Each part of that sentence rules something out. Significant means the source discusses you in some depth, not in passing. Reliable means a publication with editorial oversight. Independent means you didn't write it, pay for it or supply it.",
+          "Some subjects have a guideline of their own as well. [Companies](/who-we-help/companies) and [nonprofits](/who-we-help/nonprofits) face a stricter version of the test, while [academics](/who-we-help/academics) and [authors and artists](/who-we-help/authors-and-artists) can qualify in other ways. We check you against whichever applies."
+        ]
+      },
+      {
         h2: "What we do",
         paragraphs: [
-          "We search news archives, books, journals and trade publications for coverage of you or your organisation, and add anything you send us. Then we sort it the way a Wikipedia reviewer would. Each source gets a short note on whether it counts toward notability and why."
+          "We search news archives, books, journals and trade publications for coverage of you or your organisation, and add anything you send us. Then we sort it the way a Wikipedia reviewer would. Each source gets a short note on whether it counts toward notability and why.",
+          "We also look for any earlier draft or deleted page about you, because reviewers will see that history too, and it changes what a new draft has to do."
+        ]
+      },
+      {
+        h2: "What we need from you",
+        list: [
+          "The name of the person or organisation, spelled the way the sources print it.",
+          "Links to the best coverage you know of. Five strong pieces help more than fifty weak ones.",
+          "Any earlier draft, deleted page or declined submission, with the reviewer's reasons if you have them.",
+          "Anything offline that might count, such as a book chapter or a print feature. Sources don't have to be online or in English."
         ]
       },
       {
         h2: "What you get",
         paragraphs: [
-          "A written report with a plain verdict: yes, no, or not yet. If it's yes, the report lists the sources an article would be built on. If it's no or not yet, it tells you what kind of coverage is missing, which is often the most useful thing in it."
+          "A written report with a plain verdict: yes, no, or not yet. If it's yes, the report lists the sources an article would be built on. If it's no or not yet, it tells you what kind of coverage is missing, which is often the most useful thing in it.",
+          "Every source in the report comes with a one-line reason, so you can see how we reached the verdict and check it for yourself."
         ],
         notes: [
           "BEFORE LAUNCH: the spec also states the report length here, for example \"usually three to five pages\"."
+        ]
+      },
+      {
+        h2: "What the three verdicts mean",
+        list: [
+          "Yes: the sources are there. The report names the ones an article would rest on, and you decide whether to go ahead with a [new article](/services/wikipedia-page-creation).",
+          "Not yet: there is some good coverage, but not enough. The report says what is missing, so you know what a future article would need.",
+          "No: the coverage that would support an article doesn't exist. We say so plainly, and we don't offer to write a draft anyway."
         ]
       },
       {
@@ -59,12 +85,27 @@ export const DOC_PAGES: DocPage[] = [
           "Interviews where you do most of the talking.",
           "Directory listings and databases.",
           "Brief mentions in someone else's story."
-        ],
+        ]
+      },
+      {
         paragraphs: [
           "These can sometimes support a small fact inside an article, but they can't show that you're notable."
         ],
         notes: [
-          "BEFORE LAUNCH: add a \"Timing and price\" section. The spec leaves both to you: turnaround (for example five working days) and free or a price."
+          "BEFORE LAUNCH: add the turnaround (for example five working days). The price is settled: the assessment is free, as on the pricing page."
+        ]
+      },
+      {
+        h2: "Why it's free",
+        paragraphs: [
+          "Most of the money lost on Wikipedia pages is lost on drafts that were never going to be accepted. Checking the sources first protects you from that. It protects us too, because we refund the fee in full on any new article we write that Wikipedia doesn't accept. So the assessment comes first, and it costs you nothing.",
+          "If the answer is yes, we confirm the price of the article in writing before any work starts. Our [pricing page](/pricing) has the starting prices."
+        ]
+      },
+      {
+        h2: "An opinion, not a promise",
+        paragraphs: [
+          "Wikipedia's volunteer reviewers make the final decision, and two reviewers can read the same sources differently. What we give you is a careful reading of your sources by people who know how reviewers read them. If the case is borderline, the report says so."
         ]
       }
     ],
@@ -74,7 +115,23 @@ export const DOC_PAGES: DocPage[] = [
       href: "/notability-check",
       label: "Check if I qualify"
     },
-    rail: null
+    rail: {
+      heading: "Read next",
+      items: [
+        {
+          label: "Do I qualify for a Wikipedia article?",
+          href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        },
+        {
+          label: "Why was my Wikipedia page declined or deleted?",
+          href: "/guides/wikipedia-page-declined-or-deleted"
+        },
+        {
+          label: "Our Wikipedia page creation process",
+          href: "/how-we-work"
+        }
+      ]
+    }
   },
   {
     updated: { iso: "2026-12-18", label: "18 December 2026" },
@@ -105,16 +162,49 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "What's included",
+        list: [
+          "Research beyond the sources you send us, so the draft rests on the strongest coverage there is.",
+          "A neutral, cited draft, written to Wikipedia's Manual of Style.",
+          "One round of changes with you, to correct facts before anything is submitted.",
+          "Submission through Articles for Creation, with our paid role disclosed.",
+          "Up to three resubmissions after a decline, at no extra charge.",
+          "One month of watching once the article is live."
+        ]
+      },
+      {
+        paragraphs: [
+          "New articles start at $2,000. A subject with a long list of sources to read can take it to $5,000. We confirm the figure in writing after the free [notability assessment](/services/notability-assessment), and if Wikipedia doesn't accept the article, we refund the fee in full. The conditions are in our [terms](/terms)."
+        ],
+        notes: [
+          "Price taken from the pricing page on 18 December 2026. Change both together."
+        ]
+      },
+      {
         h2: "How we write",
         paragraphs: [
           "Every statement has a citation to a reliable source. The tone is neutral and follows Wikipedia's Manual of Style. There are no adjectives of praise, and nothing the sources don't say. If you'd like a claim included, we need a source for it. If there's well-sourced criticism, a fair article mentions it, and reviewers will check.",
-          "You review the draft for factual errors before we submit. We'll fix anything that's wrong. We won't add promotional wording, even on request, because reviewers decline drafts that contain it."
+          "You review the draft for factual errors before we submit. We'll fix anything that's wrong. We won't add promotional wording, even on request, because reviewers decline drafts that contain it.",
+          "Drafts are researched and written by people, not by AI chatbots. Wikipedia can speedily delete pages that were plainly generated by one, and reviewers notice the signs."
+        ]
+      },
+      {
+        h2: "What goes in the article",
+        paragraphs: [
+          "A short lead that sums up the subject, then sections that follow the sources. For a person that usually means early life, career and recognition. For a company it means history, operations and ownership. An infobox carries the key facts.",
+          "What the sources don't cover doesn't go in, however important it is to you. That often makes the article shorter than clients expect. A short, well-sourced article is the kind that lasts."
+        ]
+      },
+      {
+        h2: "Photographs",
+        paragraphs: [
+          "Wikipedia only uses images that anyone is free to reuse, and a press photo usually isn't. If you'd like a photo in the article, the person who holds its copyright has to release it under a free licence, normally by uploading it to Wikimedia Commons or by sending written permission to Wikimedia's volunteer team. We explain the steps and check the licence before anything is uploaded."
         ]
       },
       {
         h2: "How it gets published",
         paragraphs: [
-          "We submit the draft through Articles for Creation, with a disclosure that we were paid and by whom. A volunteer reviewer then accepts it, declines it with reasons, or asks for changes. That can take days, but it's often weeks and sometimes months, depending on the backlog.",
+          "We submit the draft through Articles for Creation, with a disclosure that we were paid and by whom. A volunteer reviewer then accepts it, declines it with reasons, or asks for changes. That can take days, but it's often weeks and sometimes months, depending on the backlog. Our guide on [how long approval takes](/guides/how-long-does-wikipedia-approval-take) explains the queue.",
           "If the draft is declined, we read the reason, fix what can be fixed and resubmit, up to three times at no extra charge. If it still isn't accepted, we refund your fee in full."
         ],
         notes: [
@@ -124,10 +214,14 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "After it's live",
         paragraphs: [
-          "Once an article is published, anyone can edit it, and nobody owns it, including you and us. Monitoring is available if you'd like us to keep watch."
-        ],
-        notes: [
-          "BEFORE LAUNCH: add a \"Price\" section."
+          "Once an article is published, anyone can edit it, and nobody owns it, including you and us.",
+          "New articles are checked again by Wikipedia's new page reviewers. Until one of them marks the article as reviewed, or 90 days have passed, Wikipedia asks search engines not to index it, so it can take a while to appear in search results. Editors can also add maintenance tags or, now and then, nominate a new article for deletion. During the month we watch it, we tell you about anything like that and what we'd suggest. After that, [monitoring](/services/wikipedia-monitoring) is available if you'd like us to keep watch."
+        ]
+      },
+      {
+        h2: "Other languages",
+        paragraphs: [
+          "We write for any language edition of Wikipedia. Each edition has its own rules and its own editors, so an article accepted in one language isn't automatically accepted in another, and a translation still needs sources that meet that edition's standards."
         ]
       }
     ],
@@ -137,10 +231,26 @@ export const DOC_PAGES: DocPage[] = [
       href: "/notability-check",
       label: "Check if I qualify"
     },
-    rail: null
+    rail: {
+      heading: "Read next",
+      items: [
+        {
+          label: "How long does Wikipedia approval take?",
+          href: "/guides/how-long-does-wikipedia-approval-take"
+        },
+        {
+          label: "How much does a Wikipedia page cost?",
+          href: "/guides/wikipedia-page-cost"
+        },
+        {
+          label: "Our editing standards",
+          href: "/editing-standards"
+        }
+      ]
+    }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/services/wikipedia-page-corrections",
     title: "Wikipedia editing service | Mainspace Advisory",
     description: "Wrong or outdated information on your Wikipedia page? Our Wikipedia editing service posts disclosed, sourced edit requests and follows them through.",
@@ -169,6 +279,17 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "How a correction goes",
+        steps: [
+          "You send us the article and tell us what's wrong. We read it with its edit history and talk page, so we know what has already been discussed.",
+          "We tell you which changes have a good chance and which don't, before you pay.",
+          "For each change, we write the current text, the proposed text and the sources that support it.",
+          "You check the wording. Then we post the requests on the talk page, with our paid role disclosed and you named as the client.",
+          "An independent editor reviews each request. We answer their questions and adjust the wording if they ask.",
+          "If a request sits unanswered, we follow up through the routes Wikipedia provides. We never make the change ourselves."
+        ]
+      },
+      {
         h2: "What this works for",
         list: [
           "Wrong facts.",
@@ -185,12 +306,31 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "Biographies of living people",
+        paragraphs: [
+          "Wikipedia is stricter about living people than about anything else. Its policy says contentious material about a living person that is unsourced or poorly sourced should be removed immediately, without waiting for discussion, and it has a noticeboard where experienced editors look at those problems. If your biography contains a claim like that, we raise it there as well as on the talk page.",
+          "Personal details get the same care. When the subject of an article objects to a full date of birth that hasn't been widely published, Wikipedia's policy is to give only the year."
+        ]
+      },
+      {
+        h2: "Wikidata and search panels",
+        paragraphs: [
+          "Some facts that search engines show beside their results come from Wikidata, Wikipedia's sister database, rather than from the article. If a search panel shows an old job title or the wrong founding year, the fix may be in Wikidata. We check the Wikidata item along with the article and ask for corrections there in the same open way."
+        ]
+      },
+      {
         h2: "Timing",
         paragraphs: [
-          "Editors respond on their own schedule, from a day to several weeks."
+          "Editors respond on their own schedule, from a day to several weeks. Short requests with one clear change and a good source tend to be answered first. Long rewrites can wait much longer, which is why we split a big job into small requests."
+        ]
+      },
+      {
+        h2: "Price",
+        paragraphs: [
+          "Corrections start at $1,600. The price depends on how many changes are needed and how much research they take, and we confirm it in writing before we start. See our [pricing page](/pricing)."
         ],
         notes: [
-          "BEFORE LAUNCH: add the price, per request or per project."
+          "Price taken from the pricing page on 18 December 2026. Change both together."
         ]
       }
     ],
@@ -200,10 +340,26 @@ export const DOC_PAGES: DocPage[] = [
       href: "/contact",
       label: "Get in touch"
     },
-    rail: null
+    rail: {
+      heading: "Read next",
+      items: [
+        {
+          label: "How to correct a Wikipedia article",
+          href: "/guides/how-to-correct-a-wikipedia-article"
+        },
+        {
+          label: "Wikipedia page monitoring",
+          href: "/services/wikipedia-monitoring"
+        },
+        {
+          label: "Our editing standards",
+          href: "/editing-standards"
+        }
+      ]
+    }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/services/wikipedia-monitoring",
     title: "Wikipedia page monitoring | Mainspace Advisory",
     description: "We watch your Wikipedia article and related pages, and tell you when something changes and what can be done about it.",
@@ -237,12 +393,42 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "What we watch",
+        list: [
+          "The article itself, and its talk page, where changes are often proposed first.",
+          "The Wikidata item, which supplies some of the facts shown beside search results.",
+          "Articles about you in other languages, if there are any.",
+          "Related articles, such as your company's article if we watch yours, or the other way round.",
+          "Deletion discussions and maintenance tags, such as a notice questioning the article's sources or neutrality."
+        ]
+      },
+      {
+        h2: "What counts as significant",
+        paragraphs: [
+          "Most edits are routine: a fixed typo, a new category, a formatting change. Those go in the monthly summary. We send a note the same week when sourced material is removed, when a new claim appears without a source, when the article is tagged or nominated for deletion, or when editors start reverting each other.",
+          "Obvious vandalism is often undone within minutes by other editors and by automated tools. We mention it, but it rarely needs anything from you."
+        ]
+      },
+      {
         h2: "What we don't do",
         paragraphs: [
-          "We don't revert edits ourselves. If a change needs fixing, we ask other editors on the talk page, the same way as any correction request."
+          "We don't revert edits ourselves. If a change needs fixing, we ask other editors on the talk page, the same way as any [correction request](/services/wikipedia-page-corrections).",
+          "We don't try to keep accurate, well-sourced criticism out of the article. Monitoring is about catching what's wrong, not about controlling what the article says."
+        ]
+      },
+      {
+        h2: "Who it suits",
+        paragraphs: [
+          "Companies whose article is edited often, people who are in the news, and organisations going through a change of leadership, a merger or a dispute. If your article is rarely touched, the month of watching that comes with a [new article](/services/wikipedia-page-creation) may be all you need."
+        ]
+      },
+      {
+        h2: "Price",
+        paragraphs: [
+          "The fee depends on how many pages we watch. We confirm it in writing before we start."
         ],
         notes: [
-          "BEFORE LAUNCH: add the monthly fee."
+          "BEFORE LAUNCH: add the monthly fee here and on the pricing page."
         ]
       }
     ],
@@ -252,7 +438,23 @@ export const DOC_PAGES: DocPage[] = [
       href: "/contact",
       label: "Get in touch"
     },
-    rail: null
+    rail: {
+      heading: "Read next",
+      items: [
+        {
+          label: "Fix or update your Wikipedia page",
+          href: "/services/wikipedia-page-corrections"
+        },
+        {
+          label: "How to correct a Wikipedia article",
+          href: "/guides/how-to-correct-a-wikipedia-article"
+        },
+        {
+          label: "How to spot a Wikipedia scam",
+          href: "/guides/wikipedia-scams"
+        }
+      ]
+    }
   },
   {
     updated: { iso: "2026-12-18", label: "18 December 2026" },
@@ -278,6 +480,12 @@ export const DOC_PAGES: DocPage[] = [
     },
     sections: [
       {
+        h2: "Who it's for",
+        paragraphs: [
+          "Communications, PR and marketing teams, in-house lawyers who handle reputation questions, and assistants who get asked to \"fix the Wikipedia page\". It works best with the people who would otherwise be tempted to make the edit."
+        ]
+      },
+      {
         h2: "What the session covers",
         list: [
           "How Wikipedia decides what goes in an article, and who decides.",
@@ -288,12 +496,37 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "Why it matters",
+        paragraphs: [
+          "Wikipedia keeps a public record of every edit and the account or IP address that made it. In 2007 a tool called WikiScanner matched anonymous edits to the organisations they came from, and companies and government agencies were found editing articles about themselves. Stories like that still turn up. A team that knows the rules asks for changes openly and stays out of them."
+        ]
+      },
+      {
         h2: "What your team gets",
         paragraphs: [
-          "A 90-minute session, online or in person, and a one-page internal Wikipedia policy that your team can adapt."
+          "A 90-minute session, online or in person, and a one-page internal Wikipedia policy that your team can adapt. We use your own article, or the one you'd like to have, as the worked example, so the session deals with your situation rather than a made-up one."
         ],
         notes: [
           "Decided 18 December 2026: sessions are 90 minutes; the price is on the pricing page."
+        ]
+      },
+      {
+        h2: "What the internal policy says",
+        list: [
+          "Staff don't edit articles about the organisation, its products or its people.",
+          "Anyone who asks for a change does it openly, on the talk page, and says who they work for.",
+          "Requests are made only for changes that a reliable, independent source supports.",
+          "Nobody is paid or asked to edit on the organisation's behalf without disclosure.",
+          "Questions go to one named person before anyone touches Wikipedia."
+        ]
+      },
+      {
+        h2: "Price",
+        paragraphs: [
+          "Training starts at $2,000 for a session. We confirm the figure in writing once we know the team size and the format. See our [pricing page](/pricing)."
+        ],
+        notes: [
+          "Price taken from the pricing page on 18 December 2026. Change both together."
         ]
       }
     ],
@@ -303,10 +536,26 @@ export const DOC_PAGES: DocPage[] = [
       href: "/contact",
       label: "Get in touch"
     },
-    rail: null
+    rail: {
+      heading: "Read next",
+      items: [
+        {
+          label: "How to correct a Wikipedia article",
+          href: "/guides/how-to-correct-a-wikipedia-article"
+        },
+        {
+          label: "Wikipedia pages for companies",
+          href: "/who-we-help/companies"
+        },
+        {
+          label: "Our editing standards",
+          href: "/editing-standards"
+        }
+      ]
+    }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/who-we-help/companies",
     title: "Wikipedia pages for companies | Mainspace Advisory",
     description: "Company Wikipedia articles face Wikipedia's strictest notability rules. We tell you where you stand, then draft or correct your article the right way.",
@@ -330,19 +579,55 @@ export const DOC_PAGES: DocPage[] = [
     sections: [
       {
         paragraphs: [
-          "That doesn't mean your company can't have an article. It means the case has to rest on in-depth coverage by journalists, analysts or authors who chose to write about you. Our notability assessment tells you whether that coverage exists."
+          "That doesn't mean your company can't have an article. It means the case has to rest on in-depth coverage by journalists, analysts or authors who chose to write about you. Our [notability assessment](/services/notability-assessment) tells you whether that coverage exists."
+        ]
+      },
+      {
+        h2: "What Wikipedia looks for",
+        paragraphs: [
+          "The guideline for organisations asks for significant coverage, in more than one reliable source, that is independent of the company. It also has an audience requirement: at least one source has to be regional, statewide, national or international. Attention solely from local media doesn't show notability."
+        ]
+      },
+      {
+        h2: "Coverage that usually doesn't count",
+        list: [
+          "Announcements of funding rounds, acquisitions and other capital transactions.",
+          "News of hiring, promotions and departures.",
+          "Places on \"best of\", \"top 100\" or \"fastest growing\" lists.",
+          "Reports of quarterly or annual results.",
+          "Product launches, partnership announcements and press releases, and stories built from them.",
+          "Interviews in which the company's own people do the talking."
+        ]
+      },
+      {
+        h2: "Listed companies, startups and subsidiaries",
+        paragraphs: [
+          "A stock market listing doesn't make a company notable automatically, though listed companies usually have the coverage they need. Startups are often the hardest case: plenty of news about funding, very little in-depth writing about the business itself.",
+          "A subsidiary, brand or product needs significant coverage of its own to have a separate article. Often the better home is a section of the parent company's article, and reviewers may suggest merging a thin article into it."
         ]
       },
       {
         h2: "If you already have an article",
         paragraphs: [
-          "The usual problems are outdated figures, old leadership, and sections that give an old controversy more space than the sources do now. We fix those through disclosed requests on the talk page."
+          "The usual problems are outdated figures, old leadership, and sections that give an old controversy more space than the sources do now. We fix those through disclosed requests on the talk page, and we check the Wikidata item too, because it supplies some of the facts shown beside search results. See [corrections and updates](/services/wikipedia-page-corrections)."
+        ]
+      },
+      {
+        h2: "The company and its founder are separate questions",
+        paragraphs: [
+          "Coverage of a company doesn't make its founder notable, and the other way round. Wikipedia judges each on coverage of that subject. Our page on [executives and founders](/who-we-help/executives-and-founders) explains how that works for people."
         ]
       },
       {
         h2: "For communications teams",
         paragraphs: [
-          "We also offer training and a written internal Wikipedia policy, so staff know not to edit the article themselves."
+          "We also offer [training](/services/wikipedia-training) and a written internal Wikipedia policy, so staff know not to edit the article themselves."
+        ]
+      },
+      {
+        h2: "Doing it yourself",
+        paragraphs: [
+          "If you'd rather write the draft in-house, our guide to [creating a Wikipedia page for your company](/guides/how-to-create-a-wikipedia-page-for-your-company) sets out the steps, and the [notability assessment](/services/notability-assessment) is still free."
         ]
       }
     ],
@@ -360,16 +645,26 @@ export const DOC_PAGES: DocPage[] = [
           href: "/services/notability-assessment"
         },
         {
+          label: "How to create a Wikipedia page for your company",
+          href: "/guides/how-to-create-a-wikipedia-page-for-your-company"
+        },
+        {
           label: "Do I qualify for a Wikipedia article?",
           href: "/guides/do-i-qualify-for-a-wikipedia-page"
         },
-        { label: "How we work", href: "/how-we-work" },
-        { label: "Start a notability check", href: "/notability-check" }
+        {
+          label: "How we work",
+          href: "/how-we-work"
+        },
+        {
+          label: "Start a notability check",
+          href: "/notability-check"
+        }
       ]
     }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/who-we-help/executives-and-founders",
     title: "Wikipedia page for a person | Mainspace Advisory",
     description: "Whether a Wikipedia page for a person is realistic, for executives and founders, and help correcting an existing biography the right way.",
@@ -392,15 +687,40 @@ export const DOC_PAGES: DocPage[] = [
     },
     sections: [
       {
+        h2: "What counts as coverage of you",
+        paragraphs: [
+          "The sources have to be about you, not about your company with a quote from you. A long profile in a national newspaper counts. So does a book or a serious trade feature that discusses your career in depth. A line in a funding announcement, a speaker bio or an award listing doesn't.",
+          "Wikipedia's guideline on people says plainly that relationships do not confer notability. Running a notable company, or working alongside notable people, isn't enough on its own."
+        ]
+      },
+      {
         h2: "Biographies are held to stricter rules",
         paragraphs: [
-          "Biographies of living people are held to stricter rules than other articles. Every claim needs a reliable source, and editors remove unsourced personal details quickly. A good biography is factual and fairly dry. That's what makes it last."
+          "Biographies of living people are held to stricter rules than other articles. Every claim needs a reliable source, and Wikipedia's policy says contentious material that is unsourced or poorly sourced should be removed immediately, without waiting for discussion. A good biography is factual and fairly dry. That's what makes it last."
+        ]
+      },
+      {
+        h2: "Privacy",
+        paragraphs: [
+          "A Wikipedia biography covers what reliable sources have published, not everything that's true about you. Wikipedia treats personal details with care: when the subject objects to a full date of birth that hasn't been widely published, editors give only the year, and family members who aren't public figures are handled cautiously. Before anything is drafted, we go through what the sources say about your private life and what an article would and wouldn't include."
         ]
       },
       {
         h2: "The company and the founder are judged separately",
         paragraphs: [
-          "Sometimes the honest answer is that the company qualifies for an article and the founder doesn't yet, or the other way round. We'll tell you which."
+          "Sometimes the honest answer is that the company qualifies for an article and the founder doesn't yet, or the other way round. We'll tell you which. Our page on [Wikipedia pages for companies](/who-we-help/companies) covers the company side."
+        ]
+      },
+      {
+        h2: "If you already have a biography",
+        paragraphs: [
+          "The usual problems are an old job title, a missing part of a career, or a section that gives an old dispute more space than the sources do now. We fix those through disclosed requests on the talk page; see [corrections and updates](/services/wikipedia-page-corrections). We won't ask editors to remove accurate, well-sourced criticism, and we'll tell you before you pay if that's what a request would need."
+        ]
+      },
+      {
+        h2: "If the coverage isn't there yet",
+        paragraphs: [
+          "An article isn't the place to start. Coverage comes from work that journalists and authors decide is worth writing about. Paid placements and stories built from press releases won't help. The assessment tells you what kind of coverage is missing, so you know what would change the answer."
         ]
       }
     ],
@@ -420,12 +740,16 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Do I qualify for a Wikipedia article?",
           href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        },
+        {
+          label: "Why was my Wikipedia page declined or deleted?",
+          href: "/guides/wikipedia-page-declined-or-deleted"
         }
       ]
     }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/who-we-help/academics",
     title: "Wikipedia for academics and researchers | Mainspace Advisory",
     description: "Academics have their own Wikipedia notability guideline. We assess where you stand and draft or correct articles with proper citations.",
@@ -448,12 +772,46 @@ export const DOC_PAGES: DocPage[] = [
     },
     sections: [
       {
+        h2: "The eight criteria",
+        paragraphs: [
+          "The guideline says an academic is notable if any one of these is true, as shown by reliable sources:"
+        ],
+        list: [
+          "Their research has had a significant impact in their scholarly discipline.",
+          "They have received a highly prestigious academic award or honour at a national or international level.",
+          "They have been elected to a highly selective and prestigious scholarly society or association.",
+          "Their academic work has had a significant impact on higher education, affecting a substantial number of institutions.",
+          "They have held a distinguished professorship, or an equivalent or more prestigious appointment.",
+          "They have held the highest-level elected or appointed administrative post at a major academic institution or society.",
+          "They have had a substantial impact outside academia in their academic capacity.",
+          "They have been the head or chief editor of a major, well-established academic journal in their subject."
+        ]
+      },
+      {
+        h2: "Citations and impact",
+        paragraphs: [
+          "Most academics who qualify do so under the first criterion, impact on their field. Editors usually judge it from citations, reviews of books and how other scholars describe the work. The guideline says citation measures such as the h-index are of limited use and should be approached with caution, and it sets no threshold. What's normal differs a great deal between fields, so a mathematician and a molecular biologist with the same numbers can be in very different positions."
+        ]
+      },
+      {
         h2: "What we do",
         paragraphs: [
           "We read your record against that guideline and tell you where you stand. If you qualify, we write a draft that describes your work accurately and cites published sources, not your CV or university profile alone. If you already have an article, we can request corrections to titles, affiliations and descriptions of your research."
         ],
         notes: [
-          "Checked against WP:NPROF, 16 Dec 2026. The guideline says verbatim: \"Academics meeting any one of the following conditions, as substantiated through reliable sources, are notable.\" It lists eight, and is explicitly an alternative to the general notability guideline, which is what lets a researcher qualify without press coverage. The five named in the lead are criteria 1, 2, 3, 5 and 8. Once one is met, Wikipedia does accept institutional sources for routine detail, which is why the sentence below says CV and university profile are not enough on their own rather than that they are unusable."
+          "Checked against WP:NPROF, 16 Dec 2026 and again 18 Dec 2026. The guideline says verbatim: \"Academics meeting any one of the following conditions, as substantiated through reliable sources, are notable.\" It lists eight, and is explicitly an alternative to the general notability guideline, which is what lets a researcher qualify without press coverage. Once one is met, Wikipedia does accept institutional sources for routine detail, which is why the sentence above says CV and university profile are not enough on their own rather than that they are unusable."
+        ]
+      },
+      {
+        h2: "Early-career researchers",
+        paragraphs: [
+          "Assistant professors and postdoctoral researchers rarely meet the guideline yet, however promising their work. Impact usually takes years to show up in citations and honours. If it's too early, we'll tell you."
+        ]
+      },
+      {
+        h2: "Our background",
+        paragraphs: [
+          "Our founder edited biographies of academics as an unpaid volunteer before starting the firm, and some of that work is on our [portfolio page](/portfolio). Academic biographies stand or fall on their sources, which is how we approach every article."
         ]
       }
     ],
@@ -473,12 +831,16 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Do I qualify for a Wikipedia article?",
           href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        },
+        {
+          label: "Articles we have worked on",
+          href: "/portfolio"
         }
       ]
     }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/who-we-help/authors-and-artists",
     title: "Wikipedia for authors and artists | Mainspace Advisory",
     description: "Reviews, critical writing and coverage of your work are what count on Wikipedia. We tell you whether you have enough, then help with the article.",
@@ -501,9 +863,45 @@ export const DOC_PAGES: DocPage[] = [
     },
     sections: [
       {
+        h2: "What the guideline looks for",
+        paragraphs: [
+          "Wikipedia's guideline for writers, artists and other creative professionals says a person is likely to be notable if any of these is true:"
+        ],
+        list: [
+          "They are regarded as an important figure, or are widely cited by peers or successors.",
+          "They are known for originating a significant new concept, theory or technique.",
+          "They created, or played a major role in creating, a significant or well-known work that has been the main subject of multiple independent articles or reviews, or of a notable book, film or television series.",
+          "Their work has become a significant monument, been a substantial part of a significant exhibition, won significant critical attention, or is held in the permanent collections of several notable galleries or museums."
+        ]
+      },
+      {
+        h2: "Reviews carry the most weight",
+        paragraphs: [
+          "A review in an established publication is independent, in depth and about your work, which is exactly what reviewers look for. Book blogs, reader reviews on retail sites and self-published press kits carry little weight, and neither do sales figures or follower counts on their own. Reviews you pay for don't count, because they aren't independent."
+        ]
+      },
+      {
+        h2: "Musicians and performers",
+        paragraphs: [
+          "Musicians have a guideline of their own, which looks at things like a place on a national music chart, a major music award and coverage in reliable sources. Actors and other performers are usually judged on significant roles in notable productions. In every case, editors check the coverage."
+        ]
+      },
+      {
         h2: "What the assessment tells you",
         paragraphs: [
-          "Drafts in the arts tend to do better at review than drafts about businesses, provided the sources are there. Our assessment tells you which of your reviews and coverage will carry weight, and whether a separate article for a book, album or exhibition might qualify on its own."
+          "Drafts in the arts tend to do better at review than drafts about businesses, provided the sources are there. Our [assessment](/services/notability-assessment) tells you which of your reviews and coverage will carry weight, and whether a separate article for a book, album or exhibition might qualify on its own."
+        ]
+      },
+      {
+        h2: "An article about the work, or about you",
+        paragraphs: [
+          "Sometimes a book, album or film qualifies for an article before its creator does. Wikipedia's guideline for books, for example, looks for two or more independent published works mainly about the book, and full-length reviews count. We'll tell you which article is realistic first."
+        ]
+      },
+      {
+        h2: "Our background",
+        paragraphs: [
+          "Our founder's volunteer editing included biographies of performers, and some of that work is on our [portfolio page](/portfolio)."
         ]
       }
     ],
@@ -523,12 +921,16 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Do I qualify for a Wikipedia article?",
           href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        },
+        {
+          label: "Articles we have worked on",
+          href: "/portfolio"
         }
       ]
     }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/who-we-help/nonprofits",
     title: "Wikipedia pages for nonprofits | Mainspace Advisory",
     description: "Nonprofits face the same notability test as companies. We help charities and foundations find out where they stand and keep their articles accurate.",
@@ -551,12 +953,41 @@ export const DOC_PAGES: DocPage[] = [
     },
     sections: [
       {
+        h2: "The test for nonprofits",
+        paragraphs: [
+          "The guideline for organisations has a section on non-commercial organisations. It says they are usually notable if both of these are true: the scope of their activities is national or international, and they have received significant coverage in multiple reliable sources that are independent of the organisation.",
+          "Local organisations can still qualify, but they have to meet the full test for organisations, including the need for at least one source beyond local media."
+        ]
+      },
+      {
+        h2: "What usually doesn't count",
+        list: [
+          "Annual reports, impact reports and the organisation's own website.",
+          "Grant announcements, whether from the funder or the recipient.",
+          "Listings in charity directories and on rating sites.",
+          "Event coverage that mentions the organisation in passing.",
+          "Articles written by partners, members or staff."
+        ]
+      },
+      {
         h2: "Existing charity articles",
         paragraphs: [
-          "Many established charities already have an article that's out of date: old leadership and old figures. Those are usually easy to correct through talk-page requests. For newer organisations, our assessment tells you honestly whether an article is realistic yet."
+          "Many established charities already have an article that's out of date: old leadership and old figures. Those are usually easy to correct through talk-page requests; see [corrections and updates](/services/wikipedia-page-corrections). For newer organisations, our assessment tells you honestly whether an article is realistic yet."
         ],
         notes: [
           "BEFORE LAUNCH: add a line about nonprofit pricing if you plan to offer it."
+        ]
+      },
+      {
+        h2: "Foundations named after people",
+        paragraphs: [
+          "A foundation doesn't qualify through the notable person behind it. It needs coverage of its own work. Sometimes the honest answer is that the foundation is better described in a section of its founder's article, and we'll say so if that's the case."
+        ]
+      },
+      {
+        h2: "How to start",
+        paragraphs: [
+          "Send us the best independent coverage of your organisation. The [notability assessment](/services/notability-assessment) is free, and it tells you whether a [new article](/services/wikipedia-page-creation) is realistic now or what would have to change first."
         ]
       }
     ],
@@ -576,6 +1007,10 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Do I qualify for a Wikipedia article?",
           href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        },
+        {
+          label: "Wikipedia pages for companies",
+          href: "/who-we-help/companies"
         }
       ]
     }
@@ -651,7 +1086,7 @@ export const DOC_PAGES: DocPage[] = [
   {
     updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/about",
-    title: "About Mainspace Advisory",
+    title: "About us: a Wikipedia consultancy | Mainspace Advisory",
     description: "Who we are, why we started a Wikipedia consultancy that discloses its paid editing, and the rules we work by.",
     trail: [
       {
@@ -836,7 +1271,7 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/do-i-qualify-for-a-wikipedia-page",
     title: "Do I qualify for a Wikipedia page? | Mainspace Advisory",
     description: "What Wikipedia means by notability, which sources count, which don't, and a quick way to check your own coverage.",
@@ -862,6 +1297,12 @@ export const DOC_PAGES: DocPage[] = [
         byline: true
       },
       {
+        h2: "The rule in one sentence",
+        paragraphs: [
+          "Wikipedia's general notability guideline presumes a subject is suitable for an article when it has received significant coverage in reliable sources that are independent of the subject. The next three sections take those words one at a time."
+        ]
+      },
+      {
         h2: "What \"significant coverage\" means",
         paragraphs: [
           "The source has to be about you, not just mention you. A newspaper profile counts. A paragraph in a story about your industry might. A line in a list of \"top 50 founders\" almost never does. As a rough guide, if you can't write two or three solid paragraphs about yourself using only one source, it's probably not significant coverage."
@@ -880,6 +1321,40 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "Sources that usually count",
+        list: [
+          "A profile or feature in an established newspaper or magazine.",
+          "A book from a real publisher that discusses you at length.",
+          "Peer-reviewed research about your work.",
+          "In-depth reviews of your books, films, albums or exhibitions.",
+          "Serious trade publications with their own reporters."
+        ]
+      },
+      {
+        h2: "Sources that usually don't",
+        list: [
+          "Press releases, and stories built from them.",
+          "Your own website, blog and social media.",
+          "Paid or sponsored content.",
+          "Interviews where you do most of the talking.",
+          "Directory and database listings.",
+          "Award announcements from the body that gave the award.",
+          "Passing mentions in someone else's story."
+        ]
+      },
+      {
+        h2: "Online, offline and other languages",
+        paragraphs: [
+          "Sources don't have to be online or written in English. A feature in a print magazine, or a newspaper in another language, counts the same way, as long as it can be identified and checked. Paywalled articles count too."
+        ]
+      },
+      {
+        h2: "Notability doesn't expire",
+        paragraphs: [
+          "Once a subject has had significant coverage, Wikipedia doesn't require the coverage to continue. A company written about in depth ten years ago can still qualify today. The reverse also holds: a burst of attention around a single event doesn't always make a person notable beyond that event."
+        ]
+      },
+      {
         h2: "A quick self-check",
         paragraphs: [
           "Write down the five best articles about you. Then cross out any that you or your team arranged, paid for or wrote, any that only mention you in passing, and any on a site you wouldn't trust for news. If at least two or three good sources are left, from different publications, it's worth getting a proper assessment. If none are left, an article isn't realistic yet, and the money is better spent elsewhere for now."
@@ -888,7 +1363,13 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Different subjects, different rules",
         paragraphs: [
-          "Companies and organisations face a stricter test than most subjects. Academics, authors, artists, musicians and athletes have their own extra guidelines, which can help some people qualify. Biographies of living people have stricter sourcing rules once written."
+          "[Companies](/who-we-help/companies) and [nonprofits](/who-we-help/nonprofits) face a stricter test than most subjects. [Academics](/who-we-help/academics), [authors, artists and musicians](/who-we-help/authors-and-artists) and athletes have their own extra guidelines, which can help some people qualify. [Biographies of living people](/who-we-help/executives-and-founders) have stricter sourcing rules once written."
+        ]
+      },
+      {
+        h2: "If you're not there yet",
+        paragraphs: [
+          "Wait. A draft written before the sources exist will be declined, and the decline stays in the draft's history for the next reviewer to see. Coverage comes from work that journalists, critics and scholars decide is worth writing about. When it arrives, the case for an article gets much easier. Our guide on [why pages are declined or deleted](/guides/wikipedia-page-declined-or-deleted) explains what happens to drafts that go in too early."
         ]
       }
     ],
@@ -908,12 +1389,16 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Why was my page declined or deleted?",
           href: "/guides/wikipedia-page-declined-or-deleted"
+        },
+        {
+          label: "How long does Wikipedia approval take?",
+          href: "/guides/how-long-does-wikipedia-approval-take"
         }
       ]
     }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/how-to-correct-a-wikipedia-article",
     title: "How to correct a Wikipedia article the right way",
     description: "How to correct a Wikipedia article without editing it yourself, and how to write a talk-page edit request that editors act on.",
@@ -939,6 +1424,12 @@ export const DOC_PAGES: DocPage[] = [
         byline: true
       },
       {
+        h2: "Before you write anything",
+        paragraphs: [
+          "Read the article's talk page and its history first. The \"View history\" tab lists every change and who made it. If someone has already asked for your change and been turned down, you'll see why, and you can deal with that reason instead of repeating the request."
+        ]
+      },
+      {
         h2: "The approach that works",
         steps: [
           "Create an account and say on your user page who you are and what your relationship to the subject is. If you're paid to do this, say who pays you.",
@@ -951,6 +1442,13 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "An example request",
+        paragraphs: [
+          "A good request is short. Something like this: \"The article says Jane Smith is the chief executive. She stepped down in March 2026, and Ali Khan replaced her (source: the newspaper, the date and a link). Please replace 'Jane Smith is the chief executive' with 'Ali Khan has been chief executive since March 2026'. I work in the company's communications team and am paid by the company.\"",
+          "It says what's wrong, gives the exact new wording, cites an independent source and discloses the connection. One change per request is easier for an editor to accept than five."
+        ]
+      },
+      {
         h2: "What tends to work",
         paragraphs: [
           "Requests that fix a clear factual error, update something time-bound, or remove a claim that has no source. Short requests, one topic at a time, with a good source."
@@ -959,7 +1457,25 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "What tends not to work",
         paragraphs: [
-          "Long rewrites of whole sections. Requests to remove accurate criticism. Requests that rely on your own website or press releases. Anything that sounds like marketing copy.",
+          "Long rewrites of whole sections. Requests to remove accurate criticism. Requests that rely on your own website or press releases. Anything that sounds like marketing copy."
+        ]
+      },
+      {
+        h2: "The few edits you can make yourself",
+        paragraphs: [
+          "Wikipedia's conflict of interest guideline lets people with a conflict make a short list of unambiguously uncontroversial edits directly: removing spam and obvious vandalism, removing clear violations of the policy on living people, fixing spelling and repairing broken links. If anyone objects, the edit stops being uncontroversial and belongs on the talk page. If you're paid to represent the subject, take extra care, and when in doubt, ask instead."
+        ]
+      },
+      {
+        h2: "Problems in a biography of a living person",
+        paragraphs: [
+          "Wikipedia's policy on living people says contentious material that is unsourced or poorly sourced should be removed immediately. If a biography contains something like that, you can also raise it at the biographies of living persons noticeboard, where experienced editors look at these cases. Private information that should never have been published can be hidden from public view by Wikipedia's oversight team."
+        ]
+      },
+      {
+        h2: "If nobody answers",
+        paragraphs: [
+          "Requests from people with a conflict of interest go into a queue that volunteers work through, and some wait weeks. Don't make the edit yourself while you wait. Keep the request short and well sourced, answer any questions and be patient. Asking for the same change in several places at once tends to annoy editors rather than speed things up.",
           "If you'd like someone to handle this for you, that's our [corrections service](/services/wikipedia-page-corrections)."
         ]
       }
@@ -976,6 +1492,10 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Fix or update your Wikipedia page",
           href: "/services/wikipedia-page-corrections"
+        },
+        {
+          label: "How long does Wikipedia approval take?",
+          href: "/guides/how-long-does-wikipedia-approval-take"
         },
         {
           label: "How to spot a Wikipedia scam",
@@ -1011,6 +1531,12 @@ export const DOC_PAGES: DocPage[] = [
         byline: true
       },
       {
+        h2: "How the scam usually works",
+        paragraphs: [
+          "Someone writes to you soon after your draft is declined or your article is tagged. They say they can get the page approved, often for a modest first payment. Sometimes a page does appear, published from an account that never discloses it was paid. Then it's flagged and deleted, and the same people, or people working with them, ask for more money to restore it or to \"protect\" it. Some use the name of a real agency, or claim to work for Wikipedia."
+        ]
+      },
+      {
         h2: "Warning signs",
         list: [
           "They contacted you first, often after your draft was declined or your article was tagged.",
@@ -1023,6 +1549,12 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "What Wikipedia doesn't sell",
+        paragraphs: [
+          "There is no paid fast lane, no official partner program and no way to buy protection for an article. Page protection does exist, but administrators apply it to stop vandalism, and it isn't for sale. Anyone who offers these things is offering something they can't deliver."
+        ]
+      },
+      {
         h2: "What to do",
         paragraphs: [
           "Don't pay. Don't share login details. If you've already paid, keep the emails and receipts. Wikipedia asks you to stop replying and to forward the whole conversation to [paid-en-wp@wikipedia.org](mailto:paid-en-wp@wikipedia.org). If you'd like a second opinion on an offer, forward it to us and we'll tell you what we think, free of charge."
@@ -1031,7 +1563,23 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "How to check a consultant",
         paragraphs: [
-          "A consultant who follows the rules will show you their Wikipedia user page, where their paid work is listed for anyone to read. Ask us and we'll send you ours. A firm that can't or won't show you one is editing in secret."
+          "A consultant who follows the rules will show you their Wikipedia user page, where their paid work is listed for anyone to read. Ask us and we'll send you ours. A firm that can't or won't show you one is editing in secret.",
+          "Once you have the user page, look at the account's contributions, which Wikipedia lists for every account. An editor following the rules discloses paid work on the user page and leaves a note on the talk page of each article they work on, naming the client."
+        ]
+      },
+      {
+        h2: "Questions to ask before you pay",
+        list: [
+          "Which Wikipedia account will do the work, and can I see its user page?",
+          "Will you disclose that I'm paying you, as the Wikimedia Terms of Use require?",
+          "Will the draft go through Articles for Creation, or be published directly?",
+          "What happens to my money if the article isn't accepted?",
+          "What happens if the article is deleted later?"
+        ]
+      },
+      {
+        paragraphs: [
+          "A firm that follows the rules can answer every one of these in writing. Our answers are in our [editing standards](/editing-standards) and our [terms](/terms)."
         ]
       }
     ],
@@ -1052,12 +1600,15 @@ export const DOC_PAGES: DocPage[] = [
           label: "How much does a Wikipedia page cost?",
           href: "/guides/wikipedia-page-cost"
         },
-        { label: "Our notability assessment", href: "/services/notability-assessment" }
+        {
+          label: "Our notability assessment",
+          href: "/services/notability-assessment"
+        }
       ]
     }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/how-to-create-a-wikipedia-page-for-your-company",
     title: "How to create a Wikipedia page for your company",
     description: "The real steps to a company Wikipedia page: check notability, gather independent sources, disclose your connection, write neutrally and submit for review.",
@@ -1085,7 +1636,8 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "Step 1: Check whether your company qualifies",
         paragraphs: [
-          "Wikipedia's test is called notability. Your company needs in-depth coverage in reliable sources that it didn't write, pay for or arrange. Think of a feature in a national newspaper, or a chapter in a book. Press releases, funding announcements, award listings and founder interviews don't count. If you can't name at least two or three strong sources, stop here and work on earning real coverage first."
+          "Wikipedia's test is called notability. Your company needs in-depth coverage in reliable sources that it didn't write, pay for or arrange. Think of a feature in a national newspaper, or a chapter in a book. Press releases, funding announcements, award listings and founder interviews don't count. If you can't name at least two or three strong sources, stop here and work on earning real coverage first.",
+          "The guideline for organisations is stricter than the general one. It treats routine business news as trivial coverage: funding rounds, hiring and departures, places on \"top 100\" lists, and quarterly results. It also asks for at least one source that is regional, statewide, national or international, because attention solely from local media isn't enough. Our page on [Wikipedia pages for companies](/who-we-help/companies) goes into more detail."
         ]
       },
       {
@@ -1107,15 +1659,34 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "What a company article contains",
+        paragraphs: [
+          "A typical company article has a short lead, a history section, a description of what the company does and who owns it, and sometimes a section on how it has been received, criticism included. It doesn't have product catalogues, customer lists, mission statements or awards handed out by the company's own industry body. If the sources don't cover part of the business, the article doesn't either."
+        ]
+      },
+      {
         h2: "Step 5: Submit for review and wait",
         paragraphs: [
-          "Submit the draft through Articles for Creation, and a volunteer will review it. That can take days, but weeks or months are common. If it's declined, read the reason, fix it and resubmit. If the reason is notability, the fix is better sources, and rewording the draft won't change the result."
+          "Submit the draft through Articles for Creation, and a volunteer will review it. That can take days, but weeks or months are common; our guide on [how long approval takes](/guides/how-long-does-wikipedia-approval-take) explains why. If it's declined, read the reason, fix it and resubmit. If the reason is notability, the fix is better sources, and rewording the draft won't change the result."
         ]
       },
       {
         h2: "What to avoid",
         paragraphs: [
           "Don't publish the page directly and hope nobody notices. Don't copy text from your own website, because Wikipedia treats that as a copyright problem even when you wrote it. Don't pay anyone who guarantees a result. And don't open a second account after a decline. Wikipedia calls that sockpuppetry and blocks both accounts."
+        ]
+      },
+      {
+        h2: "Subsidiaries, brands and products",
+        paragraphs: [
+          "Each needs significant coverage of its own before it can have a separate article. Often the better home is a section of the parent company's article, and reviewers may suggest merging a thin article into it."
+        ]
+      },
+      {
+        h2: "After the article is published",
+        paragraphs: [
+          "Nobody owns a Wikipedia article. Other editors can change it, add tags or, if they doubt the sources, nominate it for deletion. From then on, the changes you want go through requests on the talk page; our guide on [correcting a Wikipedia article](/guides/how-to-correct-a-wikipedia-article) shows how.",
+          "New articles also aren't indexed by search engines until a new page reviewer has checked them or 90 days have passed, so the article may not show up in search straight away."
         ]
       },
       {
@@ -1141,6 +1712,10 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Do I qualify for a Wikipedia article?",
           href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        },
+        {
+          label: "How long does Wikipedia approval take?",
+          href: "/guides/how-long-does-wikipedia-approval-take"
         }
       ]
     }
@@ -1182,9 +1757,32 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "What the price should include",
+        list: [
+          "A notability check before any writing starts.",
+          "Research into sources beyond the ones you supply.",
+          "The draft, and a round of changes with you.",
+          "Submission for review, with the paid role disclosed.",
+          "Revisions after a decline.",
+          "A clear answer on what happens to your money if the article isn't accepted."
+        ]
+      },
+      {
         h2: "Why a very low price is a warning",
         paragraphs: [
           "Done properly, the work takes hours of research before a word is written, and often weeks of follow-up with reviewers. A few hundred dollars can't cover that. Offers that start that low tend to grow once the work begins. Very cheap offers are also the ones most likely to skip disclosure, which breaks the Wikimedia Terms of Use and puts the page at risk."
+        ]
+      },
+      {
+        h2: "Costs that appear later",
+        paragraphs: [
+          "Ask whether resubmissions after a decline cost extra, whether there's a fee for updates once the article is live, and whether any part of the price is charged monthly. A recurring fee to \"protect\" or \"maintain\" a page is a warning sign, because nobody can protect a Wikipedia article for money. Honest monitoring is different: it means watching the article and telling you about changes, not promising to stop them."
+        ]
+      },
+      {
+        h2: "Refund promises differ",
+        paragraphs: [
+          "Some firms refund only if their own early check finds you aren't notable, before any writing starts. Others refund if the article is never accepted. Read what triggers the refund, and what cancels it, before you pay. Ours are set out in our [terms](/terms)."
         ]
       },
       {
@@ -1196,13 +1794,13 @@ export const DOC_PAGES: DocPage[] = [
       {
         h2: "What no price can buy",
         paragraphs: [
-          "Nobody can sell you a guaranteed page, a page that can't be deleted, or control over what the article says. Wikipedia's own scam warning says such guarantees are false."
+          "Nobody can sell you a guaranteed page, a page that can't be deleted, or control over what the article says. Wikipedia's own scam warning says such guarantees are false. Our guide on [spotting a Wikipedia scam](/guides/wikipedia-scams) lists the other warning signs."
         ]
       },
       {
         h2: "The cheapest honest option",
         paragraphs: [
-          "If your sources are strong and you have the time, you can do it yourself for nothing. Our guide to [creating a Wikipedia page for your company](/guides/how-to-create-a-wikipedia-page-for-your-company) walks through the steps. If you'd like to know whether you qualify before you spend anything, that's what our [notability assessment](/services/notability-assessment) is for."
+          "If your sources are strong and you have the time, you can do it yourself for nothing. The cost is your own time: finding and reading the sources, learning the rules and answering reviewers can take many hours spread over several months. Our guide to [creating a Wikipedia page for your company](/guides/how-to-create-a-wikipedia-page-for-your-company) walks through the steps. If you'd like to know whether you qualify before you spend anything, that's what our [notability assessment](/services/notability-assessment) is for."
         ]
       }
     ],
@@ -1222,12 +1820,16 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Creating a company page",
           href: "/guides/how-to-create-a-wikipedia-page-for-your-company"
+        },
+        {
+          label: "Wikipedia page creation service",
+          href: "/services/wikipedia-page-creation"
         }
       ]
     }
   },
   {
-    updated: { iso: "2026-12-17", label: "17 December 2026" },
+    updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/wikipedia-page-declined-or-deleted",
     title: "Why was my Wikipedia page declined or deleted?",
     description: "The common reasons Wikipedia declines drafts and deletes pages, what each one means, and what you can do about it.",
@@ -1289,9 +1891,23 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "The three ways a page is deleted",
+        paragraphs: [
+          "Speedy deletion removes pages that clearly meet one of a short list of criteria, without a discussion. The log names the criterion with a code. The ones that most often affect businesses and people are G11, for pages that are exclusively promotional; A7, for articles about a person or organisation that make no claim of importance; G12, for copied text; G13, for drafts that nobody has edited in six months; and G15, for pages that show unmistakable signs of being written by an AI chatbot, such as references that don't exist.",
+          "Proposed deletion lets an editor suggest removing an article that nobody is expected to defend. Anyone can object by taking the notice off, and that stops it. A deletion discussion runs for at least seven days. Editors argue for keeping or deleting the article under Wikipedia's guidelines, and the result depends on the arguments, not on a count of votes."
+        ]
+      },
+      {
+        h2: "Getting a deleted page back",
+        paragraphs: [
+          "An article removed through proposed deletion, or a draft deleted as abandoned, can usually be restored on request at Wikipedia's requests for undeletion page. If a deletion discussion went against you, there is a deletion review, but it is mainly for cases where the discussion was closed wrongly or important new sources have come to light. It doesn't re-run the debate.",
+          "Either way, the better route is usually new sources. If a page is recreated again and again, administrators can block the title so that nobody can create it."
+        ]
+      },
+      {
         h2: "What to avoid",
         paragraphs: [
-          "Don't recreate the same page under a slightly different title, and don't open a new account to try again. Be careful with anyone who emails you soon after a decline and offers to fix it for a fee. Wikipedia warns that scammers look for declined drafts and deleted pages to find their targets."
+          "Don't recreate the same page under a slightly different title, and don't open a new account to try again. Be careful with anyone who emails you soon after a decline and offers to fix it for a fee. Wikipedia warns that scammers look for declined drafts and deleted pages to find their targets; our guide on [spotting a Wikipedia scam](/guides/wikipedia-scams) shows the signs."
         ]
       },
       {
@@ -1313,6 +1929,10 @@ export const DOC_PAGES: DocPage[] = [
         {
           label: "Do I qualify for a Wikipedia article?",
           href: "/guides/do-i-qualify-for-a-wikipedia-page"
+        },
+        {
+          label: "How long does Wikipedia approval take?",
+          href: "/guides/how-long-does-wikipedia-approval-take"
         },
         {
           label: "How to spot a Wikipedia scam",
@@ -1358,9 +1978,21 @@ export const DOC_PAGES: DocPage[] = [
         ]
       },
       {
+        h2: "What a reviewer checks",
+        paragraphs: [
+          "A reviewer reads the draft with its sources and asks a few questions. Is the subject notable? Do the sources say what the draft says? Is the tone neutral? Has any text been copied? Then they accept the draft, decline it with a reason, reject it outright, or leave a comment and let it wait."
+        ]
+      },
+      {
         h2: "A decline restarts the clock",
         paragraphs: [
-          "Most drafts are declined at least once. When that happens, the reviewer gives a reason, the draft is fixed and resubmitted, and it waits in the queue again. Two declines can turn a wait of a few months into a wait of most of a year. The quickest route to a published article is a draft that is ready to be accepted the first time it is read."
+          "Most drafts are declined at least once. When that happens, the reviewer gives a reason, the draft is fixed and resubmitted, and it waits in the queue again. Two declines can turn a wait of a few months into a wait of most of a year. The quickest route to a published article is a draft that is ready to be accepted the first time it is read. Our guide on [why drafts are declined](/guides/wikipedia-page-declined-or-deleted) lists the usual reasons."
+        ]
+      },
+      {
+        h2: "After acceptance",
+        paragraphs: [
+          "An accepted draft is moved into the encyclopedia. Many are marked as reviewed at that point, but some wait for a separate check by Wikipedia's new page reviewers. Until an article is marked as reviewed, or 90 days have passed, Wikipedia asks search engines not to index it, so it can take a while to show up in search results even after it's live."
         ]
       },
       {

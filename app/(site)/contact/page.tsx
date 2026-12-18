@@ -8,8 +8,8 @@ const TRAIL = [{ label: "Contact", href: null }];
 
 export const metadata = pageMeta(
   URL,
-  "Contact Mainspace Advisory",
-  "Get in touch about a new Wikipedia article, a correction, monitoring or training.",
+  "Contact a Wikipedia consultant | Mainspace Advisory",
+  "Get in touch about a new Wikipedia article, a correction, monitoring or training. We reply within a few hours, by email, phone or WhatsApp.",
 );
 
 export default function ContactPage() {
