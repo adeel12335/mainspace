@@ -1400,7 +1400,7 @@ export const DOC_PAGES: DocPage[] = [
   {
     updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/how-to-correct-a-wikipedia-article",
-    title: "How to correct a Wikipedia article the right way",
+    title: "How to correct a Wikipedia article without editing it",
     description: "How to correct a Wikipedia article without editing it yourself, and how to write a talk-page edit request that editors act on.",
     trail: [
       {
@@ -1610,7 +1610,7 @@ export const DOC_PAGES: DocPage[] = [
   {
     updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/how-to-create-a-wikipedia-page-for-your-company",
-    title: "How to create a Wikipedia page for your company",
+    title: "How to create a Wikipedia page for your company, step by step",
     description: "The real steps to a company Wikipedia page: check notability, gather independent sources, disclose your connection, write neutrally and submit for review.",
     trail: [
       {
@@ -1723,8 +1723,8 @@ export const DOC_PAGES: DocPage[] = [
   {
     updated: { iso: "2026-12-18", label: "18 December 2026" },
     url: "/guides/wikipedia-page-cost",
-    title: "How much does a Wikipedia page cost? | Mainspace Advisory",
-    description: "What Wikipedia page creation really costs, from offers of a few hundred dollars to five-figure agency projects, and what the price should include.",
+    title: "Wikipedia page creation cost: what firms charge and why",
+    description: "Wikipedia page creation usually costs $2,000 to $5,000 through a firm. What the price should include, costs to ask about, and why a very low quote is a warning.",
     trail: [
       {
         label: "Guides",
