@@ -1,55 +1,80 @@
 import Link from "next/link";
 
-import { BOILERPLATE, FOOTER_COLUMNS, LOCATION } from "@/lib/site";
+import { FooterColumn } from "@/components/FooterColumn";
+import {
+  BOILERPLATE,
+  EMAIL,
+  FOOTER_COLUMNS,
+  LOCATION,
+  PHONE,
+  PHONE_HREF,
+  WHATSAPP,
+  WHATSAPP_HREF,
+} from "@/lib/site";
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const MAIL = "M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7";
+const CALL =
+  "M5 4h3.2l1.6 4.2-2 1.3a11 11 0 0 0 6.7 6.7l1.3-2 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z";
+const CHAT =
+  "M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM9 10.5h.01M12 10.5h.01M15 10.5h.01";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="wrap footer-top">
-        <div>
+      <div className="wrap footer-cta">
+        <p>
+          <strong>Not sure if you qualify?</strong> Send us the best three articles written about you.
+          The written assessment is free.
+        </p>
+        <Link className="btn btn--light" href="/notability-check">
+          Start a notability check <i aria-hidden="true" />
+        </Link>
+      </div>
+
+      <div className="wrap footer-main">
+        <div className="footer-brand">
           <Link href="/" className="footer-logo" aria-label="Mainspace Advisory home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/logo-reverse.svg" alt="Mainspace Advisory" width={664} height={129} />
           </Link>
+          <p>{BOILERPLATE}</p>
+          <ul className="footer-contact">
+            <li>
+              <a href={`mailto:${EMAIL}`}>
+                <Icon d={MAIL} />
+                {EMAIL}
+              </a>
+            </li>
+            <li>
+              <a href={PHONE_HREF}>
+                <Icon d={CALL} />
+                <span>
+                  <span className="sr-only">Call </span>
+                  {PHONE}
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                <Icon d={CHAT} />
+                <span>
+                  {WHATSAPP} <span className="footer-contact-tag">WhatsApp</span>
+                </span>
+              </a>
+            </li>
+          </ul>
         </div>
-        <p>{BOILERPLATE}</p>
-        <div className="footer-cta">
-          <p className="footer-cta-title">Not sure if you qualify?</p>
-          <p>
-            Send us the best three articles written about you (not by you). We&apos;ll tell you what
-            we think. The written assessment is free.
-          </p>
-          <Link className="btn btn--light" href="/notability-check">
-            Start a notability check <i aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
 
-      <div className="wrap footer-cols">
         {FOOTER_COLUMNS.map((col) => (
-          <div className="footer-col" key={col.heading}>
-            {/* h3, not h4: the deepest heading in the page content above is an
-                h2, so an h4 here skips a level and breaks the outline a screen
-                reader navigates by. */}
-            <h3>{col.heading}</h3>
-            <ul>
-              {col.links.map((link) => (
-                <li key={link.href}>
-                  {link.href.startsWith("https:") ? (
-                    <a className="mail" href={link.href} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                    </a>
-                  ) : link.href.startsWith("mailto:") || link.href.startsWith("tel:") ? (
-                    <a className="mail" href={link.href}>
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link href={link.href}>{link.label}</Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <FooterColumn key={col.heading} heading={col.heading} links={col.links} />
         ))}
       </div>
 
@@ -66,7 +91,15 @@ export function SiteFooter() {
         BEFORE LAUNCH: registered company name, number and address, if you want them shown.
       */}
       <div className="wrap footer-legal">
-        <p className="footer-copy">&copy; {new Date().getFullYear()} Mainspace Advisory. {LOCATION}</p>
+        <p>&copy; {new Date().getFullYear()} Mainspace Advisory. {LOCATION}</p>
+        <ul>
+          <li>
+            <Link href="/privacy">Privacy policy</Link>
+          </li>
+          <li>
+            <Link href="/terms">Terms and conditions</Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );

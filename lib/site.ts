@@ -144,7 +144,11 @@ export const NAV: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const FOOTER_COLUMNS = [
+export type FooterLink = { label: string; href: string };
+
+/** Four link columns. The email, phone and WhatsApp sit in the footer's brand
+ *  column, and the privacy policy and terms in its bottom line. */
+export const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Services",
     links: [
@@ -169,17 +173,12 @@ export const FOOTER_COLUMNS = [
     heading: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Articles we have worked on", href: "/portfolio" },
-      { label: "Our editing standards", href: "/editing-standards" },
+      { label: "Our work", href: "/portfolio" },
+      { label: "Editing standards", href: "/editing-standards" },
       { label: "How we work", href: "/how-we-work" },
       { label: "Pricing", href: "/pricing" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
-      { label: "Privacy policy", href: "/privacy" },
-      { label: "Terms and conditions", href: "/terms" },
-      { label: EMAIL, href: `mailto:${EMAIL}`, mail: true },
-      { label: `Call ${PHONE}`, href: PHONE_HREF, mail: true },
-      { label: `WhatsApp ${WHATSAPP}`, href: WHATSAPP_HREF, mail: true },
     ],
   },
   {
