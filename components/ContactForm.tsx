@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { CAPTCHA_FAILED, getCaptchaToken, preloadCaptcha } from "@/components/RecaptchaField";
 import { toast } from "@/components/Toaster";
 import { submitInquiry } from "@/lib/submit-inquiry";
+import { track } from "@/lib/track";
 import { EMAIL } from "@/lib/site";
 
 const MESSAGES = {
@@ -96,6 +97,7 @@ export function ContactForm() {
       return;
     }
 
+    track("generate_lead", { form_name: "contact" });
     setInvalid([]);
     setReceived(true);
     toast({

@@ -2041,14 +2041,14 @@ export const DOC_PAGES: DocPage[] = [
     }
   },
   {
-    updated: { iso: "2026-12-18", label: "18 December 2026" },
+    updated: { iso: "2026-12-22", label: "22 December 2026" },
     url: "/privacy",
     title: "Privacy policy | Mainspace Advisory",
     description: "What Mainspace Advisory collects when you write to us, where those messages are kept, and how to ask for one to be deleted.",
     trail: [{ label: "Privacy policy", href: null }],
     eyebrow: "Privacy",
     h1: "Privacy policy",
-    lead: "What this site collects when you write to us, where it is kept, and how to ask us to delete it. Last updated 18 December 2026.",
+    lead: "What this site collects when you write to us, where it is kept, and how to ask us to delete it. Last updated 22 December 2026.",
     sections: [
       {
         h2: "Who runs the site",
@@ -2067,7 +2067,7 @@ export const DOC_PAGES: DocPage[] = [
         h2: "Where a message goes",
         paragraphs: [
           "A real message is saved in the site database on Hostinger, the company that hosts the site. A copy is emailed to info@mainspaceadvisory.com so we can reply, and we send one automatic email to the address you gave, confirming we received it. That email repeats nothing you wrote. We use the message to answer you and to do the work you asked about. We do not sell messages, and we do not give them to advertisers.",
-          "The public site uses Google Analytics to count visits. It sets cookies and sends Google the page you are on, details of your device and browser, and your approximate location. We do not set advertising cookies. The desk at /admin/ sets one cookie, ms_admin, after a password sign-in. It lasts 12 hours and keeps that sign-in. Reading the site does not set it."
+          "The public site uses Google Analytics to count visits, and Google Ads to see whether our ads lead to enquiries. Both set cookies and send Google the page you are on, details of your device and browser, and your approximate location. Google may also use these cookies to show our ads to people who have visited the site; you can turn that off in your Google ad settings. When someone sends a form, taps our phone number or email address, or starts a chat, the site tells Google that it happened, and which form it was. It never sends your name, email, phone number or message. The desk at /admin/ sets one cookie, ms_admin, after a password sign-in. It lasts 12 hours and keeps that sign-in. Reading the site does not set it."
         ]
       },
       {

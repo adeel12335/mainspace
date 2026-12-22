@@ -33,6 +33,8 @@ export const TAWK_WIDGET_ID = "1ka2hq7ff";
 /** Google Analytics 4 web stream. The privacy policy names Google Analytics,
  *  so update it too if this is ever removed. */
 export const GA_MEASUREMENT_ID = "G-CV31LYDZDR";
+/** Google Ads account tag. It rides on the same gtag.js as Analytics, so the page loads one Google script, not two. */
+export const GOOGLE_ADS_ID = "AW-18642445350";
 
 /** Public reCAPTCHA site key. The matching secret is RECAPTCHA_SECRET on the
  *  server and is never shipped to the browser. */
