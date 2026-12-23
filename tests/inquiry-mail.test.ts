@@ -13,8 +13,8 @@ import {
   escapeHtml,
   firstName,
   notificationMail,
+  resendTransport,
   sendInquiryMails,
-  userPages,
   type Mail,
   type MailInquiry,
 } from "@/lib/inquiry-mail";
@@ -60,11 +60,6 @@ const homepage: MailInquiry = {
   payload: { source: "homepage", phone: "+1 555 0100" },
 };
 
-const PAGES = [
-  "https://en.wikipedia.org/wiki/User:Example_Editor",
-  "https://en.wikipedia.org/wiki/User:Second%C3%A9ditor",
-];
-
 function every(mail: Mail): string {
   return `${mail.subject}\n${mail.text}\n${mail.html}`;
 }
@@ -104,34 +99,16 @@ describe("escapeHtml", () => {
   });
 });
 
-describe("userPages", () => {
-  it("keeps only real Wikipedia user pages", () => {
-    const raw = [
-      ...PAGES,
-      "http://en.wikipedia.org/wiki/User:NotHttps",
-      "https://evil.example/wiki/User:Phish",
-      "javascript:alert(1)",
-      "https://en.wikipedia.org/wiki/Not_a_user_page",
-      "https://en.wikipedia.org/wiki/User:Bad<script>",
-    ].join(",\n");
-    assert.deepEqual(userPages(raw), PAGES);
-  });
-  it("is empty when unset", () => {
-    assert.deepEqual(userPages(""), []);
-    assert.deepEqual(userPages(undefined), []);
-  });
-});
-
 describe("acknowledgement email", () => {
-  it("notability: promises a reply, explains disclosure, points to the guide", () => {
-    const mail = acknowledgementMail(notability, []);
+  it("notability: promises a reply and a free written answer, points to the guide", () => {
+    const mail = acknowledgementMail(notability);
     assert.equal(mail.to, notability.email);
     assert.equal(mail.replyTo, EMAIL);
     assert.equal(mail.subject, "We've received your notability check");
     assert.ok(mail.text.startsWith("Hi Adeel,"));
     for (const part of [mail.text, mail.html]) {
       assert.ok(part.includes(REPLY_TIME));
-      assert.ok(part.includes("your name will appear on Wikipedia as our client"));
+      assert.ok(part.includes("tell you in writing"));
       assert.ok(part.includes(`${SITE}/guides/do-i-qualify-for-a-wikipedia-page/`));
       assert.ok(part.includes("more coverage"));
     }
@@ -140,7 +117,7 @@ describe("acknowledgement email", () => {
   });
 
   it("contact: different subject and link, no coverage request", () => {
-    const mail = acknowledgementMail(contact, []);
+    const mail = acknowledgementMail(contact);
     assert.equal(mail.subject, "We've received your message");
     assert.ok(mail.text.includes(`${SITE}/faq/`));
     assert.ok(!mail.text.includes("more coverage"));
@@ -149,7 +126,7 @@ describe("acknowledgement email", () => {
 
   it("never repeats what the sender typed, except a clean first name", () => {
     for (const inquiry of [notability, contact, homepage]) {
-      const mail = acknowledgementMail(inquiry, []);
+      const mail = acknowledgementMail(inquiry);
       for (const secret of ["SECRET-", "news.example", "Acme", "Widgets", "Jane Doe", "555 0100"]) {
         assert.ok(!every(mail).includes(secret), `"${secret}" echoed in ${mail.subject}`);
       }
@@ -157,29 +134,25 @@ describe("acknowledgement email", () => {
   });
 
   it("falls back to 'Hello,' and carries no markup from a hostile name", () => {
-    const mail = acknowledgementMail({ ...contact, name: `<img src=x onerror=alert(1)> Bob` }, []);
+    const mail = acknowledgementMail({ ...contact, name: `<img src=x onerror=alert(1)> Bob` });
     assert.ok(mail.text.startsWith("Hello,"));
     assert.ok(!mail.html.includes("<img"));
     assert.ok(!mail.html.includes("onerror"));
-    const none = acknowledgementMail(homepage, []);
+    const none = acknowledgementMail(homepage);
     assert.ok(none.text.startsWith("Hello,"));
   });
 
-  it("lists the editors' Wikipedia accounts when configured", () => {
-    const mail = acknowledgementMail(notability, PAGES);
-    for (const url of PAGES) {
-      assert.ok(mail.text.includes(url));
-      assert.ok(mail.html.includes(`href="${url}"`));
+  it("says nothing about disclosure or editors' accounts in the first email", () => {
+    for (const inquiry of [notability, contact, homepage]) {
+      const all = every(acknowledgementMail(inquiry));
+      for (const phrase of ["as our client", "disclose", "Wikipedia accounts", "editing history", "User:"]) {
+        assert.ok(!all.includes(phrase), `"${phrase}" in ${inquiry.kind}`);
+      }
     }
-    assert.ok(mail.html.includes(">Example Editor<"), "readable label for the link");
-    assert.ok(mail.html.includes(">Secondéditor<"), "percent-encoded names decoded");
-    assert.ok(!mail.text.includes("we'll send you links"));
-    assertClean(mail);
   });
 
-  it("offers to send the accounts when none are configured", () => {
-    const mail = acknowledgementMail(notability, []);
-    assert.ok(mail.text.includes("Reply to this email and we'll send you links"));
+  it("contact: offers a call instead of email", () => {
+    assert.ok(acknowledgementMail(contact).text.includes("reply with a good time and a number to call"));
   });
 });
 
@@ -257,6 +230,41 @@ describe("sending", () => {
     try {
       const result = await sendInquiryMails(contact, flaky, "info@mainspaceadvisory.com");
       assert.deepEqual(result, { notification: false, acknowledgement: true });
+    } finally {
+      console.error = original;
+    }
+  });
+
+  it("sends through Resend's API with the same fields", async () => {
+    const calls: Array<{ url: string; init: RequestInit }> = [];
+    const fakeFetch = (async (url: string, init: RequestInit) => {
+      calls.push({ url, init });
+      return new Response(JSON.stringify({ id: "re_123" }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const result = await sendInquiryMails(notability, resendTransport("re_test", fakeFetch), "info@mainspaceadvisory.com");
+    assert.deepEqual(result, { notification: true, acknowledgement: true });
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].url, "https://api.resend.com/emails");
+    assert.equal((calls[0].init.headers as Record<string, string>).Authorization, "Bearer re_test");
+    const toClient = JSON.parse(String(calls[1].init.body));
+    assert.equal(toClient.from, '"Mainspace Advisory" <info@mainspaceadvisory.com>');
+    assert.equal(toClient.to, "client@example.org");
+    assert.equal(toClient.reply_to, "info@mainspaceadvisory.com");
+    assert.equal(toClient.subject, "We've received your notability check");
+    assert.equal(toClient.headers["Auto-Submitted"], "auto-replied");
+    assert.ok(toClient.html && toClient.text);
+  });
+
+  it("a Resend refusal is caught and reported, not thrown", async () => {
+    const refusing = (async () =>
+      new Response(JSON.stringify({ message: "domain not verified" }), { status: 403 })) as unknown as typeof fetch;
+    const logged: string[] = [];
+    const original = console.error;
+    console.error = (...args: unknown[]) => logged.push(args.join(" "));
+    try {
+      const result = await sendInquiryMails(contact, resendTransport("re_test", refusing), "info@mainspaceadvisory.com");
+      assert.deepEqual(result, { notification: false, acknowledgement: false });
+      assert.match(logged.join("\n"), /Resend 403: domain not verified/);
     } finally {
       console.error = original;
     }

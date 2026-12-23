@@ -1,4 +1,4 @@
-import nodemailer, { type Transporter } from "nodemailer";
+import nodemailer, { type SendMailOptions, type Transporter } from "nodemailer";
 
 import { EMAIL, LOCATION, PHONE, SITE, SITE_NAME, WHATSAPP } from "@/lib/site";
 
@@ -67,26 +67,6 @@ export function firstName(name: string | null | undefined): string | null {
   return clean.charAt(0).toLocaleUpperCase() + clean.slice(1);
 }
 
-/**
- * Wikipedia user page links, read from WIKIPEDIA_USER_PAGES (comma or newline
- * separated). They are kept out of the repository on purpose: the firm sends
- * them to people who get in touch rather than publishing them. Only real
- * Wikipedia user pages are accepted.
- */
-export function userPages(raw = process.env.WIKIPEDIA_USER_PAGES): string[] {
-  if (!raw) return [];
-  return raw
-    .split(/[\n,]+/)
-    .map((s) => s.trim())
-    .filter((s) => /^https:\/\/[a-z-]+\.wikipedia\.org\/wiki\/User:[^\s/<>"']+$/i.test(s))
-    .slice(0, 10);
-}
-
-function userPageLabel(url: string): string {
-  const name = decodeURIComponent(url.split("/wiki/User:")[1] ?? "").replace(/_/g, " ");
-  return name || url;
-}
-
 /* ------------------------------------------------------------------------ */
 /* Shared HTML frame: table layout and inline styles, which is what email    */
 /* clients reliably render. No images, so nothing is blocked or tracked.     */
@@ -147,37 +127,23 @@ const SIGNATURE_HTML = p(
 /* 1. Acknowledgement to the person who wrote                                */
 /* ------------------------------------------------------------------------ */
 
-export function acknowledgementMail(inquiry: MailInquiry, pages: string[] = userPages()): Mail {
+export function acknowledgementMail(inquiry: MailInquiry): Mail {
   const name = firstName(inquiry.name);
   const notability = inquiry.kind === "notability";
   const what = notability ? "your request for a notability check" : "your message";
   const subject = notability ? "We've received your notability check" : "We've received your message";
 
   const greetingText = name ? `Hi ${name},` : "Hello,";
-  const lines: string[] = [
-    greetingText,
-    "",
-    `Thanks for getting in touch with ${SITE_NAME}. We've received ${what} and will reply ${REPLY_TIME}.`,
-    "",
-  ];
-  if (notability) {
-    lines.push(
-      "If you know of any more coverage of the subject, reply to this email with the links. Articles written about the subject, not by them, are the ones that count.",
-      "",
-    );
-  }
+  const thanks = `Thanks for getting in touch with ${SITE_NAME}. We've received ${what} and will reply ${REPLY_TIME}.`;
+  const next = notability
+    ? "We'll read the coverage you sent and tell you in writing whether there's enough for a Wikipedia article. The assessment is free."
+    : "A consultant reads every message. If you'd rather talk than email, reply with a good time and a number to call.";
+  const moreCoverage =
+    "If you know of any more coverage of the subject, reply to this email with the links. Articles written about the subject, not by them, are the ones that count.";
+
+  const lines: string[] = [greetingText, "", thanks, "", next, ""];
+  if (notability) lines.push(moreCoverage, "");
   lines.push(
-    "One thing to know now: Wikipedia's rules require paid editors to disclose who they work for, so if we take on your project, your name will appear on Wikipedia as our client. We'll always check with you before anything is posted.",
-    "",
-  );
-  if (pages.length) {
-    lines.push("Our editors' Wikipedia accounts, where you can read our editing history:");
-    pages.forEach((url) => lines.push(`- ${url}`));
-  } else {
-    lines.push("Reply to this email and we'll send you links to our editors' Wikipedia accounts, so you can read our editing history.");
-  }
-  lines.push(
-    "",
     notability
       ? `While you wait, our guide explains how we'll look at your sources: ${SITE}/guides/do-i-qualify-for-a-wikipedia-page/`
       : `While you wait, these are the questions clients ask most: ${SITE}/faq/`,
@@ -187,23 +153,13 @@ export function acknowledgementMail(inquiry: MailInquiry, pages: string[] = user
     `You're receiving this because this address was entered on ${SITE.replace(/^https?:\/\//, "")}. If that wasn't you, you can ignore this email.`,
   );
 
-  const accounts = pages.length
-    ? p("Our editors' Wikipedia accounts, where you can read our editing history:") +
-      `<ul style="margin:0 0 16px;padding-left:20px;">${pages
-        .map((url) => `<li style="margin:0 0 6px;">${link(url, userPageLabel(url))}</li>`)
-        .join("")}</ul>`
-    : p("Reply to this email and we'll send you links to our editors' Wikipedia accounts, so you can read our editing history.");
-
   const body = [
     p(`<strong style="font-size:18px;">${escapeHtml(greetingText)}</strong>`),
     p(`Thanks for getting in touch with ${escapeHtml(SITE_NAME)}. We've received ${escapeHtml(what)} and will reply <strong>${escapeHtml(REPLY_TIME)}</strong>.`),
+    p(escapeHtml(next)),
     notability
       ? p("If you know of any more coverage of the subject, reply to this email with the links. Articles written <em>about</em> the subject, not by them, are the ones that count.")
       : "",
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px;"><tr><td style="background:${TINT};border-left:3px solid ${BLUE};border-radius:0 8px 8px 0;padding:16px 18px;font-size:15px;line-height:1.6;">
-<strong>One thing to know now.</strong> Wikipedia's rules require paid editors to disclose who they work for, so if we take on your project, your name will appear on Wikipedia as our client. We'll always check with you before anything is posted.
-</td></tr></table>`,
-    accounts,
     notability
       ? p("While you wait, our guide explains how we'll look at your sources.") +
         button(`${SITE}/guides/do-i-qualify-for-a-wikipedia-page/`, "Do I qualify for a Wikipedia article?")
@@ -319,6 +275,47 @@ export function notificationMail(inquiry: MailInquiry): Mail {
 /* Sending                                                                    */
 /* ------------------------------------------------------------------------ */
 
+/** Anything that can send one message: a nodemailer transport, or the Resend adapter below. */
+export type MailTransport = { sendMail(options: SendMailOptions): Promise<unknown> };
+
+/**
+ * Resend (resend.com) over its HTTPS API, so no extra package is needed. Its
+ * dashboard shows each message as delivered, bounced or marked as spam, which
+ * SMTP can't tell us. Throws on any refusal, so the caller logs it.
+ */
+export function resendTransport(
+  apiKey: string,
+  send: typeof fetch = fetch,
+): MailTransport {
+  return {
+    async sendMail(options) {
+      const response = await send("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: options.from,
+          to: options.to,
+          reply_to: options.replyTo,
+          subject: options.subject,
+          text: options.text,
+          html: options.html,
+          headers: options.headers,
+        }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const data = (await response.json().catch(() => null)) as { id?: string; message?: string } | null;
+      if (!response.ok) throw new Error(`Resend ${response.status}: ${data?.message ?? "no details"}`);
+      return { messageId: data?.id ?? null };
+    },
+  };
+}
+
+/** Resend when RESEND_API_KEY is set, otherwise SMTP, otherwise nothing. */
+export function mailTransport(): MailTransport | null {
+  const key = process.env.RESEND_API_KEY?.trim();
+  return key ? resendTransport(key) : smtpTransport();
+}
+
 export function smtpTransport(): Transporter | null {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
@@ -343,7 +340,7 @@ export function smtpTransport(): Transporter | null {
  */
 export async function sendInquiryMails(
   inquiry: MailInquiry,
-  transport: Transporter | null = smtpTransport(),
+  transport: MailTransport | null = mailTransport(),
   from = process.env.SMTP_FROM || process.env.SMTP_USER || EMAIL,
 ): Promise<{ notification: boolean; acknowledgement: boolean }> {
   const sent = { notification: false, acknowledgement: false };
