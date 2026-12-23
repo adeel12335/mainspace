@@ -35,6 +35,9 @@ export const TAWK_WIDGET_ID = "1ka2hq7ff";
 export const GA_MEASUREMENT_ID = "G-CV31LYDZDR";
 /** Google Ads account tag. It rides on the same gtag.js as Analytics, so the page loads one Google script, not two. */
 export const GOOGLE_ADS_ID = "AW-18642445350";
+/** Google Ads conversion actions (Goals > Conversions), fired from lib/track.ts. */
+export const ADS_LEAD_SEND_TO = "AW-18642445350/cNrFCIHIstIdEKbItLlF"; // Submit lead form
+export const ADS_CALL_SEND_TO = "AW-18642445350/g6ejCK3xstIdEKbItLlF"; // Phone call click
 
 /** Public reCAPTCHA site key. The matching secret is RECAPTCHA_SECRET on the
  *  server and is never shipped to the browser. */
